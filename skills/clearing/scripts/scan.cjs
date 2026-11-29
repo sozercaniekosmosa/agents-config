@@ -15,7 +15,7 @@ const POLICY = {
     { p: 'dist', cls: 'R', why: 'сборка Vite', restore: 'npm run build' },
     { p: 'tsconfig.tsbuildinfo', cls: 'R', why: 'кэш инкрементальной сборки', restore: 'появляется при tsc -b' },
     { p: '.dsh-tmp', cls: 'C', why: 'кэш пакетного менеджера агента и дампы CLI', restore: 'создаётся заново' },
-    { p: '.agents/.cache', cls: 'C', why: 'телеметрия observer и pre-pull бэкапы', restore: 'создаётся заново' },
+    { p: '.agents/.cache', cls: 'D', why: 'append-only реестр эволюции (evolution.json) и конфиг синхронизации (project.json)', restore: 'нет' },
     { p: 'prototypes', cls: 'D', why: 'одноразовые прототипы', restore: 'нет' },
     { p: '.tmp', cls: 'D', why: 'черновики, планы и очереди задач', restore: 'нет' },
     { p: '.storage', cls: 'D', why: 'бэкапы базы проекта', restore: 'нет' },
@@ -85,7 +85,13 @@ function stats(abs) {
   return { size, files };
 }
 
+const LITERAL_ENV = /^%[A-Za-z_][A-Za-z0-9_]+%/;
+
 function classOf(p) {
+  const head = p.split('/')[0];
+  if (LITERAL_ENV.test(head)) {
+    return { p: head, cls: 'C', why: 'неразвёрнутая переменная окружения в пути: запись инструмента мимо цели', restore: 'создаётся заново источником ошибки' };
+  }
   let best = null;
   for (const item of POLICY.known) {
     if (p === item.p || p.startsWith(item.p + '/')) {

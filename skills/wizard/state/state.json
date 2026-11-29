@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "syncedAt": "2026-11-24T14:43:52.947Z",
-  "note": "Трекер навыка видит профили в подкаталогах: plot_short снова в baseline и AUTO (профилей 13), дрейф не теряет крупный профиль",
-  "commit": "6f0080f",
-  "branch": "master",
+  "syncedAt": "2026-11-29T05:38:10.770Z",
+  "note": "папка «Смыслы» вместо «Сюжет кратко»: cardMissing и комментарий системных промптов; профиль plot_short по-прежнему матчится по id gen_plot_short",
+  "commit": "",
+  "branch": "",
   "profiles": [
     "act_scenes",
     "event_item",
@@ -20,78 +20,106 @@
     "scene_short"
   ],
   "suites": {
-    "wizard:dialogue": "node scripts/wizard-golden/dialogue-check.mjs",
-    "wizard:elements": "node scripts/wizard-golden/elements-check.mjs",
+    "wizard:dialogue": "node scripts/lib/harness.mjs wizard:dialogue",
+    "wizard:elements": "node scripts/lib/harness.mjs wizard:elements",
+    "wizard:event-smoke": "node scripts/lib/harness.mjs wizard:event-smoke",
+    "wizard:flow": "node scripts/lib/harness.mjs wizard:flow",
     "wizard:golden": "node scripts/wizard-golden/compare.mjs",
-    "wizard:options": "node scripts/wizard-golden/options-check.mjs",
-    "wizard:profiles": "node scripts/wizard-golden/profiles-check.mjs",
-    "wizard:review": "node scripts/wizard-golden/review-check.mjs",
-    "wizard:scene-smoke": "node scripts/wizard-golden/scene-smoke.mjs"
+    "wizard:options": "node scripts/lib/harness.mjs wizard:options",
+    "wizard:priority-ui": "node scripts/lib/harness.mjs wizard:priority-ui",
+    "wizard:profiles": "node scripts/lib/harness.mjs wizard:profiles",
+    "wizard:review": "node scripts/lib/harness.mjs wizard:review",
+    "wizard:spoiler": "node scripts/lib/harness.mjs wizard:spoiler",
+    "wizard:store": "node scripts/lib/harness.mjs wizard:store"
   },
   "files": {
     "scripts/wizard-golden/capture.ts": {
-      "hash": "3e7f0c10daf7",
-      "loc": 232
+      "hash": "81c8172dbcf3",
+      "loc": 179
     },
     "scripts/wizard-golden/compare.mjs": {
-      "hash": "5457ab7a90b4",
-      "loc": 32
-    },
-    "scripts/wizard-golden/dialogue-check.mjs": {
-      "hash": "0c78fe11007d",
-      "loc": 18
+      "hash": "dd04ebe87f1f",
+      "loc": 36
     },
     "scripts/wizard-golden/dialogue.ts": {
-      "hash": "68f37c04e91a",
-      "loc": 142
+      "hash": "225a162f7719",
+      "loc": 208
     },
-    "scripts/wizard-golden/elements-check.mjs": {
-      "hash": "2c1420c49a3f",
-      "loc": 18
+    "scripts/wizard-golden/elements.counting.ts": {
+      "hash": "b1db25c0f6d4",
+      "loc": 186
+    },
+    "scripts/wizard-golden/elements.fixtures.ts": {
+      "hash": "3e7d3d155b04",
+      "loc": 130
+    },
+    "scripts/wizard-golden/elements.focus.ts": {
+      "hash": "032130b9bed0",
+      "loc": 33
+    },
+    "scripts/wizard-golden/elements.guided.ts": {
+      "hash": "b6652f0d2b39",
+      "loc": 145
+    },
+    "scripts/wizard-golden/elements.menu.ts": {
+      "hash": "5f8d1170a460",
+      "loc": 299
+    },
+    "scripts/wizard-golden/elements.profile.ts": {
+      "hash": "9c9d62a640e8",
+      "loc": 52
+    },
+    "scripts/wizard-golden/elements.structure.ts": {
+      "hash": "9fb4f7cb60db",
+      "loc": 136
     },
     "scripts/wizard-golden/elements.ts": {
-      "hash": "b8086108da1a",
-      "loc": 339
+      "hash": "1b37d76b0e84",
+      "loc": 34
     },
-    "scripts/wizard-golden/options-check.mjs": {
-      "hash": "17c495b12ede",
-      "loc": 18
+    "scripts/wizard-golden/event-smoke.ts": {
+      "hash": "7c60aa04e477",
+      "loc": 101
+    },
+    "scripts/wizard-golden/guided-flow.ts": {
+      "hash": "e2f32fe53ccf",
+      "loc": 304
     },
     "scripts/wizard-golden/options.ts": {
-      "hash": "8a712fba013f",
-      "loc": 195
+      "hash": "51e92205b824",
+      "loc": 285
     },
-    "scripts/wizard-golden/profiles-check.mjs": {
-      "hash": "bcc7abb57f6d",
-      "loc": 18
+    "scripts/wizard-golden/priority-ui.tsx": {
+      "hash": "dbc4f9fb3fb4",
+      "loc": 199
     },
     "scripts/wizard-golden/profiles.ts": {
-      "hash": "7c6406762c18",
-      "loc": 423
-    },
-    "scripts/wizard-golden/review-check.mjs": {
-      "hash": "dae24a2e32a4",
-      "loc": 18
+      "hash": "2b74c7038a8b",
+      "loc": 317
     },
     "scripts/wizard-golden/review.ts": {
-      "hash": "85503e390bdf",
+      "hash": "001bc0e99e52",
       "loc": 307
     },
-    "scripts/wizard-golden/run.mjs": {
-      "hash": "e9a8173ec529",
-      "loc": 20
+    "scripts/wizard-golden/spoiler-ui.tsx": {
+      "hash": "93264474416d",
+      "loc": 106
     },
-    "scripts/wizard-golden/scene-smoke.mjs": {
-      "hash": "3b365362f3d9",
-      "loc": 18
+    "scripts/wizard-golden/store.ts": {
+      "hash": "36be8cac9da5",
+      "loc": 398
     },
-    "scripts/wizard-golden/scene-smoke.ts": {
-      "hash": "2c05c3ca5d7a",
-      "loc": 103
+    "scripts/wizard-golden/stubs/ai.ts": {
+      "hash": "d8fc7645af08",
+      "loc": 136
     },
     "scripts/wizard-golden/stubs/db.ts": {
-      "hash": "7d85f13fcadd",
-      "loc": 6
+      "hash": "5b4e657f7892",
+      "loc": 75
+    },
+    "scripts/wizard-golden/stubs/env.ts": {
+      "hash": "b2025ce2ead1",
+      "loc": 41
     },
     "scripts/wizard-golden/stubs/shared.ts": {
       "hash": "b68bb8772cee",
@@ -402,11 +430,11 @@
       "loc": 3
     },
     "src/shared/cardWizard/profiles/plotShort/profile.ts": {
-      "hash": "9301a1e1e16e",
+      "hash": "c988633a90af",
       "loc": 346
     },
     "src/shared/cardWizard/profiles/plotShort/systems.ts": {
-      "hash": "2be9bfa87f53",
+      "hash": "6da5c061c8d4",
       "loc": 135
     },
     "src/shared/cardWizard/profiles/plotShortGuide.ts": {

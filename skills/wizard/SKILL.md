@@ -34,17 +34,17 @@ argument-hint: "[check|report|audit|update] (опционально; по умо
 | `... --update "<что изменилось>"` | пересчитать state/AUTO/CHANGELOG |
 
 <!-- AUTO:WIZARD:START -->
-- Синхронизировано: 24.11.2026 19:43 (master @ 6f0080f)
-- Файлов: 119 · строк: 14 702
+- Синхронизировано: 29.11.2026 10:38 (— @ —)
+- Файлов: 125 · строк: 16 502
 - src/shared/cardWizard — 49 файл(ов) · 6 259 строк
 - src/ai/cardWizard — 23 файл(ов) · 2 175 строк
 - src/store/cardWizard — 9 файл(ов) · 1 493 строк
 - src/components/tree/card-wizard — 20 файл(ов) · 2 756 строк
-- scripts/wizard-golden — 17 файл(ов) · 1 915 строк
+- scripts/wizard-golden — 23 файл(ов) · 3 715 строк
 - src/db (сессия) — 1 файл(ов) · 104 строк
 - Профили: act_scenes, event_item, char_body, char_core, char_psycho, char_style, obj_core, obj_physical, obj_visual, plot_short, scene_events, scene_setting, scene_short
-- Наборы: wizard:dialogue, wizard:elements, wizard:golden, wizard:options, wizard:profiles, wizard:review, wizard:scene-smoke
-- Крупнейший файл: scripts/wizard-golden/profiles.ts — 423 строк · в пределах лимита
+- Наборы: wizard:dialogue, wizard:elements, wizard:event-smoke, wizard:flow, wizard:golden, wizard:options, wizard:priority-ui, wizard:profiles, wizard:review, wizard:spoiler, wizard:store
+- Крупнейший файл: scripts/wizard-golden/store.ts — 398 строк · в пределах лимита
 <!-- AUTO:WIZARD:END -->
 
 ## Автономия и эскалация
@@ -81,7 +81,7 @@ argument-hint: "[check|report|audit|update] (опционально; по умо
 | store | `src/store/cardWizard/` | Zustand-сессия: загрузка/персист, действия диалога, отмена, проверка |
 | components | `src/components/tree/card-wizard/` | модалка, чат, строка сообщения, панель структуры, хост |
 | db | `src/db/cardWizard.ts` | JSON-сессия `card_wizard_sessions` + чтение legacy `plot_wizard_sessions` |
-| tests | `scripts/wizard-golden/` | esbuild→node регрессии без тест-фреймворка |
+| tests | `scripts/wizard-golden/` + `scripts/lib/harness.mjs` | esbuild→node регрессии без тест-фреймворка |
 
 Подробности контрактов, полей, действий и рецептов — `references/contracts.md`.
 
@@ -121,7 +121,7 @@ argument-hint: "[check|report|audit|update] (опционально; по умо
 5. `npm run wizard:elements` — детерминированный слой: поштучный сбор счётных слотов и гид по актам (интро, меню, переходы, факт ответа, mock-вопрос).
 6. `npm run wizard:dialogue` — усечение ветки, отмена, черновик.
 7. `npm run wizard:golden` — промпты/факты/прогресс/текст; baseline меняется только осознанно.
-8. `npm run wizard:scene-smoke` — профиль сцены.
+8. `npm run wizard:event-smoke` — профиль события сцены.
 9. `npm run wizard:profiles` — все профили реестра: матчинг, слоты, разделы, счётчики, промпты, итог, UI-тексты.
 10. `npm run build` — финальный.
 11. UI-ветки — mock-прогон в браузере: `localStorage['studiobook_ai_mock_mode'] = 'true'`.
@@ -168,12 +168,12 @@ argument-hint: "[check|report|audit|update] (опционально; по умо
 - Меню акта и вопрос по разделу — разные реплики: меню (`menu: true`) не попадает в «спрошено/отвечено» и не даёт фактов; ответ автора на вопрос раздела фиксируется детерминированно по `questionSlot`, поэтому второй вызов модели для извлечения фактов не нужен и даёт дубль.
 - Меню содержит ТОЛЬКО разделы: переход к следующему акту — отдельный чип (`resolveWizardActAction`), а не пункт списка; `next-act`/`finish` в `menuKeys` остаются только у legacy-реплик. Ключи меню без `menuKeys` выводятся по подписи раздела, а не по порядку `guided.topics`: с сортировкой по важности позиция перестала совпадать с хронологией.
 - `tsc`: `TS1068` — запятая после метода класса (копия объектного синтаксиса).
-- Build на Windows: системный TEMP может дать `Access is denied` → `$env:TEMP` в `.tmp/vite-temp`.
-- Файл > 500 LOC — долг: стор и `guided` уже разнесены по модулям (`store/cardWizard/*`, `shared/cardWizard/guided/*`), крупнейший файл Мастера — тестовый `scripts/wizard-golden/profiles.ts`; новые правки не должны переваливать лимит.
+- Build на Windows: системный TEMP может дать `Access is denied` → `$env:TEMP` в `.trash/agent-scratch/vite-temp`.
+- Файл > 500 LOC — долг: стор и `guided` уже разнесены по модулям (`store/cardWizard/*`, `shared/cardWizard/guided/*`), крупнейший файл Мастера — тестовый `scripts/wizard-golden/store.ts`; новые правки не должны переваливать лимит.
 - Метка приоритета — ЦВЕТ, не число: UI-тексты (`WIZARD_OPTION_PRIORITY_LABELS`/`_HINTS`, `ui.optionPriorityHint`, легенда профиля) не возвращают «1/2/3»; числа остаются только в данных, схеме и промптах, палитра одна на варианты и меню (`emerald-400`/`amber-400`/`slate-500`).
 - Гейт перехода по актам — одна функция для UI и стора: в модалке known = `knownSlots` (карточка) + факты ленты; расчёт только по `knownSlots` открывает кнопку там, где стор отказывает. Минимум — исключительно `guided.topics`: `intro`/`closing` переход не держат.
 - Порядок меню — данные профиля, а не порядок объявления разделов: внутри группы его задаёт позиция раздела в `menuPriority` (`buildWizardMenuItems`). Сортировка по `guided.topics` даёт «повороты раньше событий» при равных зелёных метках, автор сам угадывает несвойственный ему порядок, а список важности спорит со своим видом: цепочка ядра идёт от основы к надстройке (события → повороты), и первый зелёный ряд несёт бейдж «сначала».
-- `wizard:golden` сравнивает `profile.plot_short` из `cardWizard` (`scripts/wizard-golden/capture.ts`), а не legacy `plotWizard`: baseline — `baseline.card-wizard.json`. Legacy-модули `*/plotWizard` держатся ради совместимости чтения и в golden не входят.
+- `wizard:golden` сравнивает `profile.plot_short` из `cardWizard` (`scripts/wizard-golden/capture.ts`), а не legacy `plotWizard`: baseline — `baseline.plot-wizard.json`. Legacy-модули `*/plotWizard` держатся ради совместимости чтения и в golden не входят.
 - Mock-пулы вариантов — по категории профиля (`plot_short`, `char_*`, `obj_*`, сцена, акт, событие): один сюжетный пул на все мастера даёт персонажу и предмету чужие ответы. `wizard:profiles` прогоняет mock-шаг каждого профиля (JSON, 6+ уникальных вариантов).
 - Вариант с ремаркой о замысле («… — так я показываю, в каком тупике он живёт», «(здесь я задаю тон главы)»): карточка хранит описание, а не объяснение приёма, и выбранный вариант уходит в раздел целиком. Лечится триадой, а не переписыванием ответов автора: запрет в промптах вариантов, снятие хвоста в нормализации текста модели, проверка в гейте вариантов. Срезается только фрагмент с меткой приёма, ремесленным глаголом и голосом автора/читателя — обычное тире в тексте остаётся.
 

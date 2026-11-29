@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "name": "meaning-memory",
+  "marker": "AUTO:MEANING_MEMORY",
+  "syncedAt": "2026-11-29T06:43:31.503Z",
+  "note": "Сцена: слой scene, факт-источник без прозы, изоляция субъекта и вида, бриф поля бита",
+  "commit": "",
+  "branch": "",
+  "modules": [
+    "src/ai/meaning",
+    "src/db/meaning.ts",
+    "src/db/meaningSource.ts",
+    "src/db/meaningStatus.ts",
+    "src/db/meaningTree.ts",
+    "src/store/meaning",
+    "src/components/meaning"
+  ],
+  "files": {
+    "src/ai/meaning/brief.ts": {
+      "hash": "3387c5141d86",
+      "loc": 379
+    },
+    "src/ai/meaning/compare.ts": {
+      "hash": "df024a5a2752",
+      "loc": 82
+    },
+    "src/ai/meaning/extract.ts": {
+      "hash": "b0c4625c2c6a",
+      "loc": 355
+    },
+    "src/ai/meaning/feature.ts": {
+      "hash": "1ae004bd5056",
+      "loc": 15
+    },
+    "src/ai/meaning/index.ts": {
+      "hash": "9c3f5ad6fee2",
+      "loc": 46
+    },
+    "src/ai/meaning/merge.ts": {
+      "hash": "a56922547e91",
+      "loc": 395
+    },
+    "src/ai/meaning/mergeAnswer.ts": {
+      "hash": "2adaa166b109",
+      "loc": 142
+    },
+    "src/ai/meaning/model.ts": {
+      "hash": "b7f0167e57cf",
+      "loc": 26
+    },
+    "src/ai/meaning/prompt.ts": {
+      "hash": "d3da3534e49d",
+      "loc": 122
+    },
+    "src/ai/meaning/promptContext.ts": {
+      "hash": "ff466df1644a",
+      "loc": 214
+    },
+    "src/ai/meaning/schema.ts": {
+      "hash": "df03463c7e0c",
+      "loc": 139
+    },
+    "src/ai/meaning/types.ts": {
+      "hash": "0839f4b5e7a3",
+      "loc": 407
+    },
+    "src/components/meaning/MeaningCardPanel.tsx": {
+      "hash": "c75aa3dba279",
+      "loc": 261
+    },
+    "src/components/meaning/MeaningExtractButton.tsx": {
+      "hash": "b6e7969a937d",
+      "loc": 62
+    },
+    "src/components/meaning/MeaningLineRow.tsx": {
+      "hash": "ccba72837482",
+      "loc": 81
+    },
+    "src/components/meaning/MeaningPromptPanel.tsx": {
+      "hash": "4f831cf15501",
+      "loc": 45
+    },
+    "src/components/meaning/MeaningQueuePanel.tsx": {
+      "hash": "802228234e83",
+      "loc": 125
+    },
+    "src/components/meaning/MeaningSettingsTab.tsx": {
+      "hash": "3a7dc6100929",
+      "loc": 62
+    },
+    "src/components/meaning/MeaningStatusDot.tsx": {
+      "hash": "510d467c6f00",
+      "loc": 34
+    },
+    "src/components/meaning/MeaningWorldModal.tsx": {
+      "hash": "f493d12b8579",
+      "loc": 29
+    },
+    "src/components/meaning/MeaningWorldPanel.tsx": {
+      "hash": "4aeb36fac152",
+      "loc": 297
+    },
+    "src/components/meaning/hooks/useMeaningPending.ts": {
+      "hash": "89cfa6d1b824",
+      "loc": 26
+    },
+    "src/components/meaning/index.ts": {
+      "hash": "8ddff4de4b2f",
+      "loc": 11
+    },
+    "src/db/meaning.ts": {
+      "hash": "22c54eb99da9",
+      "loc": 363
+    },
+    "src/db/meaningSource.ts": {
+      "hash": "be664bef14ef",
+      "loc": 189
+    },
+    "src/db/meaningStatus.ts": {
+      "hash": "2902ff74b459",
+      "loc": 108
+    },
+    "src/db/meaningTree.ts": {
+      "hash": "686856162fd7",
+      "loc": 322
+    },
+    "src/store/meaning/cardView.ts": {
+      "hash": "9f023037750c",
+      "loc": 100
+    },
+    "src/store/meaning/index.ts": {
+      "hash": "5f0399046433",
+      "loc": 3
+    },
+    "src/store/meaning/meaning.slice.ts": {
+      "hash": "1c5a2eab8876",
+      "loc": 447
+    },
+    "src/store/meaning/pending.ts": {
+      "hash": "8cc0392e8cdf",
+      "loc": 27
+    },
+    "src/store/meaning/types.ts": {
+      "hash": "54bbed871993",
+      "loc": 102
+    }
+  }
+}

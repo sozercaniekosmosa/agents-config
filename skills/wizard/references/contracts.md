@@ -12,7 +12,7 @@
 | store | `src/store/cardWizard/` | `index.ts` → `useCardWizardStore` | Zustand-сессия |
 | components | `src/components/tree/card-wizard/` | `index.ts` → Host, Modal, Chat, Composer, MessageRow, StructurePanel | UI |
 | db | `src/db/cardWizard.ts` | функции модуля db | JSON-сессия |
-| tests | `scripts/wizard-golden/` | npm-скрипты `wizard:*` | регрессии esbuild→node |
+| tests | `scripts/wizard-golden/` + `scripts/lib/harness.mjs` | npm-скрипты `wizard:*` → таблица `SUITES` | регрессии esbuild→node |
 
 - Направление зависимостей: `components → store → ai/fs → db → shared`.
 - `shared` не импортирует ничего из проекта (Leaf Rule, проверяется `arch:check`).
@@ -41,7 +41,7 @@
 - `countSpec` (`WizardSlotCountSpec`): `min, max, default, mode` и необязательный `option` — ключ числового поля карточки (`quantEvents` у `scene_events`, `quantScene` у `act_scenes`). В `plot_short` количественных слотов нет: списки (повороты, события, места, предметы, второстепенные герои) собираются без `count` и `countsSlot`. Число элементов при открытии мастера берётся из карточки, а `default` остаётся подстраховкой; диапазоны слоя равны диапазонам поля карточки (1..25), дефолты полей — `DEFAULT_QUANT_EVENTS`/`DEFAULT_QUANT_SCENE` в `src/shared/nodeOptions.ts`.
 - Реестр: `profiles/index.ts` → `WIZARD_PROFILES` (порядок = приоритет), `resolveWizardProfile(node)`, `getWizardProfileById(id)`.
 - Дефолты текстов — `ui.ts` (`DEFAULT_WIZARD_*`); профиль может не задавать ни одного `ui`-текста.
-- Реестр (13): `plot_short` (Сюжет кратко), `scene_short` (Краткое описание сцены, prose), `scene_events` (События сцены, счётный), `scene_setting` (Описание сцены), `act_scenes` (план сцен акта, счётный), `event_item` (событие бита, prose), `char_core`, `char_psycho`, `char_body`, `char_style`, `obj_core`, `obj_visual`, `obj_physical`. Карточки без профиля (концепт-арты, название кратко, связи) мастера не имеют — кнопка скрыта.
+- Реестр (13): `plot_short` («Смыслы», прежний «Сюжет кратко»), `scene_short` (Краткое описание сцены, prose), `scene_events` (События сцены, счётный), `scene_setting` (Описание сцены), `act_scenes` (план сцен акта, счётный), `event_item` (событие бита, prose), `char_core`, `char_psycho`, `char_body`, `char_style`, `obj_core`, `obj_visual`, `obj_physical`. Карточки без профиля (концепт-арты, название кратко, связи) мастера не имеют — кнопка скрыта.
 - `scene_short` обслуживает подраздел сцены `scene_short_desc`: матч по `idIncludes`/`titles` + `parentType: 'scene'`; удаление профиля скрывает Мастер у карточки, поэтому реестр обязан покрывать все карточки с осмысленным мастером.
 
 ## 3. Сессия и сообщения
@@ -195,12 +195,16 @@
 | `wizard:elements` | поштучный сбор счётных слотов (на счётном профиле): прогресс с номером элемента, детерминированный вопрос, варианты по одному элементу, страховка факта, антиповтор вопроса и выжимка «спрошено → ответ»; гид по актам: акты из проекта/арки, интро с пропуском заполненного, меню и его ключи, выбор пункта, next-act/finish, факт из ответа, обрезка меню, mock-вопрос |
 | `wizard:dialogue` | усечение ветки, правка ответа, отмена, черновик |
 | `wizard:golden` | промпты шага/сборки/вариантов/фокуса, меню и чип акта, факты, прогресс и итоговый текст `plot_short` vs baseline |
-| `wizard:scene-smoke` | профиль сцены |
+| `wizard:event-smoke` | профиль события сцены: промпты и итог из одной конфигурации |
+| `wizard:priority-ui` | метка приоритета в UI: цветной кружок на вариантах и пунктах меню, подсказка вместо легенды |
+| `wizard:spoiler` | свёртка ленты: ответ не отдельной репликой, «вопрос → ответ» и разворот с вариантами |
+| `wizard:store` | стор сессии: открытие/восстановление, ветвление гида, варианты, проверка, отмена, сборка, повторы |
+| `wizard:flow` | резолвер шага гида и восстановление сессии на синтетической ленте, без стора и ИИ |
 | `wizard:profiles` | все профили реестра: уникальность id/заголовков/тегов, матчинг своего узла и отсутствие перехвата чужого, ключи слотов и разделов, диапазоны счётчиков, сверка числа с карточкой, гейт минимума акта, legacy-сессия без новых полей, подстановки промптов, локальный итог, UI-тексты, mock-шаг (валидный JSON, 6+ уникальных вариантов) |
 
-- Механика: `esbuild --bundle` → node; алиасы `@/shared` и `@/db` → `stubs/`.
-- Baseline: `scripts/wizard-golden/baseline.card-wizard.json` (снимок `plot_short` через `capture.ts`); менять только осознанно и указывать причину. Legacy-модули `*/plotWizard` в golden не входят.
-- Новый тест: `*.ts` + `*-check.mjs` (esbuild + node) + npm-скрипт `wizard:<name>`.
+- Механика: единый раннер `scripts/lib/harness.mjs` → `esbuild --bundle` → node; заглушки (`stubs/`) подключаются алиасами из строки `SUITES`.
+- Baseline: `scripts/wizard-golden/baseline.plot-wizard.json` (снимок `plot_short` через `capture.ts`); менять только осознанно и указывать причину. Legacy-модули `*/plotWizard` в golden не входят.
+- Новый тест: `*.ts` + строка в `SUITES` (`scripts/lib/harness.mjs`) + npm-скрипт `wizard:<name>` → `node scripts/lib/harness.mjs wizard:<name>`.
 
 ## 12. Рецепты расширения
 

@@ -1,7 +1,7 @@
 # Сценарии Завершения (Handoff)
 
 ## 1. С TASK-файлами (Стандарт)
-- Создание `./TASK-[kebab-name].md`.
+- Создание `.trash/agent-scratch/tasks/[kebab-name]/TASK-[kebab-name].md`.
 - Вопрос в чат:
   > 💡 **Задачи созданы (`TASK-[kebab-name].md`). Запустить `/resolve TASK-[kebab-name].md`?**
 
@@ -24,4 +24,4 @@
 ## 4. Fast Track (Быстрый путь)
 - Для простых или очевидных изменений.
 - Пропуск этапа генерации 3 вариантов.
-- Переход напрямую к созданию `TASK-[kebab-name].md` и запуску `/resolve`.
+- Переход напрямую к созданию `.trash/agent-scratch/tasks/[kebab-name]/TASK-[kebab-name].md` и запуску `/resolve`.

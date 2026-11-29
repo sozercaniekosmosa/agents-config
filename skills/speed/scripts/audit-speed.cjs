@@ -44,7 +44,7 @@ function checkGitIgnore() {
   const gitIgnorePath = path.join(workspaceRoot, '.gitignore');
   if (!fs.existsSync(gitIgnorePath)) {
     addCheck('[✗]', 'VCS', 'Файл .gitignore отсутствует в корне проекта');
-    addRecommendation('CREATE', '.gitignore', 'node_modules/\ndist/\n.tmp/\n.storage/\n*.sqlite\n*.7z\n*.zip\n', true);
+    addRecommendation('CREATE', '.gitignore', 'node_modules/\ndist/\n.tmp/\n.trash/\n.storage/\n*.sqlite\n*.7z\n*.zip\n', true);
     return;
   }
 
@@ -91,7 +91,7 @@ function checkVsCodeSettings() {
   const watcher = settings['files.watcherExclude'] || {};
   const search = settings['search.exclude'] || {};
 
-  const neededWatcherPatterns = ['**/.git/**', '**/node_modules/**', '**/dist/**', '**/.tmp/**', '**/.storage/**'];
+  const neededWatcherPatterns = ['**/.git/**', '**/node_modules/**', '**/dist/**', '**/.tmp/**', '**/.trash/**', '**/.storage/**'];
   const missingWatcher = neededWatcherPatterns.filter(p => !watcher[p]);
 
   if (missingWatcher.length > 0) {

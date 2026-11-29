@@ -62,7 +62,7 @@ node .agents/skills/speed/scripts/audit-speed.cjs [--bench] [--clean]
 
 #### Г. Оптимизация File Watcher и поиска IDE (`.vscode/settings.json`)
 - **Условие**: отсутствуют или неполны секции `files.watcherExclude`, `search.exclude`.
-- **Действие**: внести конфигурацию исключения тяжелых папок (`node_modules`, `dist`, `.tmp`, `.storage`, `.git`).
+- **Действие**: внести конфигурацию исключения тяжелых папок (`node_modules`, `dist`, `.tmp`, `.trash`, `.storage`, `.git`).
 
 #### Д. Очистка дискового мусора (Опционально)
 - **Условие**: флаг `--clean` или явный выбор пользователя по удалению осиротевших архивов в корне.

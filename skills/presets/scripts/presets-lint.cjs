@@ -3,7 +3,7 @@
 
 // Линтер данных пресетов-заготовок: реестр, уникальность id/label, fieldId в каталоге полей,
 // формат label и нейтральность подписей палитры для нежанровых наборов.
-// Read-only по данным проекта; пишет только .tmp/presets-lint.cjs (сборка реестра esbuild).
+// Read-only по данным проекта; пишет только .trash/agent-scratch/presets-lint.cjs (сборка реестра esbuild).
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -15,7 +15,7 @@ const REGISTRY = path.join(ROOT, 'src', 'shared', 'templates', 'presets', 'index
 const FIELD_DIR = path.join(ROOT, 'src', 'shared', 'templates', 'fields');
 const PALETTE = path.join(ROOT, 'src', 'components', 'tree', 'section-card', 'SectionCardPresetPalette.tsx');
 const TOOLBAR = path.join(ROOT, 'src', 'components', 'tree', 'section-card', 'SectionCardToolbar.tsx');
-const TMP = path.join(ROOT, '.tmp', 'presets-lint.cjs');
+const TMP = path.join(ROOT, '.trash', 'agent-scratch', 'presets-lint.cjs');
 const ESBUILD = path.join(ROOT, 'node_modules', 'esbuild', 'bin', 'esbuild');
 
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
