@@ -7,27 +7,36 @@
 
 | Путь | Слой | Ответственность |
 | --- | --- | --- |
-| `src/ai/meaning/types.ts` | `ai` | четыре закрытых списка разделов (`MEANING_SLOT_KEYS` / `SCENE_SLOT_KEYS` / `GENERAL_SLOT_KEYS` / `PLOT_SLOT_KEYS` + тексты include/exclude, `slotDefinitions`, `slotSetOfKind`, `slotSetOfLayer`), слой строки (`entity` / `scene` / `general` / `plot`), вход и результат разбора, лимиты строки и попыток |
+| `src/ai/meaning/types.ts` | `ai` | стадии разбора и наблюдатели (`MeaningExtractionStage`, `MeaningProgressEvent`, `onProgress`, `onLine`), контракты разбора; закрытые списки разделов переэкспортируются из `slots.ts`. Пять закрытых списков разделов (`MEANING_SLOT_KEYS` / `SCENE_SLOT_KEYS` / `ACT_SLOT_KEYS` / `GENERAL_SLOT_KEYS` / `PLOT_SLOT_KEYS` + тексты include/exclude по слою, `slotDefinitions`, `slotSetOfKind`, `slotSetOfLayer`), слой строки (`entity` / `scene` / `act` / `general` / `plot`), вход и результат разбора, лимиты строки и попыток. Ключ `state` есть и у `entity`, и у `act`: тексты живут по слою, а не по объединению ключей |
+| `src/ai/meaning/slots.ts` | `ai` | закрытые списки разделов по слоям: ключи, названия, include/exclude, `slotDefinitions`, `isMeaningSlot(In)`, `slotSetOfKind`, `slotSetOfLayer`. Вынесены из `types.ts` под лимит 500 строк и переэкспортируются им |
+| `src/ai/meaning/stream.ts` | `ai` | поток ответа модели: отдаёт по одному готовому объекту массива `meanings` с его номером, незакрытый хвост — черновиком (`onDraft`), следит за глубиной и строковыми литералами; битый объект чинится дочитыванием, срез незаконченного члена — только у оборванного хвоста, потерянная кавычка восстанавливается на следующем `},{` (`desync`), `flush` дочитывает хвост, `handled(index)` не даёт разобрать строку дважды, `reset` на новую попытку. Без БД и DOM |
 | `src/ai/meaning/prompt.ts` | `ai` | системный и пользовательский промпт: правила строки, дословная `evidence`, запрет выводов |
 | `src/ai/meaning/schema.ts` | `ai` | граница ответа: markdown-ограждения, Zod-конверт, поштучная проверка строки, маркеры догадки |
 | `src/ai/meaning/model.ts` | `ai` | канал модели: провайдер, `temperature 0.1`, seed из хеша, `AbortError` |
-| `src/ai/meaning/extract.ts` | `ai` | разбор одной карточки: хеш-кеш, привязка субъекта (слой сущности — по имени/алиасу, сцена/«Общие»/арка — только своя карточка, чужое имя → `foreign_subject`), дедупликация, лимит строк на раздел, запись с провенансом |
+| `src/ai/meaning/extract.ts` | `ai` | разбор одной карточки: стадии для наблюдателя (`onProgress`: источник → модель → проверка → запись), приём строки по мере ответа (поток → проверка → немедленная запись → `onLine`), страховка для каналов без потока (`attempt.lines.slice(emitted)`), хеш-кеш, привязка субъекта (слой сущности — по имени/алиасу, сцена/«Общие»/арка — только своя карточка, чужое имя → `foreign_subject`), дедупликация, лимит строк на раздел, запись с провенансом |
 | `src/ai/meaning/compare.ts` | `ai` | близость по основам слов (`MEANING_SIMILAR_CONTAINMENT`) и приоритет строки внутри раздела |
 | `src/ai/meaning/mergeAnswer.ts` | `ai` | строгий ответ модели на пару «объедини или оставь оба» |
 | `src/ai/meaning/merge.ts` | `ai` | мерж дублей на входе: точное совпадение без модели, близкие пары — моделью, автор побеждает |
-| `src/ai/meaning/brief.ts` | `ai` | архив карточки автора и срез промпта с бюджетами и сноской о расхождении |
-| `src/ai/meaning/promptContext.ts` | `ai` | субъект-цель (подъём от поля бита к сцене по `parent_id`) и фоновые субъекты сцены: ручные связи важнее совпадений имён и алиасов в фактах сцены |
+| `src/ai/meaning/brief/` | `ai` | архив и срез: `contract.ts` (числа и типы), `subjects.ts` (строки субъекта по приоритету), `fit.ts` (целые строки, сноска при остатке ≥ 40), `groups.ts` (порядок own → act_prev → cast → general → plot, water-filling каста, сквозной дедуп), `index.ts` (сборка и публичный вход). Числа бюджета живут только здесь: `BRIEF_CHAR_LIMIT` = 1500 × 2,5 = 3750, мягкий 3500 |
+| `src/ai/meaning/cascade.ts` | `ai` | единственное решение «что читает карточка»: режим (act / scene / entity / general / plot / arc / aggregate), ранг акта по `(order_index, id)`, группа акта k−1, каст из связей сцены и имён/алиасов в фактах, фрагмент синопсиса акта (равные доли по N актам, короткая арка < N·120 целиком, ≤600), план акта сцены, фазовая рамка plot; `nearestModeOf` — поле наследует режим предка (≤ 6 уровней), иначе сцена по `parent_id` |
+| `src/ai/types.ts` | `ai` | `ResolvedMeaningBrief`: блок, реальные и классические токены, `groupStats`, `droppedGroups`, `fallback`, `synopsisSection`, `actPlanSection`; читают панель и снапшот |
+| `src/ai/meaning/promptContext.ts` | `ai` | асинхронная оболочка каскада: ручные связи сцены из БД → `planMeaningBrief` → единственная сборка брифа; гард агрегатных карточек; поле бита поднимается к сцене по `parent_id`; `maxChars` — остаток бюджета после локальных резервов |
 | `src/ai/meaning/feature.ts` | `ai` | флаг брифа в промпте (модульная переменная, стор не читается) |
 | `src/ai/meaning/index.ts` | `ai` | публичный баррель механизма |
 | `src/db/meaning.ts` | `db` | репозиторий `meanings`/`meaning_sources`/`meaning_extractions`/`meaning_cards`: id по содержимому, нормализация, авторский приоритет, провенанс и кеш |
-| `src/db/meaningSource.ts` | `db` | единственное правило источника и хеша: факты поддерева с путём заголовков, проза/литературное описание вырезаны, «События» без битов остаются, очередь устаревания считает тем же хешем |
-| `src/shared/generatedTextFields.ts` | `shared` | классификатор художественных полей (`event_item_art`, `scene_short_desc`, `scene_events`, токены `art`/`prose`/`literary`, заголовок): общий для источника смыслов и политики объёма ответа |
+| `src/db/meaningSource.ts` | `db` | единственное правило источника и хеша: факты поддерева с путём заголовков, проза/литературное описание вырезаны, инструкции (`instruction`) вырезаны целой ветвью, «События» без битов остаются, у акта собственный текст — `content`, иначе `description` (план), «Требования» не читаются, очередь устаревания считает тем же хешем |
+| `src/shared/generatedTextFields.ts` | `shared` | классификатор назначения поля `fact` / `identity` / `instruction` / `image` / `generated`: карта `FIELD_PURPOSES` по всем полям шаблонов (гейт падает при поле без назначения), общий для источника смыслов и политики объёма ответа |
 | `src/db/meaningStatus.ts` | `db` | состояние источника и счётчики строк: `getSourceState` (кеш + число строк), `listSourceLineCounts` (строки по субъектам и по источникам одним проходом), `listForeignLineOwners` (кому ушли строки карточки) |
-| `src/db/meaningTree.ts` | `db` | карточки смыслов: книга (в папке «Смыслы»), сюжет, субъекты; «Сюжет кратко» переименовывается в «Смыслы», узел-контейнер прежней сборки и заглушки удаляются при сборке |
-| `src/store/meaning/meaning.slice.ts` | `store` | состояние карточки, строки, пересборка с мержем, очередь, срез |
-| `src/components/meaning/*` | `components` | карточка смыслов, обзор «Смыслы книги» (модалка `MeaningWorldModal` с кнопки в шапке), очередь, панель брифа, хук меток, единый кружок состояния, кнопка разбора карточки |
+| `src/db/meaningTree.ts` | `db` | карточки смыслов: книга (в папке «Смыслы»), сюжет, субъекты (персонаж, объект, сцена, акт); у акта карточка «Смыслы акта» последним ребёнком, «Сюжет кратко» переименовывается в «Смыслы», узел-контейнер прежней сборки и заглушки удаляются при сборке |
+| `src/store/meaning/meaning.slice.ts` | `store` | состояние карточки, строки, срез (тем же планом каскада, что и промпт), метки источников; прогон разбора делегирован в `run.ts` |
+| `src/store/meaning/run.ts` | `store` | прогон разбора: очередь карточек, стадии текущей карточки в процент, живая вставка строки в открытую карточку (`appendLiveLine`), мерж и перечитка меток; `reloadCardView`, `cancelActiveExtraction`, `IDLE_QUEUE`; узкий `MeaningStoreApi` (`get` / `set`) вместо всего стора |
+| `src/store/meaning/progress.ts` | `store` | процент прогона: доли стадий `MEANING_STAGE_FRACTION` (0.1 / 0.5 / 0.7 / 0.85) и `extractionPercent`. Чистые числа: без React, БД и сети |
+| `src/store/meaning/live.ts` | `store` | живое заполнение карточки: `appendLiveLine` вставляет принятую строку в её раздел (создаёт раздел на месте по порядку слоя), отсекает чужой субъект, заглушку и дубль по id; `applyLivePreview` держит один черновик незакрытой строки (свой субъект, раздел своего слоя, непустой текст). Чистые функции |
+| `src/store/meaning/rebuild.ts` | `store` | правило повтора: `needsReextractConfirm` (подтверждение только у `fresh`), `needsForceRebuild` (обход кеша у `fresh` и у карточки без строк). Чистые предикаты: их читают кнопки карточки, дерева и обзора |
+| `src/store/meaning/sources.ts` | `store` | источники смыслов в дереве: `SOURCE_NODE_TYPES`, `PLOT_SOURCE_PREFIX`, `treeNodes`, `toPromptNode`, `readAiConfig`, `collectKnownSubjects`, `sourceKind`, `isMeaningSource`, `listMeaningSources` |
+| `src/components/meaning/*` | `components` | карточка смыслов, обзор «Смыслы книги» (модалка `MeaningWorldModal` с кнопки в шапке), очередь, панель брифа, хук меток, единый кружок состояния, кнопка разбора карточки, `reextract.ts` — единственный вопрос «разобрать заново?», `MeaningPreviewRow` — строка-черновик незакрытой строки ответа внутри раздела; открытая карточка заполняется живой строкой из стора, отдельной ленты и полосы поверх карточки нет | Раздел карточки смыслов рисуется обычной карточкой раздела: сетка 12 колонок, ручки ширины и высоты, меню «Размер», «+» в шапке; ручные размеры разделов — настройка вида в localStorage, не данные проекта.
 
-Запрет импортов: `db` не импортирует `ai` и `store`; `ai/meaning` не импортирует `store` и `components`. Проверяется `npm run arch:check`.
+Запрет импортов: `db` не импортирует `ai` и `store`; `ai/meaning` не импортирует `store` и `components`. Проверяется `npm run arch:check`; в среде без npm — `node scripts/arch-check.mjs`.
 
 ## 2. Модель данных
 
@@ -45,13 +54,17 @@
 
 ## 3. Публичные точки входа
 
-- `ai/meaning` (баррель): `MEANING_SLOT_KEYS`, `isMeaningSlot`, `extractCardMeanings`, `mergeProjectMeanings`, `meaningsAreClose`, `compareMeaningPriority`, `buildMeaningArchive`, `buildMeaningBrief`, `resolveMeaningBrief`, `isMeaningBriefEnabled`, `setMeaningBriefEnabled`, `MEANING_BRIEF_*`, `MEANING_ARCHIVE_LINES_PER_SLOT`.
-- `db/meaning`: `upsertMeaning`, `listMeanings`, `listByProject`, `listProjectSources`, `listNodeTitles`, `addSource`, `listSources`, `deleteSources`, `deleteMeaning`, `getExtraction`, `setExtraction`, `listOutdatedNodes`, `listExtractedNodeIds`, `createCard`, `getCard`, `listCards`.
+- `ai/meaning` (баррель): `MEANING_SLOT_KEYS`/`SCENE_SLOT_KEYS`/`ACT_SLOT_KEYS`, `isMeaningSlot`, `slotSetOfKind`, `slotSetOfLayer`, `extractCardMeanings`, `mergeProjectMeanings`, `meaningsAreClose`, `compareMeaningPriority`, `buildMeaningPromptBlock`, `collectSceneSubjects`, `collectMeaningAliases`, `buildMeaningArchive`, `buildMeaningBrief`, `resolveMeaningBrief`, `isMeaningBriefEnabled`, `setMeaningBriefEnabled`, `MEANING_BRIEF_*` (включая `MEANING_BRIEF_GROUPS`, `MEANING_BRIEF_TOKEN_LIMIT`, `MEANING_BRIEF_SOFT_TOKEN_LIMIT`, `MEANING_CHARS_PER_TOKEN`), `estimateMeaningTokens`, `MEANING_ARCHIVE_LINES_PER_SLOT`, `MeaningExtractionStage`, `MeaningProgressEvent`, `MeaningExtractionInput.onProgress`, `MeaningExtractionInput.onLine`, `MeaningExtractionInput.onPreview`, `MeaningDraftPreview`, `MeaningStreamError`; поток ответа — `createMeaningStream` (`./stream`) с `push` / `flush` / `emitted` / `handled` / `reset`, в баррель не входит и вызывается только из `extract.ts`.
+- `ai/meaning/cascade.ts` (внутри слоя): `planMeaningBrief`, `synopsisFragment`, `MEANING_ACTSYNOPSIS_CHARS`, `findPlotSource`; в баррель не входят — снаружи вызывают `buildMeaningPromptBlock`/`resolveMeaningBrief`.
+- `shared/generatedTextFields`: `fieldPurposeOf`, `FIELD_PURPOSES`, `isGeneratedTextField`, `isInstructionTextField`, `FieldPurpose`.
+- `db/meaning`: `upsertMeaning`, `listMeanings`, `listByProject`, `listProjectSources`, `listNodeTitles`, `addSource`, `listSources`, `deleteSources`, `deleteMeaning`, `deleteUnconfirmedMeanings`, `getExtraction`, `setExtraction`, `listOutdatedNodes`, `listExtractedNodeIds`, `createCard`, `getCard`, `listCards`.
 - `db/meaningSource`: `readCardSource`, `listStaleNodes` (факты поддерева и тот же хеш для очереди).
 - `db/meaningStatus`: `getSourceState` (`{ state, hasText, ownLines, foreignLines }`), `listSourceLineCounts`, `listForeignLineOwners`; `MeaningSourceInfo` — в `db/types`.
-- `db/meaningTree`: `ensureMeaningTree`, `MEANING_GENERAL_TITLE`, `MEANING_PLOT_TITLE`, `MEANING_SUBJECT_TITLE`, `MEANING_FOLDER_TITLE`.
-- `store/meaning`: `useMeaningStore` — `loadProject`, `loadCard`, `saveLine`, `addLine`, `removeLine`, `rebuildCard`, `loadBrief`, `refreshPending`, `extractAll`, `extractSubtree`, `cancelQueue`; `pendingById` (`none`/`stale`/`empty`) и `extractedById` разделены — `extractedById` содержит только источники с видимыми строками. `rebuildCard` передаёт `force`, когда в карточке нет видимых строк, иначе кеш вернул бы `skipped`.
-- `components/meaning`: `MeaningCardPanel`, `MeaningWorldPanel`, `MeaningQueuePanel`, `MeaningSettingsTab`, `MeaningPromptPanel`, `MeaningLineRow`, `MeaningStatusDot`, `MeaningExtractButton`, `useMeaningPending`.
+- `db/meaningTree`: `ensureMeaningTree`, `MEANING_GENERAL_TITLE`, `MEANING_PLOT_TITLE`, `MEANING_SUBJECT_TITLE`, `MEANING_ACT_TITLE`, `PLOT_CARD_TITLE`.
+- `store/meaning`: `useMeaningStore` — `loadProject`, `loadCard`, `saveLine`, `addLine`, `removeLine`, `rebuildCard`, `loadBrief`, `refreshPending`, `extractAll`, `extractSubtree`, `cancelQueue`; `pendingById` (`none`/`stale`/`empty`) и `extractedById` разделены — `extractedById` содержит только источники с видимыми строками. Повтор разрешён и у актуальной карточки: `rebuildCard` спрашивает подтверждение (`askReextract`) и передаёт `force`, когда карточка `fresh` или в ней нет видимых строк — иначе кеш по совпавшему хешу вернул бы `skipped`. Процент прогона — поле того же стора `progress` (`{ active, total, done, percent, title }`); его пишут `extractAll`/`extractSubtree` (через `runExtraction`) и `rebuildCard` (через `rebuildOne`), панель своего расчёта не делает. Открытая карточка получает принятую строку сразу в `state.card` — без перечитки карточки и без отдельной ленты.
+- `store/meaning` внутри модуля: `run.ts` (`runExtraction`, `rebuildOne`, `reloadCardView`, `cancelActiveExtraction`, `IDLE_QUEUE`, `MeaningStoreApi`), `progress.ts` (`extractionPercent`, `MEANING_STAGE_FRACTION`, `IDLE_PROGRESS`), `live.ts` (`appendLiveLine`), `rebuild.ts` (`needsReextractConfirm`, `needsForceRebuild`), `live.ts` (`applyLivePreview`, вид `preview` в `MeaningCardView`), `sources.ts` (`sourceKind`, `isMeaningSource`, `listMeaningSources`, `collectKnownSubjects`, `toPromptNode`, `readAiConfig`, `treeNodes`); в баррель не входят — снаружи только `useMeaningStore` и типы.
+- `components/meaning`: `MeaningCardPanel`, `MeaningWorldPanel`, `MeaningQueuePanel`, `MeaningSettingsTab`, `MeaningPromptPanel`, `MeaningLineRow`, `MeaningStatusDot`, `MeaningExtractButton`, `MeaningSectionCard` (проп `preview`), `MeaningPreviewRow`, `useMeaningPending`, `askReextract` (`ReextractAsk`) — вопрос перед повторным разбором, единственное место с текстом подтверждения.
+- `components/meaning` внутри модуля: `MeaningSectionCard` (обычная карточка раздела), `MeaningSectionMenu` (ширина из меню), `meaningSectionLayout` (авто-ширина по содержимому и localStorage), `useMeaningSectionResize` (драг ширины и высоты линии, сброс двойным кликом); в баррель не входят.
 
 ## 4. Числа контракта
 
@@ -59,14 +72,28 @@
 | --- | --- | --- |
 | Разделов слоя `entity` | 10 в порядке приоритета | `types.ts` |
 | Разделов слоя `scene` | 6 (`place`, `time`, `action`, `clash`, `details`, `change`) | `types.ts` |
+| Разделов слоя `act` | 5 (`events`, `shift`, `state`, `threads`, `cast`) | `types.ts` |
 | Строк на раздел | 3 | `MAX_MEANINGS_PER_SLOT` |
 | Предел строки при приёме | 200 символов | `MAX_MEANING_TEXT_CHARS` |
 | Просьба промпта по длине строки / цитаты | 160 / 120 символов | `prompt.ts`, `types.ts` |
 | Температура, попытки | 0.1, 2 (вторая только на невалидный JSON) | `types.ts` |
 | Близость строк | доля общих основ ≥ 0.6 | `MEANING_SIMILAR_CONTAINMENT` |
 | Пар на один вызов мержа | 12 | `MAX_MERGE_PAIRS` |
-| Срез: цель / фон / блок | 900 / 450 символов, 800 токенов | `brief.ts` |
-| Символов на токен | 4 | `contextBudget.ts` |
+| Срез: цель / фон / блок | 900 / 450 символов, 1500 реальных токенов (мягкий порог 1400) | `brief/contract.ts` |
+| Символов на токен (бриф) | 2,5; классическая оценка 4 пишется рядом | `brief/contract.ts`, `contextBudget.ts` |
+| Группы среза | `own → act_prev → cast → general → plot`; при переполнении уходит plot → general → cast | `brief/contract.ts` |
+| Доля субъекта каста | `clamp(остаток / неразобранных, 150, 450)`, 2/3 персонажи · 1/3 объекты | `brief/groups.ts` |
+| Сноска «есть вариант» | только при остатке ≥ 40 символов | `brief/contract.ts`, `brief/fit.ts` |
+| Синопсис акта | равные доли по числу актов; короткая арка (< N·120 символов) целиком; потолок 600 | `cascade.ts` |
+| Фазовая рамка plot | от доли ранга: setup ≤ 0.25, conflict ≤ 0.5, turn > 0.5, climax > 0.75, ending — последний акт | `cascade.ts`, `brief/groups.ts` |
+| Предел блока в символах | `BRIEF_CHAR_LIMIT` 3750, мягкий `BRIEF_SOFT_CHAR_LIMIT` 3500 | `brief/contract.ts` |
+| Доли стадий разбора (шаг карточки) | `source` 0.1 · `model` 0.5 · `validate` 0.7 · `persist` 0.85; карточка закрыта — 1.0 | `store/meaning/progress.ts` |
+| Процент прогона | `Math.round(((done + доля стадии) / total) · 100)`, зажат в 0…100 | `extractionPercent` |
+| Предел накопленного потока | 200 000 символов (`MAX_STREAM_CHARS`), дальше куски игнорируются | `ai/meaning/stream.ts` |
+| Строка в потоке | отдаётся при закрытии объекта; последний незакрытый объект идёт черновиком и дочитывается `flush` | `createMeaningStream` |
+| Предел открытой кавычки в потоке | 600 символов: дольше любого значения поля, поэтому означает потерянную кавычку → `desync` | `MAX_OPEN_STRING`, `stream.ts` |
+| Починка объекта | 4 шага: как есть → дочитать хвост → (только оборванный) срезать последний член → ошибка `unparsed` | `parseObject`, `stream.ts` |
+| Фрагмент сбоя в логе | 160 символов проблемного куска ответа | `FRAGMENT_LOG_CHARS`, `stream.ts` |
 | Строк раздела в архиве | 4 | `MEANING_ARCHIVE_LINES_PER_SLOT` |
 
 ## 5. Инварианты и чем они держатся
@@ -84,7 +111,22 @@
 | 9 | DAG слоёв | `npm run arch:check` |
 | 10 | «Актуально» = совпадение хеша **и** ≥ 1 строки под субъектом; кеш без строк даёт `empty` и разблокированный повторный разбор | `meaning:extraction` |
 | 11 | Источник — только факты: справочные/структурные поля и факты битов; художественная проза (литературное описание, краткое описание, прозаический список событий) источником не бывает и в хеш не входит | `meaning:extraction`, `meaning:schema` |
-| 12 | Сцена, «Общие» и арка пишут только своей карточке; чужое имя отбрасывается как `foreign_subject`, известным субъектам адресует только слой сущности и только того же вида (персонаж → персонаж, объект → объект) | `meaning:extraction` |
+| 12 | Сцена, акт, «Общие» и арка пишут только своей карточке; чужое имя отбрасывается как `foreign_subject`, известным субъектам адресует только слой сущности и только того же вида (персонаж → персонаж, объект → объект) | `meaning:extraction` |
+| 13 | Поток только вперёд: карточка акта k читает смыслы акта k−1, «Общие» и каст своих фактов; раздел арки и агрегатные карточки смыслов актов не читают; «Сюжет кратко» читает только «Общие» (анти-цикл) | `meaning:context` |
+| 14 | Источник акта — план карточки (`content`, иначе `description`) и факты его сцен; «Требования» не читаются; правка сцены метит акт, правка акта сцену не метит | `meaning:extraction` |
+| 15 | Срез: 1500 реальных токенов, мягкий 1400; цель 900, фон 450; строки входят целиком; группа низшего ранга уходит целиком, `dropped` считается по группам | `meaning:brief` |
+| 16 | Одна строка входит в блок не более одного раза, в том числе из смыслов акта и его сцены; порядок групп фиксирован | `meaning:brief` |
+| 17 | Инструкции (`instruction`) источником не бывают; у каждого поля шаблона есть назначение (`fact`/`identity`/`instruction`/`image`/`generated`) | `meaning:schema`, `meaning:extraction` |
+| 18 | Выключенный бриф оставляет промпт байт в байт прежним; локальные секции (previousScene 400, siblings 400, parentInfo 200) не вытесняются блоком | `meaning:context` |
+| 19 | Синопсис акта — отдельная секция: равные доли, короткая арка целиком, ≤600; форма R7 меняется одной функцией | `meaning:context`, `meaning:brief` |
+| 20 | Блок заменяет narrative и «Персонажи раздела» только при строках; пустой блок оставляет секции, фрагмент синопсиса и план акта идут отдельно | `meaning:context` |
+| 21 | Панель и лог показывают те же числа, что промпт (`groupStats`, `droppedGroups`, токены) | `meaning:brief`, `meaning:context` |
+| 22 | Строка принимается по мере ответа: поток отдаёт закрытый объект сразу, проверка и запись идут на каждой строке, открытая карточка получает её через `onLine` без перечитки | `meaning:stream` |
+| 23 | Процент монотонен внутри прогона: стадии идут `source → model → validate → persist`, закрытая карточка даёт +1 к `done`, 0…100 без откатов | `meaning:stream` |
+| 24 | Канал без потока ничего не теряет: строки, которых поток не отдал, принимаются по номеру из `attempt.lines.slice(emitted)`, а повтор уже принятой строки отсекается дедупликацией | `meaning:stream`, `meaning:extraction` |
+| 25 | Живая вставка не пишет в БД и не рисует чужое: `appendLiveLine` берёт строку только своего субъекта, не дублирует id и не трогает заглушку | `meaning:stream` |
+| 26 | Повторный разбор доступен и после успешного: у `fresh` он спрашивает подтверждение и обходит кеш (`force`), у `stale`/`empty`/первого раза вопроса нет; вопрос живёт в `components`, предикаты — в `store` | `meaning:stream` |
+| 27 | Черновик — не строка: незакрытый объект ответа виден в карточке своего субъекта и своего раздела, но в БД не пишется; строка появляется только после закрытия объекта и проверки. Ошибка разбора строки учитывается как `malformed` и не отменяет остальные строки; обрыв ответа раскладывается по карточке без кеша разбора | `meaning:stream`, `meaning:extraction` |
 
 ## 6. Ловушки: воспроизведение и лечение
 
@@ -102,7 +144,9 @@
 - **Источник и субъект.** Строка пишется субъекту карточки, текст берётся у него же; «Общие» — единственное исключение: папка «Смыслы» (`gen_plot_short`, прежний «Сюжет кратко») вырезана из его текста, потому что у арки своя карточка.
 - **Разбор без открытой карточки.** `rebuildCard(cardNodeId)` собирает `MeaningCardView` сам, если карточка не открыта; иначе кнопка в дереве и в обзоре «Смыслы книги» молча ничего не делала бы. Лечение: не возвращать зависимость от `state.card`, перечитывать открытую карточку только при совпадении id.
 - **Зелёный кружок на пустой карточке.** Кеш разбора (`meaning_extractions`) доказывает только факт разбора, а не наличие строк: пустой ответ модели, отбраковка всех строк, ручное удаление или уход строк другим субъектам оставляли кеш. Лечение: `getSourceState` считает строки (свои и чужие), `extractedById` строится по строкам, кеш без строк — состояние `empty`.
-- **Кеш запирал карточку.** При `fresh` кнопка разбора была заблокирована, а повторный вызов возвращал `skipped`. Лечение: `MeaningExtractionInput.force` обходит кеш, карточки `empty` разбираются заново.
+- **Кеш запирал карточку.** При `fresh` кнопка разбора была заблокирована, а прямой повторный вызов возвращал `skipped`. Лечение: кнопка блокируется только занятостью, повтор у `fresh` спрашивает подтверждение, а `force` (`needsForceRebuild`) обходит кеш; карточки `empty` разбираются заново без вопроса.
+- **Подтверждение хотели положить в стор.** `store/meaning` не импортирует `dialogService` (React из `@/shared`): диалог в слое состояния тянет UI в стор. Лечение: вопрос живёт в `components/meaning/reextract.ts`, правило «когда спрашивать» и «когда форсить» — чистые предикаты в `store/meaning/rebuild.ts`, гейт `meaning:stream` проверяет их без React.
+- **Подпись кнопки после успешного разбора.** Актуальная карточка больше не прячет разбор: подпись меняется на «Заново» / «Вытянуть заново», тултип объясняет цену повтора. Лечение: не возвращать `disabled` по `fresh` — иначе повтор снова недоступен из UI.
 - **Кружок статуса в дереве.** Зелёный строится по `extractedById` (только при строках), жёлтый — по `pendingById`; карточка без текста не попадает ни в один список и остаётся без кружка. Лечение: не выводить «вытянуты» из отсутствия метки.
 - **Размер и палитра кружка.** Кружок — 6 px и цвета индикатора заполнения (`emerald-400/80` / `amber-400/90`); свой размер или оттенок ломает сравнение двух меток в строке. Лечение: менять палитру только вместе с индикатором заполнения.
 - **Кнопка на карточке раздела.** `pendingById` содержит и карточку с одними заголовками дочерних разделов, поэтому гейт по метке предложил бы разбор пустой карточки. Лечение: кнопка живёт в тулбаре карточки-субъекта и её прямой дочерней карточки только при видимом тексте, субъект берётся по узлу или родителю, карточка смыслов — по `subjectNodeId`.
@@ -113,17 +157,52 @@
 - **Слои и легаси.** `general` пишется как `entity` (layer входит в id — смена создала бы дубль), строки сцены до слоя `scene` лежат `entity` и в панели не видны, хотя счётчик состояния считает их своими. Лечение: миграция `layer` + пересчёт id/провенанса, не выключение проверки строк.
 - **Бриф поля бита.** Для узла поля резолвер видел только бит-родителя и не поднимался к сцене, поэтому литературное описание собиралось без смыслов. Лечение: подъём по `parent_id` до сцены; факт «Событие» приходит в промпт как соседний раздел.
 - **Адресация чужого вида.** Слой сущности адресовал строку любому известному субъекту, включая сцены и объекты, поэтому разбор персонажа мог пополнить карточку сцены. Лечение: вид субъекта совпадает с видом карточки; чужой вид — `foreign_subject`, граница держится гейтом `meaning:extraction`.
+- **Слой строк «Общих» против набора разделов.** `general` исторически пишется как `entity` (layer входит в id), поэтому бриф, выбиравший список разделов по `row.layer`, искал разделы `genre`/`era` в наборе entity и молча терял весь блок «Общих». Лечение: набор разделов берётся из вида субъекта (`slotSetOfKind`), а `layer` — только для заглушки без вида; гейт `meaning:brief` проверяет, что «Общие» входят в блок.
+- **Один ключ раздела в двух слоях.** `state` есть и у `entity` («Состояние»), и у `act` («Состояние на конец акта»). Лечение: тексты разделов живут по слою (`ENTITY_TEXTS` / `ACT_TEXTS`), проверка «ключ вне набора» по-прежнему по слою; негативная проверка промпта обязана пропускать `state`.
+- **Пустой синопсис вместо блока у акта.** Своих строк акт не читает (их читает акт k+1), поэтому акт 1 мог получить пустой промпт. Лечение: фрагмент синопсиса акта отдельной секцией — текст папки «Смыслы» (`gen_plot_short_`) делится на равные доли по N актам, короткая арка (< N·120) отдаётся целиком, потолок 600; `fallback` помечает «блок пуст, фрагмент есть», форма R7 меняется одной `synopsisFragment`.
+- **План акта не доезжал до сцены.** Для сцены план своего акта лежит в `description` родителя и обрезался в `parentInfo` до 200 символов. Лечение: `actPlanSection` — отдельная секция промпта между параметрами мира и блоком смыслов; в источник смыслов акта план входит своим правилом.
+- **Каст сцены терял ручные связи.** Сортировка каста «главный герой → антагонист → order_index → id» переставляла ручные связи сцены по порядку дерева. Лечение: связи идут первыми в порядке роли, вычисленные по фактам — после них; вода внутри доли каста, а не общего списка.
+- **Переполнение бюджета резало факт.** Прежний `fitParagraph` обрезал строку по границе с «…», искажая смысл. Лечение: строки входят целиком; при переполнении мягкого порога уходит группа низшего ранга целиком (`plot → general → cast`), `dropped` — метрика.
+- **Незаполнимый раздел.** Новый слой не должен оставлять в закрытом списке раздел без источника: `general.style`/`general.visual` остаются заполнимыми, поэтому `gen_writing_style`/`gen_visual_style` — `fact`, а `instruction` — только «Стиль описания персонажа» (`char_writing_style`).
+- **Агрегатные карточки.** «Все персонажи» и «Все объекты» строили бриф и теряли защищённый список. Лечение: явный гард каскада (`mode: aggregate`) — ни блока, ни замены narrative; сырые поля, список и синопсис остаются.
+- **Синопсис акта формой не утверждён.** Равные доли — решение по умолчанию (R7): смена формы — один `synopsisFragment` и гейт `meaning:context`, а не правка текста папки.
+- **Пустой блок не должен стирать секции.** Резолвер заменяет narrative и «Персонажи раздела» только при `block`; проверка — карточка без смыслов: промпт байт в байт, кроме фрагмента/плана акта.
+- **Панель и лог расходятся при своём расчёте.** Источник чисел один — `MeaningBriefResult`; UI читает `groupStats`/`droppedGroups`/`tokens`, иначе «≈ N / 1500» в панели не равно логу `[ContextResolver] meaning:`.
+- **`maxChars = 0` не гасит секции акта.** Фрагмент синопсиса и план акта идут вне бюджета брифа; лимит контекста проверяется по `promptTokens`, а не по `brief.tokens`.
+- **Разбиение `brief/` под лимит.** Импорт только из `./brief` (баррель `ai/meaning` публичный); вернуть один `brief.ts` — пробить 500 строк и разойтись с `state.json`.
+- **Арка по заголовку.** `findPlotSource` ищет `gen_plot_short_` по префиксу id; поиск по заголовку «Смыслы» не найдёт текст, и синопсис станет пустым.
+- **Текст отбраковки в `MeaningRejection`.** Добавление `text` в отбракованную строку ломает `deepEqual` гейта `meaning:extraction` (эталон ответа). Лечение: `MeaningRejection` остаётся `{ line, reason }`; показывать «что именно вернула модель» должна сама карточка, а не поле отбраковки.
+- **Процент из времени или из UI.** Процент, посчитанный в компоненте по `done / total`, замирал на многосекундном вызове модели и расходился бы между панелями. Лечение: `extractionPercent` и `progress` живут в сторе и двигаются стадиями; панель только печатает.
+- **Отдельная лента ответа.** Панель с ответом модели поверх карточки дублировала работу: автор смотрел в ленту, а не в карточку, и просил убрать. Лечение: строка пишется сразу и вставляется в свой раздел карточки (`onLine` → `appendLiveLine`), отдельной ленты нет.
+- **Незакрытый объект в потоке.** Если отдавать на каждый кусок, строка появляется обрезанной и не проходит проверку `evidence`. Лечение: объект отдаётся только по закрывающей скобке при глубине 0, незакрытый хвост идёт черновиком и дочитывается `flush`.
+- **Черновик нельзя писать в БД.** Незакрытый объект ещё не прошёл проверку цитаты, слота и длины; запись по нему дала бы строку без провенанса и без возможности отбраковки. Лечение: черновик живёт только в виде карточки (`applyLivePreview`), строка пишется после закрытия объекта.
+- **Срез незаконченного члена у закрытого объекта.** Починка со срезом последнего члена спасает оборванный хвост, но у закрытого объекта `NaN` или лишняя кавычка маскировалась бы «валидной» строкой без полей. Лечение: срез только когда объект не заканчивается на `}`.
+- **Потерянная кавычка глотает ответ.** Без предела открытой строки сканер считает весь остаток одним литералом и не отдаёт ни одной строки. Лечение: `MAX_OPEN_STRING` 600 символов, ошибка `desync` и продолжение со следующего `},{`.
+- **Оборванный ответ и кеш.** Частичный разбор не доказывает, что текст разобран: кеш не ставится, прежние неподтверждённые строки не снимаются (неполный ответ не делает старые смыслы устаревшими), метка остаётся «не вытянуто» и повтор идёт без `force`.
+- **Повторный вызов после невалидного JSON.** Вторая попытка модели присылает тот же текст, поэтому уже принятые строки отсекаются дедупликацией как `duplicate`: это не ошибка разбора и не повод перезаписывать карточку.
+- **Поток и повторная попытка.** Вторая попытка модели начинает ответ заново, а состояние скан-позиции осталось бы в первом ответе. Лечение: `stream.reset()` на попытке > 1 и автоreset при укорочении текста.
+- **Стадия на завершённой записи.** Повторный разбор вставляет новую запись «в работе» рядом с прежней того же субъекта; обновлять стадию можно только у `status = 'running'`, иначе стадия «оживает» в завершённой.
+- **Лимит 500 строк в слайсе и в контрактах.** Перенос `run`/`progress`/`live`/`sources` и вынос разделов в `ai/meaning/slots.ts` понадобились, чтобы `meaning.slice.ts` и `ai/meaning/types.ts` не пробили лимит файла; вернуть их обратно — снова пробить и разойтись с `state.json`.
 
 ## 7. Рецепты расширения
 
-1. **Новый раздел.** Ключ в `MEANING_SLOT_KEYS` / `SCENE_SLOT_KEYS` (или другом наборе слоя) + текст в `SLOT_TEXTS` (Record по объединению ключей — пропуск не компилируется) → миграция существующих строк не нужна, если ключ новый → `meaning:extraction` → `--update`.
-2. **Новый вид субъекта.** `MeaningSubjectKind` + `SOURCE_NODE_TYPES`/`NODE_SUBJECT_KINDS` в `meaningTree.ts` + правило `promptContext` → `meaning:context`.
-3. **Смена бюджета среза.** Константы `MEANING_BRIEF_*` в `brief.ts` и проверки `brief-check`/`context-check` — меняются одним проходом, иначе `meaning:brief` красный.
-4. **Новое правило приёма строки.** `checkMeaningDraft` в `schema.ts` (+ причина в `MeaningRejectionReason`) → фикстура в `scripts/meaning-eval` → инвариант в `SKILL.md`.
-5. **Новая зона базы.** `basis.modules` в брифе → `track.cjs --update "<зона>"` → строка в реестр эволюции.
+1. **Новый раздел.** Ключ в наборе своего слоя (`MEANING_SLOT_KEYS` / `SCENE_SLOT_KEYS` / `ACT_SLOT_KEYS` / …) + текст в `*_TEXTS` этого слоя (Record по ключам слоя — пропуск не компилируется) → миграция существующих строк не нужна, если ключ новый → `meaning:extraction` → `--update`. Ключ, уже занятый другим слоем, безопасен: тексты и проверки живут по слою.
+2. **Новый вид субъекта.** `MeaningSubjectKind` + `slotSetOfKind`/`slotSetOfLayer` + `SUBJECT_NODE_TYPES`/`NODE_SUBJECT_KINDS`/`cardTitleOf` в `meaningTree.ts` + режим и группа в `cascade.ts` + `isMeaningSource`/`sourceKind` в сторе → `meaning:context`, `meaning:tree`-часть гейта.
+3. **Смена бюджета среза.** Константы в `brief/contract.ts` и проверки `brief-check`/`context-check` — меняются одним проходом, иначе `meaning:brief` красный.
+4. **Смена состава групп.** `MEANING_BRIEF_GROUPS` + ветка в `assemble` (`brief/groups.ts`) + режим в `cascade.ts` + подписи в `MeaningPromptPanel` → `meaning:brief`, `meaning:context`.
+5. **Новое назначение поля.** `FieldPurpose` + запись в `FIELD_PURPOSES` (карта обязана покрывать все поля шаблонов) + правило источника в `meaningSource.ts` → `meaning:schema`, `meaning:extraction`.
+6. **Новое правило приёма строки.** `checkMeaningDraft` в `schema.ts` (+ причина в `MeaningRejectionReason`) → фикстура в `scripts/meaning-eval` → инвариант в `SKILL.md`.
+7. **Новая зона базы.** `basis.modules` в брифе → `track.cjs --update "<зона>"` → строка в реестр эволюции.
+8. **Разбиение модуля под лимит.** Файл > 400–500 строк → папка по имени модуля + `index.ts` с прежним публичным контрактом → баррель `ai/meaning` не меняется → `track.cjs --update` пересчитывает `state.json` (файлы и LOC).
+9. **Новый режим каскада.** Ветка в `cascadeModeOf` + разбор в `planMeaningBrief` + гард в `buildMeaningPromptBlock` + сценарий в `context-check` → `meaning:context`; режим без строк не получает пустой блок.
+10. **Новая стадия разбора.** Значение `MeaningExtractionStage` + доля в `MEANING_STAGE_FRACTION` (по возрастанию!) + `report({ stage })` в `extract.ts` на реальном шаге → `meaning:stream`, иначе процент замирает или откатывается.
+11. **Правка потокового разбора.** `stream.ts` (сканер) + сценарий в `stream-check.ts` + `appendLiveLine` для живой вставки → `meaning:stream`; разбор ответа не должен зависеть от того, одним куском он пришёл или по символу.
+12. **Смена правила повтора.** `needsReextractConfirm` / `needsForceRebuild` в `store/meaning/rebuild.ts` (единственный источник решения) + `force` в `run.ts` + текст вопроса в `components/meaning/reextract.ts` → `meaning:stream` (предикаты) → `tsc --noEmit`. Блокировать кнопку по `fresh` нельзя: повтор — авторское решение, а не ошибка.
+13. **Правка черновика и устойчивости потока.** `readDraft` / `parseObject` / `resync` в `stream.ts` + обработчики `onDraft`/`onError` в `extract.ts` + `applyLivePreview` в `store` + `MeaningPreviewRow` в `components` → `meaning:stream` (сканер и вид карточки), `meaning:extraction` (оборванный ответ) → `tsc --noEmit`. Черновик никогда не идёт в БД, а срез членов — только в оборванный хвост.
 
 ## 8. Границы и Definition of done
 
 - Навык не меняет слоты, слои и публичные имена без эскалации: это совместимость данных.
 - Не подменяет авторские строки, не пишет доменный код генераций, не перекладывает слой строки без миграции.
 - Готово, когда: `forge check` зелёный, `track.cjs --check` без дрейфа, профильные `meaning:*` зелёные, `CHANGELOG.md` и реестр эволюции получили строку.
+- Среда без `npm run`: гейты запускаются `node` напрямую (`tsc`, `scripts/meaning-eval/*.mjs`, `scripts/arch-check.mjs`) — EPERM на spawn не красный гейт.
