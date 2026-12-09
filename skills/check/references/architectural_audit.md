@@ -54,7 +54,7 @@
 - React Fast Refresh: компонентные файлы экспортируют только сам компонент; хелперы выносить в локальные `utils.ts` / `components.tsx`.
 
 ### 7. Zero Dead Code & Техдолг
-*(Источник: `docs/project-rules.md#линтер--конвенции`, `docs/techdebt.md`, `.agents/AGENTS.md`)*
+*(Источник: `docs/project-rules.md#линтер--конвенции`, `docs/techdebt.md`, `AGENTS.md` → `rules.path` в `.agents/project.config.json`)*
 - Неиспользуемые импорты, типы, переменные и функции удаляются (префикс `_` не отменяет удаление).
 - Запрет `// TODO` и `// FIXME` в коде: любой долг и компромисс регистрируется в `docs/techdebt.md`.
 - Мертвые (не импортируемые) файлы удаляются.

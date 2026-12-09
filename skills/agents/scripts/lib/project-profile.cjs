@@ -1,16 +1,21 @@
 /**
- * Project profile cache for the agents skill.
- * Stores the branch <-> skills classification used by the 2-stage pull/push.
+ * Project profile for the agents skill.
+ * Two layers:
+ *  - tracked  `.agents/project.config.json` — travels with the project branch (branch, project skills, rules paths)
+ *  - machine  `.agents/.cache/project.json`  — local cache with the full skill classification
  */
 
 const fs = require('fs');
 const path = require('path');
+const { loadRules, saveRules } = require('./rules-locator.cjs');
 
-const DEFAULT_COMMON_SKILLS = ['check', 'debug', 'explorer', 'guide', 'observer', 'resolve', 'short', 'agents'];
+const TRACKED_CONFIG_NAME = 'project.config.json';
 
 function createProjectProfile({ agentsDir, cacheDir, runGit }) {
   const configFile = path.join(cacheDir, 'project.json');
+  const trackedFile = path.join(agentsDir, TRACKED_CONFIG_NAME);
   const skillsDir = path.join(agentsDir, 'skills');
+  const projectRoot = path.resolve(agentsDir, '..');
 
   function getAvailableSkills() {
     if (!fs.existsSync(skillsDir)) return [];
@@ -27,7 +32,7 @@ function createProjectProfile({ agentsDir, cacheDir, runGit }) {
         .filter(Boolean)
         .map((name) => (name === 'initialization' ? 'agents' : name));
     } catch {
-      return DEFAULT_COMMON_SKILLS;
+      return [];
     }
   }
 
@@ -39,22 +44,70 @@ function createProjectProfile({ agentsDir, cacheDir, runGit }) {
     return getAvailableSkills().filter((skill) => !known.has(skill));
   }
 
-  function writeConfig(config) {
-    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
-    fs.writeFileSync(configFile, JSON.stringify(config, null, 2), 'utf-8');
-    config.unclassifiedSkills = getUnclassifiedSkills(config);
-    return config;
-  }
-
-  function getProjectConfig() {
-    if (!fs.existsSync(configFile)) return null;
+  /** Tracked config: the part that must arrive on another host together with the project branch. */
+  function readTracked() {
+    if (!fs.existsSync(trackedFile)) return null;
     try {
-      const config = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
-      config.unclassifiedSkills = getUnclassifiedSkills(config);
-      return config;
+      const data = JSON.parse(fs.readFileSync(trackedFile, 'utf-8'));
+      return data && data.projectBranch ? data : null;
     } catch {
       return null;
     }
+  }
+
+  function writeTracked(config) {
+    const tracked = {
+      version: 1,
+      projectBranch: config.projectBranch,
+      projectSkills: [...(config.projectSkills || [])].sort(),
+      commonSkills: [...(config.commonSkills || [])].sort(),
+      rules: config.rules || loadRules(projectRoot).rules,
+      updatedAt: new Date().toISOString()
+    };
+    fs.writeFileSync(trackedFile, `${JSON.stringify(tracked, null, 2)}\n`, 'utf-8');
+  }
+
+  function writeCache(config) {
+    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(configFile, JSON.stringify({ ...config, updatedAt: new Date().toISOString() }, null, 2), 'utf-8');
+  }
+
+  function writeConfig(config) {
+    writeCache(config);
+    writeTracked(config);
+    const full = { ...config, unclassifiedSkills: getUnclassifiedSkills(config) };
+    return full;
+  }
+
+  function getProjectConfig() {
+    if (fs.existsSync(configFile)) {
+      try {
+        const config = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
+        config.unclassifiedSkills = getUnclassifiedSkills(config);
+        return config;
+      } catch {
+        /* fall through to tracked config */
+      }
+    }
+    const tracked = readTracked();
+    if (!tracked) return null;
+    const remoteCommon = getRemoteCommonSkills();
+    const projectSkills = tracked.projectSkills || [];
+    const trackedCommon = Array.isArray(tracked.commonSkills) ? tracked.commonSkills : [];
+    const hydrated = {
+      projectBranch: tracked.projectBranch,
+      projectSkills,
+      commonSkills: trackedCommon.length > 0
+        ? trackedCommon.filter((skill) => !projectSkills.includes(skill))
+        : (remoteCommon.length > 0
+          ? remoteCommon.filter((skill) => !projectSkills.includes(skill))
+          : getAvailableSkills().filter((skill) => !projectSkills.includes(skill))),
+      updatedAt: tracked.updatedAt || null,
+      hydratedFrom: TRACKED_CONFIG_NAME
+    };
+    writeCache(hydrated);
+    const config = { ...hydrated, unclassifiedSkills: getUnclassifiedSkills(hydrated) };
+    return config;
   }
 
   function setProjectConfig(branch, skills = [], commonSkills = null) {
@@ -68,7 +121,7 @@ function createProjectProfile({ agentsDir, cacheDir, runGit }) {
       projectBranch: branch,
       projectSkills: projSkills.sort(),
       commonSkills: commSkills.sort(),
-      updatedAt: new Date().toISOString()
+      rules: loadRules(projectRoot).rules
     });
   }
 
@@ -101,7 +154,7 @@ function createProjectProfile({ agentsDir, cacheDir, runGit }) {
       projectBranch: config.projectBranch,
       projectSkills: Array.from(projectSkills).sort(),
       commonSkills: Array.from(commonSkills).sort(),
-      updatedAt: new Date().toISOString()
+      rules: config.rules || loadRules(projectRoot).rules
     });
   }
 
@@ -109,6 +162,14 @@ function createProjectProfile({ agentsDir, cacheDir, runGit }) {
     if (!fs.existsSync(configFile)) return false;
     fs.unlinkSync(configFile);
     return true;
+  }
+
+  function getRulesConfig() {
+    return loadRules(projectRoot);
+  }
+
+  function setRulesConfig(patch) {
+    return saveRules(projectRoot, patch);
   }
 
   function getRemoteBranches() {
@@ -144,9 +205,12 @@ function createProjectProfile({ agentsDir, cacheDir, runGit }) {
     setProjectConfig,
     classifySkill,
     resetProjectConfig,
+    getRulesConfig,
+    setRulesConfig,
     getRemoteBranches,
-    getCurrentBranch
+    getCurrentBranch,
+    readTracked
   };
 }
 
-module.exports = { createProjectProfile, DEFAULT_COMMON_SKILLS };
+module.exports = { createProjectProfile, TRACKED_CONFIG_NAME };
