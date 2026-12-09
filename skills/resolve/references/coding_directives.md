@@ -1,6 +1,6 @@
 # Директивы Кодирования (resolve)
 
-Соблюдение правил `AGENTS.md` строго обязательно.
+Соблюдение правил `AGENTS.md` строго обязательно. Расположение файла → `rules.path` в `.agents/project.config.json` (по умолчанию корень проекта), проверка: `node .agents/skills/agents/scripts/sync.cjs rules`.
 
 ## 1. Контракты и Типизация (Strict Contracts & Zero Any)
 - 100% строгая типизация. **Запрет `any` и неявных приведений**.
