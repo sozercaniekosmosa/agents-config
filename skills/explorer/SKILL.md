@@ -17,7 +17,7 @@ description: >
 > [!IMPORTANT]
 > **Ограничение сканирования**:
 > - Запрет сканирования всей базы (`list_dir`, `grep_search`) до уточнения задачи.
-> - Разрешено: правила (`.agents/AGENTS.md`, `docs/`), явные файлы.
+> - Разрешено: правила (`AGENTS.md` — путь `rules.path` в `.agents/project.config.json`, `docs/`), явные файлы.
 > - Непонятности → вопросы в чат / `ask_question`.
 
 > [!IMPORTANT]

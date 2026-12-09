@@ -36,15 +36,15 @@ argument-hint: "[check|report|audit|update] (опционально; по умо
 | `npm run meaning:schema` · `extraction` · `brief` · `context` · `stream` | node-гейты механизма на настоящем коде и `schema.sql` |
 
 <!-- AUTO:MEANING_MEMORY:START -->
-- Синхронизировано: 30.11.2026 07:20 (— @ —)
-- Файлов: 50 · строк: 7 874
-- src/ai/meaning — 19 файл(ов) · 3 825 строк
+- Синхронизировано: 07.12.2026 13:05 (— @ —)
+- Файлов: 50 · строк: 7 969
+- src/ai/meaning — 19 файл(ов) · 3 807 строк
 - src/db/meaning.ts — 1 файл(ов) · 409 строк
-- src/db/meaningSource.ts — 1 файл(ов) · 203 строк
+- src/db/meaningSource.ts — 1 файл(ов) · 294 строк
 - src/db/meaningStatus.ts — 1 файл(ов) · 108 строк
-- src/db/meaningTree.ts — 1 файл(ов) · 357 строк
-- src/store/meaning — 10 файл(ов) · 1 031 строк
-- src/components/meaning — 17 файл(ов) · 1 941 строк
+- src/db/meaningTree.ts — 1 файл(ов) · 372 строк
+- src/store/meaning — 10 файл(ов) · 1 040 строк
+- src/components/meaning — 17 файл(ов) · 1 939 строк
 - Крупнейший файл: src/ai/meaning/cascade.ts — 498 строк · в пределах лимита
 <!-- AUTO:MEANING_MEMORY:END -->
 
@@ -180,6 +180,9 @@ argument-hint: "[check|report|audit|update] (опционально; по умо
 - Диалог подтверждения нельзя тащить в стор: `store/meaning` не импортирует `dialogService` (React). Вопрос — в `components/meaning/reextract.ts`, решение «когда спрашивать и когда форсить» — чистые предикаты `rebuild.ts`.
 - Подпись кнопки разбора после успеха меняется на «Заново» / «Вытянуть заново», но кнопка остаётся включённой: возврат `disabled` по `fresh` снова запирает повторный разбор.
 - Прогон в отдельном `run.ts` — не вкусовщина: возврат `run/progress/live/sources` в `meaning.slice.ts` пробивает лимит 500 строк и расходится с `state.json`; так же `ai/meaning/types.ts` разгружен выносом разделов в `slots.ts`.
+- Закрытый список разделов слоя `entity` написан для персонажа: у объекта или места (предмет, природное образование, локация) модель без правила вида объекта отвечала `{"meanings":[]}` при полных фактах, а метка оставалась `empty`. Лечение: `objectRule` в `prompt.ts` по `kind = 'object'` называет применимые разделы (role — назначение, appearance — визуальные и физические характеристики, state — износ, possession — состав) и требует строк при наличии фактов; менять общий список `entity` под объект запрещено — он один для персонажа и объекта.
+- Правило вида зависит от `kind`, а не только от набора разделов: `buildMeaningSystemPrompt(set)` без вида даёт прежний промпт персонажа, поэтому вызов из `extract.ts` обязан передавать `input.kind`; иначе объект снова вернёт пустой список.
+- Гейты `meaning:*` собирают `@/ai` через esbuild в node: без `define: { 'import.meta.env': '{}' }` бандл падает на `import.meta.env.VITE_*` (proxy в `balanceService`), и проверка красная не по коду.
 
 <!-- FORGE:AUTONOMY:START -->
 > Автономия: навык обновляет себя сам — без уведомлений, без пауз на согласование.

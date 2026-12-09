@@ -119,3 +119,5 @@ Append-only. Пишет node .agents/skills/wizard/scripts/track.cjs --update "<
 - 28.11.2026 18:55 (— @ —) — офлайн-раннеры сведены в scripts/lib/harness.mjs (12 файлов → таблица SUITES); удалён неиспользуемый plotProfile.template.txt; esbuild объявлен явной devDependency; ссылки на wizard:scene-smoke и baseline.card-wizard.json исправлены; файлы: +14/-8/~8/~suites; всего 125 файлов, 16502 строк
 
 - 29.11.2026 10:38 (— @ —) — папка «Смыслы» вместо «Сюжет кратко»: cardMissing и комментарий системных промптов; профиль plot_short по-прежнему матчится по id gen_plot_short; файлы: +0/-0/~2; всего 125 файлов, 16502 строк
+
+- 30.11.2026 12:46 (— @ —) — legacy next-act label in legacy menus; golden baseline refreshed; файлы: +12/-0/~29; всего 137 файлов, 16657 строк

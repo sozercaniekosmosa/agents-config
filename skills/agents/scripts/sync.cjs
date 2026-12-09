@@ -8,7 +8,8 @@
 const fs = require('fs');
 const path = require('path');
 const { createGitRunner, runCommand } = require('./lib/exec-runner.cjs');
-const { createProjectProfile } = require('./lib/project-profile.cjs');
+const { createProjectProfile, TRACKED_CONFIG_NAME } = require('./lib/project-profile.cjs');
+const { createRulesSync } = require('./lib/rules-sync.cjs');
 
 const REPO_URL = 'https://github.com/sozercaniekosmosa/agents-config.git';
 const AGENTS_DIR = path.resolve(__dirname, '../../..');
@@ -27,6 +28,31 @@ const {
   getRemoteBranches,
   getCurrentBranch
 } = createProjectProfile({ agentsDir: AGENTS_DIR, cacheDir: CACHE_DIR, runGit });
+const rulesSync = createRulesSync({ agentsDir: AGENTS_DIR, projectRoot: PROJECT_ROOT, cacheDir: CACHE_DIR, runGit });
+
+function argValue(flag) {
+  const index = process.argv.indexOf(flag);
+  return index > -1 ? process.argv[index + 1] : null;
+}
+
+function positionalArgs(startIndex) {
+  const result = [];
+  const argv = process.argv;
+  for (let i = startIndex; i < argv.length; i += 1) {
+    const value = argv[i];
+    if (value === '--force') continue;
+    if (value === '--rules') {
+      i += 1;
+      continue;
+    }
+    result.push(value);
+  }
+  return result;
+}
+
+function rulesOverride() {
+  return argValue('--rules');
+}
 
 function ensureParentGitignore() {
   if (!fs.existsSync(PROJECT_ROOT)) return;
@@ -126,14 +152,30 @@ function runArchCheck() {
   }
 }
 
-function executePull() {
+function resolvePullBranch() {
   const config = getProjectConfig();
-  if (!config || !config.projectBranch) {
-    console.error('[sync] Error: Project profile not set. Run "sync.cjs project-set <branch> [skills...]" first.');
-    process.exit(1);
+  if (config && config.projectBranch) {
+    return { projectBranch: config.projectBranch, config };
   }
+  runGit('fetch origin --prune', { silent: true });
+  const requested = argValue('--branch');
+  if (requested) return { projectBranch: requested, config: null };
+  const branches = getRemoteBranches();
+  if (branches.length === 1) {
+    console.log(`[sync] No local profile — using the only remote project branch: ${branches[0]}.`);
+    return { projectBranch: branches[0], config: null };
+  }
+  console.error('[sync] Error: Project profile not set and the branch is ambiguous.');
+  console.error(`[sync] Remote project branches: ${branches.length ? branches.join(', ') : 'none'}`);
+  console.error('[sync] Run: sync.cjs pull --branch <branch> (the profile is restored from .agents/project.config.json on that branch).');
+  process.exit(1);
+}
 
-  const { projectBranch } = config;
+function executePull() {
+  const { projectBranch, config } = resolvePullBranch();
+  if (config && config.hydratedFrom) {
+    console.log(`[sync] Project profile restored from ${config.hydratedFrom} (branch: ${projectBranch}).`);
+  }
   console.log(`[sync] Starting 2-stage pull for project: ${projectBranch}...`);
 
   ensureBranch(projectBranch);
@@ -164,6 +206,17 @@ function executePull() {
     console.log(`[sync] Remote branch origin/${projectBranch} not found on origin or already up to date.`);
   }
 
+  rulesSync.applyAfterPull({ force: process.argv.includes('--force'), path: rulesOverride() });
+
+  if (!config) {
+    const hydrated = getProjectConfig();
+    if (hydrated && hydrated.projectBranch) {
+      console.log(`[sync] Project profile restored from ${TRACKED_CONFIG_NAME} (branch: ${hydrated.projectBranch}, skills: [${hydrated.projectSkills.join(', ')}]).`);
+    } else {
+      console.warn(`[sync] Warning: ${TRACKED_CONFIG_NAME} not found on origin/${projectBranch} — profile stays unconfigured.`);
+    }
+  }
+
   console.log('[sync] 2-stage pull completed successfully!');
 }
 
@@ -183,6 +236,7 @@ function executePush(message) {
   }
 
   runArchCheck();
+  rulesSync.preparePush({ path: rulesOverride() });
 
   const { projectBranch, projectSkills = [] } = config;
   console.log(`[sync] Starting 2-stage push for project: ${projectBranch}...`);
@@ -229,6 +283,7 @@ function executePush(message) {
       const diffFilesRaw = runGit(`diff --name-only origin/main...${projectBranch}`, { silent: true }).trim();
       const allChangedFiles = diffFilesRaw ? diffFilesRaw.split('\n').filter(Boolean) : [];
       const commonChanged = allChangedFiles.filter((file) => {
+        if (file === TRACKED_CONFIG_NAME) return false;
         return !projectSkills.some((skill) => file.startsWith(`skills/${skill}/`) || file === `skills/${skill}`);
       });
 
@@ -312,6 +367,21 @@ if (action === 'branches') {
 } else if (action === 'project-reset') {
   resetProjectConfig();
   console.log('[sync] Project profile reset.');
+} else if (action === 'rules') {
+  console.log(JSON.stringify(rulesSync.verify({ path: rulesOverride() }), null, 2));
+} else if (action === 'rules-set') {
+  const nextPath = process.argv[3];
+  if (!nextPath) {
+    console.error('[sync] Error: path is required. Usage: rules-set <relative/path/AGENTS.md>');
+    process.exit(1);
+  }
+  const state = rulesSync.setPath(nextPath);
+  console.log(`[sync] Rules path set: ${state.rules.path} (scope: ${state.rules.scope}, sync: ${state.rules.sync})`);
+  console.log(JSON.stringify({ path: state.rules.path, file: state.file, exists: state.hostExists }));
+} else if (action === 'rules-verify') {
+  const report = rulesSync.verify({ path: rulesOverride() });
+  console.log(JSON.stringify(report, null, 2));
+  if (!report.hostExists) process.exitCode = 1;
 } else if (action === 'unclassified') {
   console.log(JSON.stringify(getUnclassifiedSkills(getProjectConfig())));
 } else if (action === 'classify') {
@@ -327,7 +397,7 @@ if (action === 'branches') {
 } else if (action === 'pull') {
   executePull();
 } else if (action === 'push') {
-  executePush(process.argv.slice(3).join(' ') || 'Update agent config & skills');
+  executePush(positionalArgs(3).join(' ') || 'Update agent config & skills');
 } else if (action === 'status') {
   const config = getProjectConfig();
   const currentBranch = getCurrentBranch();
@@ -345,9 +415,13 @@ if (action === 'branches') {
   } else {
     console.log('Saved project: None (not configured).');
   }
+  const rules = rulesSync.verify();
+  console.log(`Rules file: ${rules.path} (scope: ${rules.scope}, sync: ${rules.sync}, source: ${rules.source})`);
+  if (!rules.hostExists) console.log(`⚠️  Rules file not found: ${rules.path} (run: rules-set <path>)`);
+  if (rules.localDrift) console.log(`⚠️  Rules file has local edits since last sync: ${rules.path}`);
   const status = runGit('status --short');
   console.log(status && status.trim() ? status.trim() : 'Clean. Local .agents working tree has no uncommitted changes.');
 } else {
-  console.error('[sync] Unknown action. Use "branches", "skills", "project-get", "project-set", "project-reset", "unclassified", "classify", "pull", "push", or "status".');
+  console.error('[sync] Unknown action. Use "branches", "skills", "project-get", "project-set", "project-reset", "rules", "rules-set", "rules-verify", "unclassified", "classify", "pull", "push", or "status".');
   process.exit(1);
 }

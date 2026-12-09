@@ -2,8 +2,8 @@
   "version": 1,
   "name": "text-editor",
   "marker": "AUTO:TEXT_EDITOR",
-  "syncedAt": "2026-11-28T15:10:12.504Z",
-  "note": "Высота контейнера без потолка (ADR-0024): clampContainerHeight клампит только снизу полом 5 %, CONTAINER_HEIGHT_MAX удалена, в панели раскладки поле «% ширины» без max + слайдер 5…500 % с динамическим max",
+  "syncedAt": "2026-11-30T05:04:14.092Z",
+  "note": "самосинхронизация — база: + 0/- 0/~ 1; разделы: STATE; инварианты: 0 нарушено",
   "commit": "",
   "branch": "",
   "modules": [
@@ -102,8 +102,8 @@
       "loc": 40
     },
     "src/components/editor/document/build/buildDocumentFromTree.ts": {
-      "hash": "aafd4664102d",
-      "loc": 180
+      "hash": "a8415223af8f",
+      "loc": 189
     },
     "src/components/editor/document/build/useBuildFromTree.ts": {
       "hash": "f75fe34ca76c",
@@ -278,28 +278,28 @@
       "loc": 77
     },
     "src/components/editor/document/sources/SourceTextRow.tsx": {
-      "hash": "c2a01c76f5e0",
-      "loc": 70
+      "hash": "2ff09628cd72",
+      "loc": 87
     },
     "src/components/editor/document/sources/SourcesPanel.tsx": {
-      "hash": "019859c4087f",
+      "hash": "d57864c6783f",
       "loc": 192
     },
     "src/components/editor/document/sources/SourcesTree.tsx": {
-      "hash": "941c2df6d48f",
-      "loc": 250
+      "hash": "f3bb6ebc1e0a",
+      "loc": 251
     },
     "src/components/editor/document/sources/documentSources.ts": {
-      "hash": "78669a7d6333",
-      "loc": 282
+      "hash": "7045bea9cc4e",
+      "loc": 344
     },
     "src/components/editor/document/sources/sourceDrag.ts": {
       "hash": "4756de4d5d63",
       "loc": 64
     },
     "src/components/editor/document/sources/sourceTypes.ts": {
-      "hash": "e2d52a98f82b",
-      "loc": 67
+      "hash": "dce13f0c9902",
+      "loc": 77
     },
     "src/components/editor/document/sources/useDocumentSources.ts": {
       "hash": "1473d496dbe3",

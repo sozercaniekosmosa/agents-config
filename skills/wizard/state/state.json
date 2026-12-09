@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "syncedAt": "2026-11-29T05:38:10.770Z",
-  "note": "папка «Смыслы» вместо «Сюжет кратко»: cardMissing и комментарий системных промптов; профиль plot_short по-прежнему матчится по id gen_plot_short",
+  "syncedAt": "2026-11-30T07:46:34.045Z",
+  "note": "legacy next-act label in legacy menus; golden baseline refreshed",
   "commit": "",
   "branch": "",
   "profiles": [
@@ -33,17 +33,29 @@
     "wizard:store": "node scripts/lib/harness.mjs wizard:store"
   },
   "files": {
+    "scripts/wizard-golden/_probe.ts": {
+      "hash": "f6642301ff08",
+      "loc": 14
+    },
     "scripts/wizard-golden/capture.ts": {
-      "hash": "81c8172dbcf3",
+      "hash": "c00f6ce8a324",
       "loc": 179
     },
     "scripts/wizard-golden/compare.mjs": {
-      "hash": "dd04ebe87f1f",
+      "hash": "3e7355603297",
       "loc": 36
     },
+    "scripts/wizard-golden/dialogue-check.mjs": {
+      "hash": "2c6bb12ec686",
+      "loc": 18
+    },
     "scripts/wizard-golden/dialogue.ts": {
-      "hash": "225a162f7719",
+      "hash": "479e6d3f0f68",
       "loc": 208
+    },
+    "scripts/wizard-golden/elements-check.mjs": {
+      "hash": "3a21ebd8c9d7",
+      "loc": 18
     },
     "scripts/wizard-golden/elements.counting.ts": {
       "hash": "b1db25c0f6d4",
@@ -58,8 +70,8 @@
       "loc": 33
     },
     "scripts/wizard-golden/elements.guided.ts": {
-      "hash": "b6652f0d2b39",
-      "loc": 145
+      "hash": "ad340a489f5b",
+      "loc": 147
     },
     "scripts/wizard-golden/elements.menu.ts": {
       "hash": "5f8d1170a460",
@@ -74,44 +86,80 @@
       "loc": 136
     },
     "scripts/wizard-golden/elements.ts": {
-      "hash": "1b37d76b0e84",
+      "hash": "4ac856534cd9",
       "loc": 34
     },
+    "scripts/wizard-golden/event-smoke.mjs": {
+      "hash": "ac72f1c7a74e",
+      "loc": 18
+    },
     "scripts/wizard-golden/event-smoke.ts": {
-      "hash": "7c60aa04e477",
+      "hash": "920c20b40aab",
       "loc": 101
     },
+    "scripts/wizard-golden/guided-flow-check.mjs": {
+      "hash": "4a3027c3f305",
+      "loc": 17
+    },
     "scripts/wizard-golden/guided-flow.ts": {
-      "hash": "e2f32fe53ccf",
+      "hash": "e29789d107fc",
       "loc": 304
     },
+    "scripts/wizard-golden/options-check.mjs": {
+      "hash": "5bcd884debbe",
+      "loc": 18
+    },
     "scripts/wizard-golden/options.ts": {
-      "hash": "51e92205b824",
+      "hash": "26924555bc8f",
       "loc": 285
     },
+    "scripts/wizard-golden/priority-ui-check.mjs": {
+      "hash": "73c61114cd02",
+      "loc": 19
+    },
     "scripts/wizard-golden/priority-ui.tsx": {
-      "hash": "dbc4f9fb3fb4",
+      "hash": "0dedab65c2a5",
       "loc": 199
     },
+    "scripts/wizard-golden/profiles-check.mjs": {
+      "hash": "6f4181a4f8fe",
+      "loc": 18
+    },
     "scripts/wizard-golden/profiles.ts": {
-      "hash": "2b74c7038a8b",
+      "hash": "87b68c935e66",
       "loc": 317
     },
+    "scripts/wizard-golden/review-check.mjs": {
+      "hash": "2956d2528780",
+      "loc": 18
+    },
     "scripts/wizard-golden/review.ts": {
-      "hash": "001bc0e99e52",
+      "hash": "865215c5d388",
       "loc": 307
     },
+    "scripts/wizard-golden/run.mjs": {
+      "hash": "1b9dc34338b3",
+      "loc": 20
+    },
+    "scripts/wizard-golden/spoiler-ui-check.mjs": {
+      "hash": "019e12d53715",
+      "loc": 19
+    },
     "scripts/wizard-golden/spoiler-ui.tsx": {
-      "hash": "93264474416d",
+      "hash": "e5f3f7c4ba33",
       "loc": 106
     },
+    "scripts/wizard-golden/store-check.mjs": {
+      "hash": "a1402d3d8465",
+      "loc": 19
+    },
     "scripts/wizard-golden/store.ts": {
-      "hash": "36be8cac9da5",
+      "hash": "f2a7d91a78f7",
       "loc": 398
     },
     "scripts/wizard-golden/stubs/ai.ts": {
-      "hash": "d8fc7645af08",
-      "loc": 136
+      "hash": "5f89465bf069",
+      "loc": 138
     },
     "scripts/wizard-golden/stubs/db.ts": {
       "hash": "5b4e657f7892",
@@ -162,8 +210,8 @@
       "loc": 66
     },
     "src/ai/cardWizard/context/selectors.ts": {
-      "hash": "ba09d804940a",
-      "loc": 313
+      "hash": "277166223302",
+      "loc": 312
     },
     "src/ai/cardWizard/context/serialize.ts": {
       "hash": "af6d667d9575",
@@ -218,11 +266,11 @@
       "loc": 156
     },
     "src/components/tree/card-wizard/CardWizardCheckPanel.tsx": {
-      "hash": "fb9e5d616453",
-      "loc": 130
+      "hash": "a30256ade0a1",
+      "loc": 118
     },
     "src/components/tree/card-wizard/CardWizardComposer.tsx": {
-      "hash": "6bca367305d1",
+      "hash": "86774b0c3397",
       "loc": 70
     },
     "src/components/tree/card-wizard/CardWizardHost.tsx": {
@@ -230,32 +278,32 @@
       "loc": 176
     },
     "src/components/tree/card-wizard/CardWizardMenuBlock.tsx": {
-      "hash": "c94072894512",
-      "loc": 138
+      "hash": "5772be6ee5b1",
+      "loc": 137
     },
     "src/components/tree/card-wizard/CardWizardMessageRow.tsx": {
-      "hash": "aafaf6ef634e",
-      "loc": 340
+      "hash": "22b48aec7cd8",
+      "loc": 324
     },
     "src/components/tree/card-wizard/CardWizardOptionPriority.tsx": {
       "hash": "8c138381cd0d",
       "loc": 59
     },
     "src/components/tree/card-wizard/CardWizardStructurePanel.tsx": {
-      "hash": "d3ca4b792cfa",
+      "hash": "737332fba36c",
       "loc": 331
     },
     "src/components/tree/card-wizard/CardWizardStructureRow.tsx": {
-      "hash": "5bbc2608fcd0",
-      "loc": 210
+      "hash": "7e8c9ff94dff",
+      "loc": 203
     },
     "src/components/tree/card-wizard/actions.ts": {
       "hash": "6d1fa61bde39",
       "loc": 53
     },
     "src/components/tree/card-wizard/chat/CardWizardChat.tsx": {
-      "hash": "98fdf0a95f39",
-      "loc": 273
+      "hash": "ca75c0065b1f",
+      "loc": 256
     },
     "src/components/tree/card-wizard/chat/index.ts": {
       "hash": "341df86f0404",
@@ -274,27 +322,27 @@
       "loc": 155
     },
     "src/components/tree/card-wizard/modal/CardWizardModalHeader.tsx": {
-      "hash": "e8ce0a7c3d78",
-      "loc": 185
+      "hash": "c4ea05de50c0",
+      "loc": 177
     },
     "src/components/tree/card-wizard/modal/index.ts": {
       "hash": "0f3ae37ee6ac",
       "loc": 5
     },
     "src/components/tree/card-wizard/options/CardWizardOptionList.tsx": {
-      "hash": "8100ca68ece3",
-      "loc": 170
+      "hash": "ac4635c758bb",
+      "loc": 165
     },
     "src/components/tree/card-wizard/options/CardWizardOptionsBlock.tsx": {
-      "hash": "c31d301aa21b",
-      "loc": 273
+      "hash": "f1b1a1f07490",
+      "loc": 268
     },
     "src/components/tree/card-wizard/options/index.ts": {
       "hash": "7be5da28b82a",
       "loc": 6
     },
     "src/components/tree/card-wizard/options/optionCopy.ts": {
-      "hash": "38ac3b60df44",
+      "hash": "5c83ed356354",
       "loc": 48
     },
     "src/db/cardWizard.ts": {
@@ -342,8 +390,8 @@
       "loc": 158
     },
     "src/shared/cardWizard/guided/flow.ts": {
-      "hash": "f0866f4f2b6e",
-      "loc": 207
+      "hash": "7cbc19d06d02",
+      "loc": 215
     },
     "src/shared/cardWizard/guided/hints.ts": {
       "hash": "5f31fa60129c",
@@ -430,11 +478,11 @@
       "loc": 3
     },
     "src/shared/cardWizard/profiles/plotShort/profile.ts": {
-      "hash": "c988633a90af",
-      "loc": 346
+      "hash": "f89125bf8191",
+      "loc": 345
     },
     "src/shared/cardWizard/profiles/plotShort/systems.ts": {
-      "hash": "6da5c061c8d4",
+      "hash": "2be9bfa87f53",
       "loc": 135
     },
     "src/shared/cardWizard/profiles/plotShortGuide.ts": {
