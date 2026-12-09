@@ -34,13 +34,13 @@ argument-hint: "[check|report|audit|update] (опционально; по умо
 | `... --update "<что изменилось>"` | пересчитать state/AUTO/CHANGELOG |
 
 <!-- AUTO:WIZARD:START -->
-- Синхронизировано: 29.11.2026 10:38 (— @ —)
-- Файлов: 125 · строк: 16 502
-- src/shared/cardWizard — 49 файл(ов) · 6 259 строк
-- src/ai/cardWizard — 23 файл(ов) · 2 175 строк
+- Синхронизировано: 30.11.2026 12:46 (— @ —)
+- Файлов: 137 · строк: 16 657
+- src/shared/cardWizard — 49 файл(ов) · 6 266 строк
+- src/ai/cardWizard — 23 файл(ов) · 2 174 строк
 - src/store/cardWizard — 9 файл(ов) · 1 493 строк
-- src/components/tree/card-wizard — 20 файл(ов) · 2 756 строк
-- scripts/wizard-golden — 23 файл(ов) · 3 715 строк
+- src/components/tree/card-wizard — 20 файл(ов) · 2 685 строк
+- scripts/wizard-golden — 35 файл(ов) · 3 935 строк
 - src/db (сессия) — 1 файл(ов) · 104 строк
 - Профили: act_scenes, event_item, char_body, char_core, char_psycho, char_style, obj_core, obj_physical, obj_visual, plot_short, scene_events, scene_setting, scene_short
 - Наборы: wizard:dialogue, wizard:elements, wizard:event-smoke, wizard:flow, wizard:golden, wizard:options, wizard:priority-ui, wizard:profiles, wizard:review, wizard:spoiler, wizard:store

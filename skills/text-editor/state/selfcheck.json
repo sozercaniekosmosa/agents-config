@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "lastSyncAt": "2026-11-28T15:10:11.354Z",
-  "lastChangeAt": "2026-11-28T15:10:11.354Z",
+  "lastSyncAt": "2026-11-30T05:04:13.876Z",
+  "lastChangeAt": "2026-11-30T05:04:13.876Z",
   "lastDelta": {
     "added": 0,
     "removed": 0,
     "changed": 1
   },
-  "factsHash": "24351a2ca5e02a01796125cdbe5db397d82203e3",
+  "factsHash": "d9912145e6b91ba9318d937aff345cf388d94615",
   "snapshot": {
     "files": {
       "src/components/editor/document/blocks/BlockCell.tsx": "25a60e58aad2",
@@ -31,7 +31,7 @@
       "src/components/editor/document/blocks/sourceState.ts": "c8015c4dc9f8",
       "src/components/editor/document/blocks/TextBlock.tsx": "92e4d3563b12",
       "src/components/editor/document/blocks/TextBlockEditor.tsx": "8c41be26aeac",
-      "src/components/editor/document/build/buildDocumentFromTree.ts": "aafd4664102d",
+      "src/components/editor/document/build/buildDocumentFromTree.ts": "a8415223af8f",
       "src/components/editor/document/build/useBuildFromTree.ts": "f75fe34ca76c",
       "src/components/editor/document/DocumentEditorModal.tsx": "d47caaa2c75b",
       "src/components/editor/document/export/cropImageSource.ts": "7214edbd2de5",
@@ -75,13 +75,13 @@
       "src/components/editor/document/hooks/useImageCropEdit.ts": "e8ec072c5aa0",
       "src/components/editor/document/hooks/useImageWidthResize.ts": "15c1735fb44c",
       "src/components/editor/document/index.ts": "45c0e6521479",
-      "src/components/editor/document/sources/documentSources.ts": "78669a7d6333",
+      "src/components/editor/document/sources/documentSources.ts": "7045bea9cc4e",
       "src/components/editor/document/sources/sourceDrag.ts": "4756de4d5d63",
       "src/components/editor/document/sources/SourceImageRow.tsx": "a14d142e0d5c",
-      "src/components/editor/document/sources/SourcesPanel.tsx": "019859c4087f",
-      "src/components/editor/document/sources/SourcesTree.tsx": "941c2df6d48f",
-      "src/components/editor/document/sources/SourceTextRow.tsx": "c2a01c76f5e0",
-      "src/components/editor/document/sources/sourceTypes.ts": "e2d52a98f82b",
+      "src/components/editor/document/sources/SourcesPanel.tsx": "d57864c6783f",
+      "src/components/editor/document/sources/SourcesTree.tsx": "f3bb6ebc1e0a",
+      "src/components/editor/document/sources/SourceTextRow.tsx": "2ff09628cd72",
+      "src/components/editor/document/sources/sourceTypes.ts": "dce13f0c9902",
       "src/components/editor/document/sources/useDocumentSources.ts": "1473d496dbe3",
       "src/components/editor/document/sources/useSourceDrop.ts": "de23495841cd",
       "src/components/editor/document/sources/useSourceInsert.ts": "fdc442fa7bc8",
@@ -170,35 +170,9 @@
       "meaning_extractions": "node_id,source_hash,extracted_at",
       "meaning_cards": "node_id,subject_node_id,subject_kind"
     },
-    "factsHash": "24351a2ca5e02a01796125cdbe5db397d82203e3"
+    "factsHash": "d9912145e6b91ba9318d937aff345cf388d94615"
   },
   "history": [
-    {
-      "at": "2026-11-28T10:51:07.807Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 5
-      },
-      "lastChangeAt": "2026-11-28T10:51:07.807Z"
-    },
-    {
-      "at": "2026-11-28T10:54:26.114Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 5
-      },
-      "lastChangeAt": "2026-11-28T10:54:26.114Z"
-    },
     {
       "at": "2026-11-28T11:07:41.038Z",
       "failed": [],
@@ -442,6 +416,32 @@
         "changed": 1
       },
       "lastChangeAt": "2026-11-28T15:10:11.354Z"
+    },
+    {
+      "at": "2026-11-30T05:01:53.411Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 6
+      },
+      "lastChangeAt": "2026-11-30T05:01:53.411Z"
+    },
+    {
+      "at": "2026-11-30T05:04:13.876Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "lastChangeAt": "2026-11-30T05:04:13.876Z"
     }
   ]
 }
