@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "name": "validation-card",
+  "marker": "AUTO:VALIDATION_CARD",
+  "syncedAt": "2026-12-09T16:21:27.321Z",
+  "note": "правка карточки: сборка без бюджета для замера (PATCH_UNBOUNDED_BUDGET) и предохранитель после судьи",
+  "commit": "",
+  "branch": "",
+  "modules": [
+    "src/ai/cardCheck",
+    "src/ai/decisions.ts",
+    "src/store/cardCheck.ts",
+    "src/db/cardCheck.ts",
+    "src/components/tree/card-check"
+  ],
+  "files": {
+    "src/ai/cardCheck/codeCheck.ts": {
+      "hash": "43bcf041a2eb",
+      "loc": 163
+    },
+    "src/ai/cardCheck/detail.ts": {
+      "hash": "ea207f426abb",
+      "loc": 150
+    },
+    "src/ai/cardCheck/fix.ts": {
+      "hash": "f7a97d6e3d5b",
+      "loc": 530
+    },
+    "src/ai/cardCheck/index.ts": {
+      "hash": "93134b4fe30e",
+      "loc": 62
+    },
+    "src/ai/cardCheck/items.ts": {
+      "hash": "84d2801bfada",
+      "loc": 358
+    },
+    "src/ai/cardCheck/patch.ts": {
+      "hash": "cfce3fce9023",
+      "loc": 352
+    },
+    "src/ai/cardCheck/requirements.ts": {
+      "hash": "3f009d8d6dc9",
+      "loc": 162
+    },
+    "src/ai/cardCheck/run.ts": {
+      "hash": "a403b4af2c67",
+      "loc": 379
+    },
+    "src/ai/cardCheck/score.ts": {
+      "hash": "a2d4b1d4f44c",
+      "loc": 199
+    },
+    "src/ai/cardCheck/sources.ts": {
+      "hash": "33a0c7132cb2",
+      "loc": 490
+    },
+    "src/ai/cardCheck/state.ts": {
+      "hash": "4a84ab803514",
+      "loc": 49
+    },
+    "src/ai/cardCheck/types.ts": {
+      "hash": "8c7774d73773",
+      "loc": 239
+    },
+    "src/ai/decisions.ts": {
+      "hash": "a6a9f48e706c",
+      "loc": 175
+    },
+    "src/components/tree/card-check/CardCheckButton.tsx": {
+      "hash": "168952b08e0e",
+      "loc": 54
+    },
+    "src/components/tree/card-check/CardCheckHost.tsx": {
+      "hash": "40f028713d36",
+      "loc": 124
+    },
+    "src/components/tree/card-check/CardCheckModal.tsx": {
+      "hash": "49487e3028d8",
+      "loc": 480
+    },
+    "src/components/tree/card-check/CardFixModal.tsx": {
+      "hash": "66c1d9263254",
+      "loc": 209
+    },
+    "src/components/tree/card-check/fix/FixBlockedRow.tsx": {
+      "hash": "fcfda59aebf3",
+      "loc": 35
+    },
+    "src/components/tree/card-check/fix/FixDiffBlock.tsx": {
+      "hash": "b2264e231c51",
+      "loc": 28
+    },
+    "src/components/tree/card-check/fix/FixFindingRow.tsx": {
+      "hash": "d54194a35447",
+      "loc": 36
+    },
+    "src/components/tree/card-check/fix/index.ts": {
+      "hash": "304c866e4048",
+      "loc": 6
+    },
+    "src/components/tree/card-check/fix/useCardFixRun.ts": {
+      "hash": "db2d5191c76b",
+      "loc": 363
+    },
+    "src/components/tree/card-check/index.ts": {
+      "hash": "ba9593c49c0c",
+      "loc": 6
+    },
+    "src/components/tree/card-check/sentenceDiff.ts": {
+      "hash": "7e385c965e6f",
+      "loc": 36
+    },
+    "src/db/cardCheck.ts": {
+      "hash": "f3e90ecaac69",
+      "loc": 160
+    },
+    "src/store/cardCheck.ts": {
+      "hash": "7e80521ab108",
+      "loc": 320
+    }
+  }
+}

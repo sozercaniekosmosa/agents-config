@@ -2,8 +2,8 @@
   "version": 1,
   "name": "text-editor",
   "marker": "AUTO:TEXT_EDITOR",
-  "syncedAt": "2026-11-30T05:04:14.092Z",
-  "note": "самосинхронизация — база: + 0/- 0/~ 1; разделы: STATE; инварианты: 0 нарушено",
+  "syncedAt": "2026-12-09T16:31:49.059Z",
+  "note": "самосинхронизация — база: + 0/- 0/~ 0; факты: схема; разделы: BASE, DATA, STORE, DB, API, CHECKS, STATE; инварианты: 0 нарушено",
   "commit": "",
   "branch": "",
   "modules": [
@@ -14,79 +14,79 @@
   ],
   "files": {
     "src/components/editor/document/DocumentEditorModal.tsx": {
-      "hash": "d47caaa2c75b",
+      "hash": "6ddf1777b71f",
       "loc": 346
     },
     "src/components/editor/document/blocks/BlockCell.tsx": {
-      "hash": "25a60e58aad2",
+      "hash": "4ffbc1dfba89",
       "loc": 287
     },
     "src/components/editor/document/blocks/BlockHeightResizeHandle.tsx": {
-      "hash": "9425d15c46f4",
+      "hash": "0195191aaecc",
       "loc": 37
     },
     "src/components/editor/document/blocks/BlockList.tsx": {
-      "hash": "86f8551222f6",
+      "hash": "8453de42020e",
       "loc": 381
     },
     "src/components/editor/document/blocks/BlockPlaceholder.tsx": {
-      "hash": "5f42448d4fff",
-      "loc": 30
+      "hash": "3279c599aeeb",
+      "loc": 31
     },
     "src/components/editor/document/blocks/BlockRenderer.tsx": {
       "hash": "87f9b2ed18fb",
       "loc": 68
     },
     "src/components/editor/document/blocks/BlockResizeHandle.tsx": {
-      "hash": "50daf02ce1c3",
+      "hash": "4d209465c90d",
       "loc": 31
     },
     "src/components/editor/document/blocks/BlockToolbar.tsx": {
-      "hash": "b87c5dd86889",
-      "loc": 147
+      "hash": "2b11014f4b93",
+      "loc": 118
     },
     "src/components/editor/document/blocks/ContainerBlock.tsx": {
-      "hash": "e06ac9541e06",
-      "loc": 260
+      "hash": "21117f9da69c",
+      "loc": 263
     },
     "src/components/editor/document/blocks/ContainerDropZone.tsx": {
-      "hash": "8734c9fc0eda",
+      "hash": "b920feb81417",
       "loc": 60
     },
     "src/components/editor/document/blocks/ContainerLayoutControls.tsx": {
-      "hash": "0b8d39bc0b89",
-      "loc": 258
+      "hash": "e78b35dbb0a9",
+      "loc": 241
     },
     "src/components/editor/document/blocks/ImageBlock.tsx": {
-      "hash": "dbd8d7b959ba",
+      "hash": "ebc59e8cbce8",
       "loc": 488
     },
     "src/components/editor/document/blocks/ImageBlockActions.tsx": {
-      "hash": "c34aaedf8c0f",
-      "loc": 77
+      "hash": "0ab550fe77a0",
+      "loc": 72
     },
     "src/components/editor/document/blocks/ImageBlockLightbox.tsx": {
       "hash": "fa41164c35db",
       "loc": 48
     },
     "src/components/editor/document/blocks/ImageCaption.tsx": {
-      "hash": "5d154556b341",
-      "loc": 114
+      "hash": "fe59fbe8ab36",
+      "loc": 113
     },
     "src/components/editor/document/blocks/ImageCropOverlay.tsx": {
-      "hash": "66f1924ae5cf",
-      "loc": 220
+      "hash": "d3155c9a81ae",
+      "loc": 217
     },
     "src/components/editor/document/blocks/SourceBadge.tsx": {
-      "hash": "cb48be33b139",
-      "loc": 103
+      "hash": "30022a197386",
+      "loc": 96
     },
     "src/components/editor/document/blocks/TextBlock.tsx": {
-      "hash": "92e4d3563b12",
+      "hash": "903f4c25fd68",
       "loc": 140
     },
     "src/components/editor/document/blocks/TextBlockEditor.tsx": {
-      "hash": "8c41be26aeac",
+      "hash": "6be6e12278bf",
       "loc": 228
     },
     "src/components/editor/document/blocks/documentBlocksContext.tsx": {
@@ -94,7 +94,7 @@
       "loc": 67
     },
     "src/components/editor/document/blocks/fillImageFrame.ts": {
-      "hash": "3a373493f72f",
+      "hash": "af020edc86bd",
       "loc": 136
     },
     "src/components/editor/document/blocks/sourceState.ts": {
@@ -126,7 +126,7 @@
       "loc": 3
     },
     "src/components/editor/document/export/exportHtml.ts": {
-      "hash": "88ec14291c67",
+      "hash": "94c58fac380d",
       "loc": 151
     },
     "src/components/editor/document/export/exportMarkdown.ts": {
@@ -138,36 +138,36 @@
       "loc": 16
     },
     "src/components/editor/document/export/markdownToHtml.ts": {
-      "hash": "6145dc573d59",
-      "loc": 78
+      "hash": "a8a232e2cd46",
+      "loc": 81
     },
     "src/components/editor/document/export/useDocumentExport.ts": {
       "hash": "11801fb12605",
       "loc": 68
     },
     "src/components/editor/document/footer/DocumentFooter.tsx": {
-      "hash": "37841595355d",
+      "hash": "30ce8be64e58",
       "loc": 116
     },
     "src/components/editor/document/footer/DocumentZoomControl.tsx": {
-      "hash": "63f4e56d93c9",
-      "loc": 78
+      "hash": "4501cb8ca5c1",
+      "loc": 61
     },
     "src/components/editor/document/header/AddBlockMenu.tsx": {
-      "hash": "22adfabccb01",
-      "loc": 84
+      "hash": "f54df3da2d23",
+      "loc": 87
     },
     "src/components/editor/document/header/DocumentHeader.tsx": {
-      "hash": "690775a9f026",
-      "loc": 189
+      "hash": "8b2105f61e89",
+      "loc": 140
     },
     "src/components/editor/document/header/DocumentSettingsModal.tsx": {
-      "hash": "7d7b1bd7de76",
-      "loc": 102
+      "hash": "affeaa8dbccf",
+      "loc": 92
     },
     "src/components/editor/document/header/ExportMenu.tsx": {
-      "hash": "47cb7844b2ba",
-      "loc": 69
+      "hash": "68b6233e9b0e",
+      "loc": 72
     },
     "src/components/editor/document/header/usePopoverDismiss.ts": {
       "hash": "e85caa386368",
@@ -274,20 +274,20 @@
       "loc": 73
     },
     "src/components/editor/document/sources/SourceImageRow.tsx": {
-      "hash": "a14d142e0d5c",
-      "loc": 77
+      "hash": "24600eded33e",
+      "loc": 76
     },
     "src/components/editor/document/sources/SourceTextRow.tsx": {
-      "hash": "2ff09628cd72",
+      "hash": "9ede0fde9d12",
       "loc": 87
     },
     "src/components/editor/document/sources/SourcesPanel.tsx": {
-      "hash": "d57864c6783f",
-      "loc": 192
+      "hash": "5120dabbdc66",
+      "loc": 191
     },
     "src/components/editor/document/sources/SourcesTree.tsx": {
-      "hash": "f3bb6ebc1e0a",
-      "loc": 251
+      "hash": "10d67b659bf7",
+      "loc": 256
     },
     "src/components/editor/document/sources/documentSources.ts": {
       "hash": "7045bea9cc4e",
