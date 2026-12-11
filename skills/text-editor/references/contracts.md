@@ -28,7 +28,7 @@
 | `src/components/editor/document/blocks/ImageCropOverlay.tsx` | Наложение подрезки краёв картинки (неразрушающая подрезка). Кадр в этом режиме показывает исходник целиком, а затемнённые полосы — то, что будет срез… |
 | `src/components/editor/document/blocks/SourceBadge.tsx` | Бейдж провенанса источника (TASK-doc-04): откуда пришёл текст блока, изменился ли источник и доступны ли «перейти к источнику» / «обновить из источни… |
 | `src/components/editor/document/blocks/sourceState.ts` | Состояние провенанса источника (TASK-doc-04): «источник изменён» и «источник удалён» вычисляются по текущему тексту узла дерева (ADR-0004, ADR-0008).… |
-| `src/components/editor/document/blocks/TextBlock.tsx` | Текстовый блок документа (TASK-doc-04): в покое — отрендеренный Markdown, при выборе — исходная разметка в textarea. Выравнивание применяется к конте… |
+| `src/components/editor/document/blocks/TextBlock.tsx` | Текстовый блок документа (TASK-doc-04): в покое — отрендеренный Markdown, вход в разметку — двойной клик по тексту (или Enter на выбранном блоке). Вы… |
 | `src/components/editor/document/blocks/TextBlockEditor.tsx` | Режим разметки текстового блока (TASK-doc-04): textarea с авто-ростом, моноширинным шрифтом и собственной ручкой высоты. Сохранение с дебаунсом 400 м… |
 | `src/components/editor/document/build/buildDocumentFromTree.ts` | Сборка каркаса документа из дерева проекта (TASK-doc-08, ADR-0008): чистый модуль без React, стора и DOM, поэтому его поведение проверяется без брауз… |
 | `src/components/editor/document/build/useBuildFromTree.ts` | Действие «Собрать из дерева» (TASK-doc-08, ADR-0008): подтверждение с числом добавляемых блоков, один шаг локальной истории и отчёт «добавлено / проп… |
@@ -124,6 +124,7 @@
 | Константа | Значение |
 | --- | --- |
 | `BLOCK_COLS` | 12 |
+| `BLOCK_TRACKS_PER_COL` | 2 |
 | `CONTAINER_HEIGHT_MIN` | 5 |
 | `DEFAULT_CONTAINER_HEIGHT` | 60 |
 | `DEFAULT_FILL_PANEL_HEIGHT` | 50 |
@@ -142,7 +143,6 @@
 | `FILL_CONTAINER_RATIO` | 1.6 |
 | `FILL_CROP_TOLERANCE` | 0.15 |
 | `FILL_FALLBACK_RATIO` | 1.5 |
-| `FILL_MIN_PANEL_WIDTH` | 8 |
 <!-- GEN:DATA:END -->
 
 - Провенанс: `BlockSourceRef` хранит `nodeId`, `fieldKey`, `capturedAt` и `capturedHash`; удалённый узел — «источник удалён», изменённый хэш — «источник изменён».
@@ -152,8 +152,8 @@
 ## 3. Стор (`@/store`)
 
 <!-- GEN:STORE:START -->
-- Состояние: `isOpen`, `projectId`, `tree`, `selectionId`, `history`, `historyIndex`, `saveStatus`, `lastSavedAt`, `savedTree`, `sourcesPanelWidth`.
-- Действия: `open`, `close`, `load`, `save`, `setTree`, `undo`, `redo`, `selectBlock`, `setSourcesPanelWidth`.
+- Состояние: `isOpen`, `projectId`, `tree`, `selectionId`, `history`, `historyIndex`, `saveStatus`, `lastSavedAt`, `savedTree`, `sourcesPanelWidth`, `sourceFocus`.
+- Действия: `open`, `close`, `load`, `save`, `setTree`, `undo`, `redo`, `selectBlock`, `focusSource`, `setSourcesPanelWidth`.
 - Селекторы: `selectCanRedo`, `selectCanUndo`, `selectHasUnsavedChanges`.
 <!-- GEN:STORE:END -->
 
@@ -197,7 +197,7 @@
 - `layout/imageCrop.ts`: `ImageCropEdge`, `ImageCropFitBox`, `ImageCropFrame`, `clampImageCrop`, `fitImageCropBox`, `imageCropFrame`, `isImageCropped`, `setImageCropEdge`, `shiftImageCropEdge`
 - `layout/packDocumentRows.ts`: `packDocumentRows`
 - `layout/packFillMosaic.ts`: `FillMosaicCell`, `FillMosaicFit`, `FillMosaicItem`, `FillMosaicLayout`, `FillMosaicOptions`, `FillPanelRow`, `packFillMosaic`, `packFillPanelRows`, `swapFillPanelSize`
-- `layout/rowAlignment.ts`: `rowAlignOffset`
+- `layout/rowAlignment.ts`: `BLOCK_TRACKS_PER_COL`, `rowAlignOffset`
 - `schema.ts`: `assertDocumentTree`, `blockSchema`, `blockSourceRefSchema`, `clampSourcesPanelWidth`, `containerBlockSchema`, `createEmptyDocumentSettings`, `createEmptyDocumentTree`, `documentSettingsSchema`, `documentTreeSchema`, `imageBlockSchema` …
 - `sourceHash.ts`: `hashSourceText`
 - `types.ts`: `BLOCK_COLS`, `BLOCK_KIND_LABELS`, `Block`, `BlockAlign`, `BlockFillSize`, `BlockKind`, `BlockLevel`, `BlockSourceRef`, `CONTAINER_FILL_FLOW_LABELS`, `CONTAINER_FILL_FLOW_TITLES` …
@@ -213,7 +213,7 @@
 | `footer` | 2 | `DocumentFooter`, `DocumentFooterProps`, `DocumentZoomControl`, `DocumentZoomControlProps` |
 | `header` | 5 | `AddBlockMenu`, `AddBlockMenuProps`, `DocumentHeader`, `DocumentHeaderProps`, `DocumentSettingsModal`, `DocumentSettingsModalProps` … |
 | `hooks` | 24 | `BLOCK_CELL_SELECTOR`, `BlockDropTarget`, `DOCUMENT_LEVEL_SELECTOR`, `DOCUMENT_ROOT_LEVEL_SELECTOR`, `LevelChild`, `LevelGeometry` … |
-| `sources` | 11 | `DocumentSourceAsset`, `DocumentSourceNode`, `DocumentSourcesSnapshot`, `InsertedSourcesSnapshot`, `SOURCE_DRAG_MIME`, `SourceDragPayload` … |
+| `sources` | 11 | `DocumentSourceAsset`, `DocumentSourceNode`, `DocumentSourcesSnapshot`, `InsertedSourcesSnapshot`, `SourceTextLocation`, `SOURCE_DRAG_MIME` … |
 <!-- GEN:API:END -->
 
 - `DocumentEditorModal` — хост модалки: лениво монтируется в `App.tsx`, открывается `useDocumentStore.getState().open()`, кнопка `PenLine` в `AppHeader` (`onOpenTextEditor`), хоткей Ctrl+Shift+E.
@@ -284,8 +284,10 @@
 - `heightPercent` — процент от ширины, а не пиксели; это единственная высота контейнера, поэтому маленькое значение обрезает текст ячейки, а слайдер коммитит на отпускание, чтобы не забивать историю.
 - Порог обрезки (15 %) и `cover`/`contain` решает домен по измеренной пропорции: до загрузки картинки берётся запасная, по пикселям ячейки это правило не пересчитывается. Подрезанная картинка участвует в упаковке пропорцией видимой области, а `fitImageCropBox` вписывает её в ячейку.
 - Ячейка блока всегда занимает свои колонки: выравнивание применяется содержимым. `justify-self` сужал ячейку → ресайз ширины не менял видимый блок, а выравнивание зависело от размера.
-- Размер изображения — `widthPercent` отдельно от `align`; `stretch` игнорирует процент, а ручка размера снимает stretch тем же шагом истории.
+- Размер изображения — `widthPercent` отдельно от `align`; `stretch` игнорирует процент, а ручка размера снимает stretch тем же шагом истории. Пресеты ширины в корне меняют ширину блока (`span` 3/6/9/12) и ставят картинке 100 % одной правкой, а в ячейке «Заполнителя» — по-прежнему `widthPercent` (ADR-0034). Кнопки «на всю ширину» в тулбаре нет: ширину задают пресеты и ручка колонок, legacy `align: 'stretch'` остаётся моделью и означает заполнение.
 - Раскладка контейнера живёт в блоке (`layout`, одно поле `fillOrder`), не в `settings`; в ячейке мозаики ручка колонок скрыта (ширину задаёт прямоугольник ячейки).
+- Бейдж провенанса ведёт к прочитанной карточке поля по `nodeId` снимка (`findTextSourceLocation`), а не по биту-владельцу: одиночный клик — `focusSource` (сброс поиска, раскрытие веток, подсветка строки, редактор открыт), двойной — закрытие редактора и выбор карточки в дереве проекта (`selectNode`). Иначе переход промахивается мимо строки или закрывает редактор первым кликом.
+- Разметка текста открывается двойным кликом (или Enter на выбранном блоке), а одиночный клик остаётся выбором блока и входом в перенос: `onClick` на просмотре Markdown одновременно запускал жест выбора и правку, из-за чего текст нельзя было перетащить и выделить. `select-none` на просмотре недопустим — при просмотре документа (read-only) двойной жест не открывает разметку и выделение текста остаётся единственным способом его скопировать.
 - Высота textarea зависит и от содержимого, и от ширины: без `ResizeObserver` текст обрезается после ресайза блока. Выход из разметки — по `pointerdown` вне области, а не по blur: иначе ручка высоты схлопывает область до начала перетаскивания.
 - Вложенные модалки стекаются через `useModalStack`: внешний полноэкранный модал отключает свои Esc и клик по оверлею, иначе внутреннее окно настроек закрывается вместе с документом.
 - `useDocumentHotkeys` глушит хоткеи при постороннем `[role="dialog"]`: внутренняя модалка открывается без риска закрыть документ по Esc.

@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "lastSyncAt": "2026-12-09T16:31:48.891Z",
-  "lastChangeAt": "2026-12-09T16:31:48.891Z",
+  "lastSyncAt": "2026-12-11T06:48:51.624Z",
+  "lastChangeAt": "2026-12-11T06:48:51.624Z",
   "lastDelta": {
     "added": 0,
     "removed": 0,
-    "changed": 0
+    "changed": 1
   },
-  "factsHash": "41c664a39a4fc72f192be535ee19ffccf40ef6a5",
+  "factsHash": "df7aaf797a78fc5df73a0bc43a6bf1fe20ff2a83",
   "snapshot": {
     "files": {
-      "src/components/editor/document/blocks/BlockCell.tsx": "4ffbc1dfba89",
+      "src/components/editor/document/blocks/BlockCell.tsx": "d61474870e2f",
       "src/components/editor/document/blocks/BlockHeightResizeHandle.tsx": "0195191aaecc",
-      "src/components/editor/document/blocks/BlockList.tsx": "8453de42020e",
+      "src/components/editor/document/blocks/BlockList.tsx": "4455ea712889",
       "src/components/editor/document/blocks/BlockPlaceholder.tsx": "3279c599aeeb",
       "src/components/editor/document/blocks/BlockRenderer.tsx": "87f9b2ed18fb",
       "src/components/editor/document/blocks/BlockResizeHandle.tsx": "4d209465c90d",
-      "src/components/editor/document/blocks/BlockToolbar.tsx": "2b11014f4b93",
+      "src/components/editor/document/blocks/BlockToolbar.tsx": "38f5ef6de4e6",
       "src/components/editor/document/blocks/ContainerBlock.tsx": "21117f9da69c",
       "src/components/editor/document/blocks/ContainerDropZone.tsx": "b920feb81417",
       "src/components/editor/document/blocks/ContainerLayoutControls.tsx": "e78b35dbb0a9",
@@ -25,11 +25,11 @@
       "src/components/editor/document/blocks/ImageBlock.tsx": "ebc59e8cbce8",
       "src/components/editor/document/blocks/ImageBlockActions.tsx": "0ab550fe77a0",
       "src/components/editor/document/blocks/ImageBlockLightbox.tsx": "fa41164c35db",
-      "src/components/editor/document/blocks/ImageCaption.tsx": "fe59fbe8ab36",
+      "src/components/editor/document/blocks/ImageCaption.tsx": "8eb0d57cc11e",
       "src/components/editor/document/blocks/ImageCropOverlay.tsx": "d3155c9a81ae",
-      "src/components/editor/document/blocks/SourceBadge.tsx": "30022a197386",
+      "src/components/editor/document/blocks/SourceBadge.tsx": "960230b78330",
       "src/components/editor/document/blocks/sourceState.ts": "c8015c4dc9f8",
-      "src/components/editor/document/blocks/TextBlock.tsx": "903f4c25fd68",
+      "src/components/editor/document/blocks/TextBlock.tsx": "ccc4d6aa0fb0",
       "src/components/editor/document/blocks/TextBlockEditor.tsx": "6be6e12278bf",
       "src/components/editor/document/build/buildDocumentFromTree.ts": "a8415223af8f",
       "src/components/editor/document/build/useBuildFromTree.ts": "f75fe34ca76c",
@@ -61,8 +61,8 @@
       "src/components/editor/document/hooks/useDocumentAutosave.ts": "c2f3ac1739fe",
       "src/components/editor/document/hooks/useDocumentEditor/blockPatches.ts": "248306ad8fe9",
       "src/components/editor/document/hooks/useDocumentEditor/index.ts": "86ac151ed623",
-      "src/components/editor/document/hooks/useDocumentEditor/types.ts": "d8594838e9c5",
-      "src/components/editor/document/hooks/useDocumentEditor/useDocumentEditor.ts": "33d7fe796e31",
+      "src/components/editor/document/hooks/useDocumentEditor/types.ts": "14d8ebf201b3",
+      "src/components/editor/document/hooks/useDocumentEditor/useDocumentEditor.ts": "79b0315b5e7b",
       "src/components/editor/document/hooks/useDocumentHistory.ts": "4698f5cc18d2",
       "src/components/editor/document/hooks/useDocumentHotkeys.ts": "c6c2355968ef",
       "src/components/editor/document/hooks/useDocumentImageEditor.ts": "2ebb2b46ea5c",
@@ -75,12 +75,12 @@
       "src/components/editor/document/hooks/useImageCropEdit.ts": "e8ec072c5aa0",
       "src/components/editor/document/hooks/useImageWidthResize.ts": "15c1735fb44c",
       "src/components/editor/document/index.ts": "45c0e6521479",
-      "src/components/editor/document/sources/documentSources.ts": "7045bea9cc4e",
+      "src/components/editor/document/sources/documentSources.ts": "ee90d0884a64",
       "src/components/editor/document/sources/sourceDrag.ts": "4756de4d5d63",
       "src/components/editor/document/sources/SourceImageRow.tsx": "24600eded33e",
-      "src/components/editor/document/sources/SourcesPanel.tsx": "5120dabbdc66",
-      "src/components/editor/document/sources/SourcesTree.tsx": "10d67b659bf7",
-      "src/components/editor/document/sources/SourceTextRow.tsx": "9ede0fde9d12",
+      "src/components/editor/document/sources/SourcesPanel.tsx": "305b20a6347f",
+      "src/components/editor/document/sources/SourcesTree.tsx": "b29d6d2b8ae2",
+      "src/components/editor/document/sources/SourceTextRow.tsx": "b329d51008a0",
       "src/components/editor/document/sources/sourceTypes.ts": "dce13f0c9902",
       "src/components/editor/document/sources/useDocumentSources.ts": "1473d496dbe3",
       "src/components/editor/document/sources/useSourceDrop.ts": "de23495841cd",
@@ -88,18 +88,18 @@
       "src/components/editor/document/sources/useSourcePanelResize.ts": "bff0be0fcded",
       "src/db/document.ts": "df17a0733081",
       "src/shared/document/index.ts": "d51be69f7413",
-      "src/shared/document/layout/blockConstraints.ts": "c557192a2ce0",
+      "src/shared/document/layout/blockConstraints.ts": "87003f277858",
       "src/shared/document/layout/documentViewport.ts": "ba7207b3878e",
       "src/shared/document/layout/fillMosaicPlan.ts": "e9847ce2537e",
       "src/shared/document/layout/fillPanelPlacement.ts": "fa8f6eae6a9e",
       "src/shared/document/layout/imageCrop.ts": "69bfe974f4a2",
       "src/shared/document/layout/packDocumentRows.ts": "7fc621cc8464",
       "src/shared/document/layout/packFillMosaic.ts": "a4c1c23dee5f",
-      "src/shared/document/layout/rowAlignment.ts": "c36bb3b8b835",
+      "src/shared/document/layout/rowAlignment.ts": "d90ba17304ca",
       "src/shared/document/schema.ts": "2cde7c7358df",
       "src/shared/document/sourceHash.ts": "97704503c1e3",
       "src/shared/document/types.ts": "8f1877d99cb4",
-      "src/store/useDocumentStore.ts": "d92135f7f9ec"
+      "src/store/useDocumentStore.ts": "6fbb1fe0d961"
     },
     "constants": {
       "DOCUMENT_VIEWPORT_EVENT": "'document-viewport-change'",
@@ -111,6 +111,7 @@
       "DOCUMENT_ZOOM_WHEEL_SENSITIVITY": "0.0015",
       "DOCUMENT_PAN_MIN_VISIBLE": "48",
       "FRAME_WIDTH": "100",
+      "BLOCK_TRACKS_PER_COL": "2",
       "BLOCK_COLS": "12",
       "MAX_CONTAINER_DEPTH": "5",
       "MIN_CONTAINER_SPAN": "3",
@@ -171,160 +172,9 @@
       "meaning_cards": "node_id,subject_node_id,subject_kind",
       "card_check_results": "node_id,model,verdict,score,summary,items_json,sources_json,items,tokens,checked_at"
     },
-    "factsHash": "41c664a39a4fc72f192be535ee19ffccf40ef6a5"
+    "factsHash": "df7aaf797a78fc5df73a0bc43a6bf1fe20ff2a83"
   },
   "history": [
-    {
-      "at": "2026-11-28T11:29:43.296Z",
-      "failed": [],
-      "regions": [
-        "BASE",
-        "API",
-        "STATE"
-      ],
-      "files": {
-        "added": 1,
-        "removed": 0,
-        "changed": 5
-      },
-      "lastChangeAt": "2026-11-28T11:29:43.296Z"
-    },
-    {
-      "at": "2026-11-28T11:31:19.320Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 1
-      },
-      "lastChangeAt": "2026-11-28T11:31:19.320Z"
-    },
-    {
-      "at": "2026-11-28T11:53:20.283Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 1
-      },
-      "lastChangeAt": "2026-11-28T11:53:20.283Z"
-    },
-    {
-      "at": "2026-11-28T13:04:24.627Z",
-      "failed": [],
-      "regions": [
-        "DATA",
-        "API",
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 3
-      },
-      "lastChangeAt": "2026-11-28T13:04:24.627Z"
-    },
-    {
-      "at": "2026-11-28T13:32:29.821Z",
-      "failed": [],
-      "regions": [],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 0
-      },
-      "lastChangeAt": "2026-11-28T13:04:24.627Z"
-    },
-    {
-      "at": "2026-11-28T13:47:17.605Z",
-      "failed": [],
-      "regions": [
-        "BASE",
-        "DATA",
-        "API",
-        "STATE"
-      ],
-      "files": {
-        "added": 7,
-        "removed": 0,
-        "changed": 23
-      },
-      "lastChangeAt": "2026-11-28T13:47:17.605Z"
-    },
-    {
-      "at": "2026-11-28T13:49:43.871Z",
-      "failed": [],
-      "regions": [
-        "BASE",
-        "API",
-        "STATE"
-      ],
-      "files": {
-        "added": 1,
-        "removed": 0,
-        "changed": 3
-      },
-      "lastChangeAt": "2026-11-28T13:49:43.871Z"
-    },
-    {
-      "at": "2026-11-28T13:50:43.483Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 2
-      },
-      "lastChangeAt": "2026-11-28T13:50:43.483Z"
-    },
-    {
-      "at": "2026-11-28T13:57:50.612Z",
-      "failed": [],
-      "regions": [
-        "BASE",
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 17
-      },
-      "lastChangeAt": "2026-11-28T13:57:50.612Z"
-    },
-    {
-      "at": "2026-11-28T14:04:31.189Z",
-      "failed": [],
-      "regions": [
-        "BASE",
-        "API",
-        "STATE"
-      ],
-      "files": {
-        "added": 1,
-        "removed": 0,
-        "changed": 1
-      },
-      "lastChangeAt": "2026-11-28T14:04:31.189Z"
-    },
-    {
-      "at": "2026-11-28T14:06:22.120Z",
-      "failed": [],
-      "regions": [],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 0
-      },
-      "lastChangeAt": "2026-11-28T14:04:31.189Z"
-    },
     {
       "at": "2026-11-28T14:11:06.034Z",
       "failed": [],
@@ -449,6 +299,150 @@
         "changed": 0
       },
       "lastChangeAt": "2026-12-09T16:31:48.891Z"
+    },
+    {
+      "at": "2026-12-11T06:12:48.187Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "lastChangeAt": "2026-12-09T16:31:48.891Z"
+    },
+    {
+      "at": "2026-12-11T06:13:06.594Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "lastChangeAt": "2026-12-09T16:31:48.891Z"
+    },
+    {
+      "at": "2026-12-11T06:22:26.979Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "lastChangeAt": "2026-12-11T06:22:26.979Z"
+    },
+    {
+      "at": "2026-12-11T06:28:12.768Z",
+      "failed": [],
+      "regions": [
+        "DATA",
+        "API",
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 3
+      },
+      "lastChangeAt": "2026-12-11T06:28:12.768Z"
+    },
+    {
+      "at": "2026-12-11T06:29:25.995Z",
+      "failed": [],
+      "regions": [],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "lastChangeAt": "2026-12-11T06:28:12.768Z"
+    },
+    {
+      "at": "2026-12-11T06:30:22.950Z",
+      "failed": [],
+      "regions": [
+        "BASE",
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "lastChangeAt": "2026-12-11T06:30:22.950Z"
+    },
+    {
+      "at": "2026-12-11T06:37:05.175Z",
+      "failed": [],
+      "regions": [
+        "STORE",
+        "API",
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 6
+      },
+      "lastChangeAt": "2026-12-11T06:37:05.175Z"
+    },
+    {
+      "at": "2026-12-11T06:39:25.803Z",
+      "failed": [],
+      "regions": [],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "lastChangeAt": "2026-12-11T06:37:05.175Z"
+    },
+    {
+      "at": "2026-12-11T06:45:07.105Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 5
+      },
+      "lastChangeAt": "2026-12-11T06:45:07.105Z"
+    },
+    {
+      "at": "2026-12-11T06:45:35.995Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "lastChangeAt": "2026-12-11T06:45:07.105Z"
+    },
+    {
+      "at": "2026-12-11T06:48:51.624Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "lastChangeAt": "2026-12-11T06:48:51.624Z"
     }
   ]
 }
