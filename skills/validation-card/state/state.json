@@ -2,8 +2,8 @@
   "version": 1,
   "name": "validation-card",
   "marker": "AUTO:VALIDATION_CARD",
-  "syncedAt": "2026-12-09T16:21:27.321Z",
-  "note": "правка карточки: сборка без бюджета для замера (PATCH_UNBOUNDED_BUDGET) и предохранитель после судьи",
+  "syncedAt": "2026-12-10T17:37:50.243Z",
+  "note": "имена субъектов канала вынесены в subjectNames.ts; sources.ts под лимитом 500",
   "commit": "",
   "branch": "",
   "modules": [
@@ -23,7 +23,7 @@
       "loc": 150
     },
     "src/ai/cardCheck/fix.ts": {
-      "hash": "f7a97d6e3d5b",
+      "hash": "8ad245fe3c21",
       "loc": 530
     },
     "src/ai/cardCheck/index.ts": {
@@ -31,16 +31,16 @@
       "loc": 62
     },
     "src/ai/cardCheck/items.ts": {
-      "hash": "84d2801bfada",
-      "loc": 358
+      "hash": "14a0cd202992",
+      "loc": 374
     },
     "src/ai/cardCheck/patch.ts": {
       "hash": "cfce3fce9023",
       "loc": 352
     },
     "src/ai/cardCheck/requirements.ts": {
-      "hash": "3f009d8d6dc9",
-      "loc": 162
+      "hash": "eeeeaff558dd",
+      "loc": 163
     },
     "src/ai/cardCheck/run.ts": {
       "hash": "a403b4af2c67",
@@ -51,16 +51,20 @@
       "loc": 199
     },
     "src/ai/cardCheck/sources.ts": {
-      "hash": "33a0c7132cb2",
-      "loc": 490
+      "hash": "03bb93e2553c",
+      "loc": 496
     },
     "src/ai/cardCheck/state.ts": {
       "hash": "4a84ab803514",
       "loc": 49
     },
+    "src/ai/cardCheck/subjectNames.ts": {
+      "hash": "f75a8c3add26",
+      "loc": 46
+    },
     "src/ai/cardCheck/types.ts": {
-      "hash": "8c7774d73773",
-      "loc": 239
+      "hash": "4d0c9cd416ee",
+      "loc": 253
     },
     "src/ai/decisions.ts": {
       "hash": "a6a9f48e706c",
