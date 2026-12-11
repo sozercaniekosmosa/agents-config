@@ -51,9 +51,10 @@ description: >
   - Язык: строго русский (title + body).
   - Суть: описывать только проблемы/требования, НЕ техническое решение.
   - Title: СТРОГО без префиксов (`fix`, `feat`).
-  - Флаги: `--assignee "@me"`, `--label "<bug|enhancement|refactor>"`.
+  - Флаги: `--assignee "@me"`, `--label "<label>"`.
+  - Лейбл: сначала `gh label list` → использовать только существующие в репозитории (типовой набор: `feature`, `bug`, `task`, `story`, `epic`, `documentation`, `deps`, `ci`, `infra`, `devOps`). Отсутствующий лейбл (`enhancement`, `refactor`) → взять ближайший существующий, не создавать новый без согласования.
   - Согласование: ОБЯЗАТЕЛЬНО вывести title/body в чат → получить "Да" перед созданием.
-  - Команда: `gh issue create --title "<title>" --body "<body>" --assignee "@me" --label "<label>"` → зафиксировать `#<issue_number>`.
+  - Команда: `gh issue create --title "<title>" --body-file "<path>" --assignee "@me" --label "<label>"` → зафиксировать `#<issue_number>`. Многострочный body → временный `.md` в `$env:TEMP` (UTF-8 без BOM), чтобы избежать искажения кириллицы.
 
 - **Var 2** → зафиксировать указанный `#<issue_number>`.
 
@@ -86,8 +87,8 @@ description: >
 ```
 
 3. При создании новой ветки:
-   - Привязка: `gh issue develop <issue_number> --name <branch_name>`.
-   - Переход: `git checkout -b <branch_name>`.
+   - Привязка: `gh issue develop <issue_number> --name <branch_name>` (создаёт ветку на remote и линкует Issue).
+   - Переход: `gh issue develop ... --checkout`; если локальный checkout не выполнился (недоступен git-remote, ошибки TLS/credential) → `git checkout -b <branch_name>` от базовой ветки; привязка на remote сохраняется.
 
 ---
 
@@ -258,7 +259,7 @@ description: >
    - СТРОГО без префиксов (`fix`, `feat`).
    - Формат: `<Название фичи> (#<issue_number>)[ <user_number>]` (напр. `Фикс кнопки (#537) 108`).
 4. **Лейблы**:
-   - Авто-определение типа (`bug`, `enhancement`, `refactor`).
+   - Авто-определение типа из существующих (`gh label list`): `feature`, `bug`, `task`, `story`, `epic`, `documentation`, `deps`, `ci`, `infra`, `devOps`.
    - `gh pr create ... --label "<label>"` или `gh pr edit <pr_number> --add-label "<label>"`.
 5. **Флаги `gh pr create`**:
    - `--assignee "@me"`.
@@ -319,6 +320,8 @@ Closes #<issue_number> <!-- или Closes https://github.com/atmus-gpna/asodu-in
 - **Типы**: `feat`, `fix`, `refactor`, `test`, `docs`, `style`, `chore`.
 - **Автозакрытие**: `Closes #<issue_number>`.
 - **CFON**: см. `AGENTS.md`.
+- **Git-remote в ограниченных средах**: при `schannel: SEC_E_NO_CREDENTIALS` / недоступном credential helper → `git -c http.sslBackend=openssl -c credential.helper= -c "http.extraheader=AUTHORIZATION: basic <base64(x-access-token:$(gh auth token))>" fetch|push`. Токен получать через `gh auth token`; в конфиг не записывать.
+- **Хуки husky**: если pre-commit/pre-push падает на `env`/`spawn EPERM` (sandbox) → выполнять `git commit`/`git push` вне sandbox, не отключать хуки `--no-verify`.
 
 ## 🔄 Петля Эволюции Навыка (Feedback Loop)
 

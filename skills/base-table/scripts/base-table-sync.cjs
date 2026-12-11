@@ -3,7 +3,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { spawnSync } = require('child_process');
+const os = require('os');
 
 const ROOT = process.cwd();
 const COMPONENT = 'src/shared/ui/base-table';
@@ -33,7 +34,11 @@ const REQUIRED = [
   'ui/context.tsx',
   'lib/parse-table.ts',
   'lib/utils.ts',
+  'lib/sticky.ts',
+  'lib/variant.ts',
   'constructor/base-table.constructor.tsx',
+  'constructor/constructor-overlay.tsx',
+  'constructor/highlighter.tsx',
   'constructor/registry.ts',
   'constructor/dev-mode.ts',
   'constructor/constants.ts',
@@ -110,25 +115,59 @@ function toComponentRelative(file) {
   return normalized.slice(COMPONENT.length + 1);
 }
 
+/**
+ * Читает stdout git через временный файл и file descriptor.
+ * stdio: 'pipe' (execSync) недоступен в песочницах с запретом именованных каналов: вызов падает,
+ * и детекция изменений молча возвращала «0 файлов» на любом рабочем дереве.
+ * Возвращает null, если git недоступен: вызывающая сторона обязана предупредить, а не считать дерево чистым.
+ */
+function gitOutput(args) {
+  const dirs = [os.tmpdir(), ROOT].filter((dir) => {
+    try {
+      return fs.statSync(dir).isDirectory();
+    } catch (_) {
+      return false;
+    }
+  });
+  for (const dir of dirs) {
+    let file = null;
+    try {
+      file = path.join(dir, '.base-table-git-' + process.pid + '-' + Date.now() + '.txt');
+      const fd = fs.openSync(file, 'w');
+      const result = spawnSync('git', args, { cwd: ROOT, stdio: ['ignore', fd, 'ignore'] });
+      fs.closeSync(fd);
+      const output = fs.readFileSync(file, 'utf8');
+      fs.unlinkSync(file);
+      if (result.error || result.status !== 0) return null;
+      return output;
+    } catch (_) {
+      if (file !== null) {
+        try {
+          fs.unlinkSync(file);
+        } catch (_) {}
+      }
+    }
+  }
+  return null;
+}
+
 function gitChanged(baseRef) {
   const files = new Set();
-  try {
-    const status = execSync('git status --porcelain=v1 -uall', { cwd: ROOT, encoding: 'utf8' });
-    status.split(/\r?\n/).forEach((line) => {
-      if (!line.trim()) return;
-      let file = line.slice(3).trim();
-      if (file.includes(' -> ')) file = file.split(' -> ').pop();
-      if (file.startsWith('"') && file.endsWith('"')) file = file.slice(1, -1);
-      files.add(file);
-    });
-  } catch (_) {}
+  const status = gitOutput(['status', '--porcelain=v1', '-uall']);
+  if (status === null) console.warn('[base-table] git status недоступен → слои задаются только через --mode');
+  (status || '').split(/\r?\n/).forEach((line) => {
+    if (!line.trim()) return;
+    let file = line.slice(3).trim();
+    if (file.includes(' -> ')) file = file.split(' -> ').pop();
+    if (file.startsWith('"') && file.endsWith('"')) file = file.slice(1, -1);
+    files.add(file);
+  });
   if (baseRef) {
-    try {
-      const diff = execSync('git diff --name-only ' + baseRef + '...HEAD', { cwd: ROOT, encoding: 'utf8' });
-      diff.split(/\r?\n/).forEach((line) => {
-        if (line.trim()) files.add(line.trim());
-      });
-    } catch (_) {}
+    const diff = gitOutput(['diff', '--name-only', baseRef + '...HEAD']);
+    if (diff === null) console.warn('[base-table] git diff недоступен для ref ' + baseRef);
+    (diff || '').split(/\r?\n/).forEach((line) => {
+      if (line.trim()) files.add(line.trim());
+    });
   }
   return Array.from(files)
     .map(toComponentRelative)
@@ -154,7 +193,8 @@ function detect(options) {
     sources.add(options.mode);
   }
   const allChanged = sources.size === LAYERS.length;
-  const targets = sources.size === 0 || allChanged ? LAYERS.slice() : LAYERS.filter((layer) => !sources.has(layer));
+  // Все слои изменены → матрице нечего синхронизировать: остаётся полная сверка трёх артефактов.
+  const targets = sources.size === 0 ? LAYERS.slice() : LAYERS.filter((layer) => !sources.has(layer));
   const plan = [];
   sources.forEach((source) => {
     plan.push({ source, target: 'constructor', actions: MATRIX[source].constructor });
@@ -174,7 +214,7 @@ function detect(options) {
     sources: Array.from(sources),
     targets,
     plan: relevantPlan,
-    fullReconciliation: sources.size === 0,
+    fullReconciliation: sources.size === 0 || allChanged,
     inventory,
   };
 }
@@ -204,7 +244,8 @@ function check() {
   const mapPaths = tokens(mapSection, '^-\\s+`([^`]+)`');
   const brokenMap = mapPaths.filter((rel) => !fs.existsSync(path.join(COMPONENT_DIR, rel)));
   brokenMap.forEach((rel) => issues.push('guide.md architecture_map: битая ссылка ' + rel));
-  add(brokenMap.length === 0 ? 'ok' : 'fail', 'guide.md architecture_map: ' + (mapPaths.length - brokenMap.length) + '/' + mapPaths.length + ' путей');
+  if (mapPaths.length === 0) issues.push('guide.md: секция File Architecture Map не найдена или пуста');
+  add(mapPaths.length > 0 && brokenMap.length === 0 ? 'ok' : 'fail', 'guide.md architecture_map: ' + (mapPaths.length - brokenMap.length) + '/' + mapPaths.length + ' путей');
 
   const documented = new Set(mapPaths);
   const untracked = walkComponent(COMPONENT_DIR)
@@ -226,10 +267,12 @@ function check() {
     (name) => !new RegExp('BaseTable[.]' + name + '(?![A-Za-z0-9_])').test(readme),
   );
   undocumentedComponents.forEach((name) => issues.push('README: не описан BaseTable.' + name));
-  add(undocumentedComponents.length === 0 ? 'ok' : 'fail', 'README: покрытие субкомпонентов ' + (components.size - undocumentedComponents.length) + '/' + components.size);
+  if (components.size === 0) issues.push('README: субкомпоненты BaseTable.* не найдены в ui/**');
+  add(components.size > 0 && undocumentedComponents.length === 0 ? 'ok' : 'fail', 'README: покрытие субкомпонентов ' + (components.size - undocumentedComponents.length) + '/' + components.size);
 
   const consoleEntry = readComponent('constructor/base-table.constructor.tsx');
-  const apiBlock = (consoleEntry.split('const api: BaseTableConstructorApi = {')[1] || '').split(/^};/m)[0];
+  const apiStart = consoleEntry.indexOf('createConsoleApi');
+  const apiBlock = apiStart === -1 ? '' : consoleEntry.slice(apiStart).split(/^\}\);?/m)[0];
   const apiMethods = tokens(apiBlock, '^  ([A-Za-z_][A-Za-z0-9_]*):');
   const undocumentedApi = apiMethods.filter(
     (name) =>
@@ -238,19 +281,56 @@ function check() {
       !readme.includes(name + '()'),
   );
   undocumentedApi.forEach((name) => issues.push('README: не описана команда __baseTableConstructor.' + name));
-  add(undocumentedApi.length === 0 ? 'ok' : 'fail', 'README: покрытие консольного API ' + (apiMethods.length - undocumentedApi.length) + '/' + apiMethods.length);
+  if (apiMethods.length === 0) issues.push('base-table.constructor.tsx: команды консольного API не найдены');
+  add(apiMethods.length > 0 && undocumentedApi.length === 0 ? 'ok' : 'fail', 'README: покрытие консольного API ' + (apiMethods.length - undocumentedApi.length) + '/' + apiMethods.length);
 
   const variantUnion = tokens(types, 'variant\\?:\\s*([^;]+);').join(' ');
   const variants = tokens(variantUnion, '"([^"]+)"');
   const undocumentedVariants = variants.filter((name) => !readme.includes('"' + name + '"'));
   undocumentedVariants.forEach((name) => issues.push('README: не описан variant ' + name));
-  add(undocumentedVariants.length === 0 ? 'ok' : 'fail', 'README: покрытие вариантов ' + (variants.length - undocumentedVariants.length) + '/' + variants.length);
+  if (variants.length === 0) issues.push('types.ts: union оси variant не найден');
+  add(variants.length > 0 && undocumentedVariants.length === 0 ? 'ok' : 'fail', 'README: покрытие вариантов ' + (variants.length - undocumentedVariants.length) + '/' + variants.length);
+
+  const headerSource = readComponent('ui/column-header.tsx');
+  const orientationStart = headerSource.indexOf('orientation?:');
+  const orientationBlock =
+    orientationStart === -1 ? '' : headerSource.slice(orientationStart, headerSource.indexOf(';', orientationStart));
+  const orientationValues = tokens(orientationBlock, '"([^"]+)"');
+  const undocumentedOrientation = orientationValues.filter((value) => !readme.includes('"' + value + '"'));
+  undocumentedOrientation.forEach((value) => issues.push('README: не описано значение orientation ' + value));
+  if (orientationValues.length === 0) issues.push('ui/column-header.tsx: ось orientation не найдена');
+  add(orientationValues.length > 0 && undocumentedOrientation.length === 0 ? 'ok' : 'fail', 'README: ось orientation');
 
   const presets = readComponent('constructor/presets.ts');
   const presetVariants = new Set(tokens(presets, 'variant:\\s*"([^"]+)"'));
   const foreignVariants = Array.from(presetVariants).filter((name) => !variants.includes(name));
   foreignVariants.forEach((name) => issues.push('presets.ts: вариант вне рантайм-типа ' + name));
   add(foreignVariants.length === 0 ? 'ok' : 'fail', 'presets.ts: варианты соответствуют типам');
+
+  const generatorSources = ['constructor/view/compact-generator.ts', 'constructor/view/expanded-generator.ts']
+    .map(readComponent)
+    .join('\n');
+  const missingStickyProps = ['stickyHeader', 'stickyColumns', 'stickyRows'].filter(
+    (name) => !generatorSources.includes(name),
+  );
+  missingStickyProps.forEach((name) => issues.push('генераторы: не эмитят ось ' + name));
+  add(missingStickyProps.length === 0 ? 'ok' : 'fail', 'генераторы: оси закрепления');
+
+  const emittedLegacy = ['willykit-bordered', 'willykit-striped'].filter((name) => generatorSources.includes(name));
+  emittedLegacy.forEach((name) => issues.push('генераторы: legacy-токен варианта ' + name));
+  add(emittedLegacy.length === 0 ? 'ok' : 'fail', 'генераторы: без legacy-токенов варианта');
+
+  const generatorFiles = ['constructor/view/compact-generator.ts', 'constructor/view/expanded-generator.ts'];
+  const missingAppearanceAxes = ['striped', 'showColumnBorder'].filter((name) => !generatorSources.includes(name));
+  missingAppearanceAxes.forEach((name) => issues.push('генераторы: не эмитят ось оформления ' + name));
+  const duplicatedDefaults = generatorFiles.filter(
+    (rel) => !readComponent(rel).includes('getDefaultShowColumnBorder'),
+  );
+  duplicatedDefaults.forEach((rel) => issues.push('генераторы: ' + rel + ' не использует общий дефолт showColumnBorder'));
+  add(
+    missingAppearanceAxes.length === 0 && duplicatedDefaults.length === 0 ? 'ok' : 'fail',
+    'генераторы: оси оформления и общий дефолт showColumnBorder',
+  );
 
   const sizeUnion = tokens(types, 'size\\?:\\s*([^;]+);').join(' ');
   const sizes = tokens(sizeUnion, '"([^"]+)"');
@@ -259,7 +339,11 @@ function check() {
   const undocumentedSizes = sizes.filter((name) => !readme.includes('"' + name + '"'));
   foreignSizes.forEach((name) => issues.push('presets.ts: размер вне рантайм-типа ' + name));
   undocumentedSizes.forEach((name) => issues.push('README: не описан size ' + name));
-  add(foreignSizes.length === 0 && undocumentedSizes.length === 0 ? 'ok' : 'fail', 'размеры конструктора и README соответствуют типам');
+  if (sizes.length === 0) issues.push('types.ts: union оси size не найден');
+  add(
+    sizes.length > 0 && foreignSizes.length === 0 && undocumentedSizes.length === 0 ? 'ok' : 'fail',
+    'размеры конструктора и README соответствуют типам',
+  );
 
   const colorBlock = (types.split('export type WillyKitColor =')[1] || '').split(';')[0];
   const colorTokens = new Set(tokens(colorBlock, '"([^"]+)"'));
@@ -280,7 +364,18 @@ function check() {
   const props = tokens(propBlock, '^\\s{2}([A-Za-z][A-Za-z0-9_]*)\\??:');
   const undocumentedProps = Array.from(new Set(props)).filter((name) => name.length > 1 && !readme.includes(name));
   undocumentedProps.forEach((name) => issues.push('README: не описан prop ' + name));
-  add(undocumentedProps.length === 0 ? 'ok' : 'fail', 'README: покрытие публичных props');
+  if (props.length === 0) issues.push('types.ts: публичные props не найдены');
+  add(props.length > 0 && undocumentedProps.length === 0 ? 'ok' : 'fail', 'README: покрытие публичных props');
+
+  const rootSource = readComponent('ui/root.tsx');
+  const rootPropsStart = rootSource.indexOf('export interface RootProps');
+  const rootPropsBlock =
+    rootPropsStart === -1 ? '' : rootSource.slice(rootPropsStart, rootSource.indexOf('\n}', rootPropsStart));
+  const rootProps = tokens(rootPropsBlock, '^  ([A-Za-z][A-Za-z0-9_]*)\\??:');
+  const undocumentedRootProps = Array.from(new Set(rootProps)).filter((name) => !readme.includes(name));
+  undocumentedRootProps.forEach((name) => issues.push('README: не описан prop Root.' + name));
+  if (rootProps.length === 0) issues.push('ui/root.tsx: RootProps не найден');
+  add(rootProps.length > 0 && undocumentedRootProps.length === 0 ? 'ok' : 'fail', 'README: покрытие props Root');
 
   return { component: COMPONENT, issues, checks, ok: issues.length === 0 };
 }
@@ -293,9 +388,15 @@ function printDetect(result) {
   } else {
     console.log('[base-table] изменено файлов: ' + result.changed.length);
     result.changed.forEach((rel) => console.log('  - ' + rel + ' [' + classify(rel) + ']'));
+    if (result.sources.length === LAYERS.length) {
+      console.log('[base-table] изменены все слои → матрица не применяется, выполняется полная сверка (--check)');
+    }
   }
   console.log('[base-table] слои-источники: ' + (result.sources.length ? result.sources.join(', ') : 'не заданы'));
-  console.log('[base-table] цели синхронизации: ' + result.targets.join(', '));
+  console.log(
+    '[base-table] цели синхронизации: ' +
+      (result.targets.length ? result.targets.join(', ') : 'нет (все слои уже изменены)'),
+  );
   result.plan.forEach((item) => {
     console.log('');
     console.log('  ' + LAYER_TITLES[item.source] + ' → ' + LAYER_TITLES[item.target]);
@@ -303,7 +404,9 @@ function printDetect(result) {
   });
   console.log('');
   console.log('[base-table] инвентарь: ' + Object.entries(result.inventory).map(([key, value]) => key + '=' + value).join(', '));
-  console.log('[base-table] далее: применить матрицу, затем --check');
+  console.log(
+    '[base-table] далее: ' + (result.targets.length ? 'применить матрицу, затем --check' : 'полная сверка --check'),
+  );
 }
 
 function printCheck(result) {
