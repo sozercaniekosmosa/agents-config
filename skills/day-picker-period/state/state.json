@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "name": "day-picker-period",
+  "marker": "AUTO:DAY_PICKER_PERIOD",
+  "syncedAt": "2026-12-11T09:55:12.603Z",
+  "note": "baseline",
+  "commit": "f554081",
+  "branch": "develop",
+  "modules": [
+    "src/shared/ui/date-picker-period"
+  ],
+  "files": {
+    "src/shared/ui/date-picker-period/calendar-period.module.css": {
+      "hash": "7006d54c55b1",
+      "loc": 315
+    },
+    "src/shared/ui/date-picker-period/date-picker.types.ts": {
+      "hash": "7a9439a893a1",
+      "loc": 25
+    },
+    "src/shared/ui/date-picker-period/datetime-period.tsx": {
+      "hash": "e14f2b452ded",
+      "loc": 116
+    },
+    "src/shared/ui/date-picker-period/datetime-picker-period.tsx": {
+      "hash": "55a290562dd5",
+      "loc": 306
+    },
+    "src/shared/ui/date-picker-period/day-picker-period.tsx": {
+      "hash": "78c564dbadff",
+      "loc": 251
+    },
+    "src/shared/ui/date-picker-period/index.ts": {
+      "hash": "9ec4766c925f",
+      "loc": 22
+    },
+    "src/shared/ui/date-picker-period/input-period.module.css": {
+      "hash": "169ed43510a7",
+      "loc": 91
+    },
+    "src/shared/ui/date-picker-period/input-period.tsx": {
+      "hash": "e3e5891e9f9d",
+      "loc": 152
+    },
+    "src/shared/ui/date-picker-period/input-year.tsx": {
+      "hash": "61df56c296e0",
+      "loc": 86
+    },
+    "src/shared/ui/date-picker-period/local.ts": {
+      "hash": "e67707341e0c",
+      "loc": 18
+    },
+    "src/shared/ui/date-picker-period/month-picker-period.tsx": {
+      "hash": "c8c0b3ad2ff8",
+      "loc": 243
+    },
+    "src/shared/ui/date-picker-period/switch-date-header.tsx": {
+      "hash": "ab8542137550",
+      "loc": 28
+    },
+    "src/shared/ui/date-picker-period/time-picker.tsx": {
+      "hash": "afa7b953abca",
+      "loc": 91
+    },
+    "src/shared/ui/date-picker-period/utils.ts": {
+      "hash": "62359776ed56",
+      "loc": 153
+    },
+    "src/shared/ui/date-picker-period/year-picker-period.tsx": {
+      "hash": "901657a9c130",
+      "loc": 177
+    }
+  }
+}

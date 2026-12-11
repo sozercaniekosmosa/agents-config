@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "projectBranch": "GPNA.ISGTM-UI",
+  "projectSkills": [
+    "base-table",
+    "bff",
+    "cemis",
+    "confluence",
+    "day-picker-period",
+    "git-dev-merge",
+    "git-flow",
+    "git-review",
+    "react-best-practices",
+    "table-server-filter"
+  ],
+  "commonSkills": [
+    "agents",
+    "check",
+    "clearing",
+    "debug",
+    "explorer",
+    "forge",
+    "guide",
+    "loop",
+    "observer",
+    "pocket",
+    "resolve",
+    "short",
+    "speed"
+  ],
+  "rules": {
+    "path": "AGENTS.md",
+    "repoPath": "AGENTS.md",
+    "scope": "single",
+    "scopes": [],
+    "targets": [],
+    "sync": "none"
+  },
+  "updatedAt": "2026-12-11T10:01:26.629Z"
+}
