@@ -21,7 +21,7 @@ description: >
 
 В центральном репозитории:
 
-- `main`: общие навыки и стандарты (`AGENTS.md`, `EVOLUTION.json`, базовые навыки).
+- `main`: общие навыки и стандарты (файл правил `repoPath`, `EVOLUTION.json`, базовые навыки).
 - `<ветка_проекта>`: специфичные для проекта навыки (напр. `cemis`, `table-server-filter`).
 
 Перед операцией `pull` или `push` агент проверяет текущую привязку проекта:
@@ -59,20 +59,68 @@ description: >
 
 ---
 
+### 📍 Конфигурация проекта и расположение файла правил (`rules`)
+
+Единый источник истины — отслеживаемый файл `.agents/project.config.json` (ветка проекта): он приезжает на любой хост вместе с `pull` и воспроизводит структуру, классификацию навыков и путь файла правил один в один.
+
+```json
+{
+  "version": 1,
+  "projectBranch": "<ветка_проекта>",
+  "projectSkills": ["…"],
+  "commonSkills": ["…"],
+  "rules": { "path": "AGENTS.md", "repoPath": "AGENTS.md", "scope": "single", "scopes": [], "targets": [], "sync": "none" }
+}
+```
+
+Файл проектный: он исключён из stage-1 (в `main` не уходит), машинный кэш `.agents/.cache/project.json` (полная классификация + `unclassifiedSkills`) остаётся локальным.
+
+| Поле | Дефолт | Назначение |
+|---|---|---|
+| `path` | `AGENTS.md` | путь файла правил в проекте (относительно корня) |
+| `repoPath` | `AGENTS.md` | путь того же файла в общем репозитории (`<projectRoot>/.agents/<repoPath>`) |
+| `scope` | `single` | `single` — один файл; `monorepo` — корневой и/или скоупленные |
+| `scopes[]` | `[]` | `{ path, appliesTo[] }` для `monorepo` |
+| `targets[]` | `[]` | декларации адаптеров (`CLAUDE.md`, `.cursor/rules`, …) — только метаданные, файлы не генерируются |
+| `sync` | `none` | обмен содержимым с `repoPath`: `none` → независимые файлы; `pull` / `push` / `mirror` |
+
+**Порядок определения** (`sync.cjs rules`): `rules` из `project.config.json` → корневой `path` → скан ≤3 уровней вглубь (исключая `node_modules`, `.git`, `dist`, `build`, `.trash`, `.tmp`, `.agents`, кэши) → `monorepo` при скоупленных файлах → дефолт `single`.
+
+**Восстановление на новом хосте**: `pull` без профиля определяет ветку (`--branch <ветка>` либо единственная удалённая ветка), выполняет merge и гидрирует профиль из `project.config.json`. Путь `rules.path`, `scope`/`scopes`, `targets` и классификация навыков восстанавливаются из файла; содержимое файла правил — из VCS проекта (или из `repoPath`, если `sync` разрешает `pull`/`mirror`). Отсутствующий `path` → предупреждение, `rules-verify` → код `1`.
+
+**Механика режимов**:
+
+1. `none` (дефолт): `pull`/`push` не трогают содержимое; удалённый `repoPath` восстанавливается из HEAD перед commit — удаление общего файла не уходит в `origin/main`.
+2. `push` / `mirror`: перед stage-1 `path` копируется в `repoPath`.
+3. `pull` / `mirror`: после merge `repoPath` копируется в `path`; локальные правки после последней синхронизации (drift по хешу в `.agents/.cache/rules-state.json`) → пропуск с предупреждением, обход `--force`.
+4. Разовый override без записи в конфиг → флаг `--rules <path>` у любой операции; постоянная смена → `rules-set <path>`.
+
+**Команды**:
+
+- `sync.cjs rules` — разрешённый путь, источник, наличие, drift (JSON).
+- `sync.cjs rules-verify` — тот же отчёт + код возврата `1` при отсутствии файла.
+- `sync.cjs rules-set <path>` — записать `rules.path` в `.agents/project.config.json`.
+- `sync.cjs status` — строка `Rules file: <path> (scope, sync, source)` и предупреждения.
+- `sync.cjs pull --branch <ветка>` — первичная синхронизация без локального профиля.
+
+---
+
 ### 🔄 2-Этапные Операции Синхронизации
 
 1. **Загрузка / Обновление (Pull)**:
-   - Вызов: `/agents pull` (или `/initialization pull`), "загрузи", "обнови", "скачай".
+   - Вызов: `/agents pull` (или `/initialization pull`), "загрузи", "обнови", "скачай"; первый запуск на новом хосте → `pull --branch <ветка>`.
    - Действие: `node .agents/skills/agents/scripts/sync.cjs pull`
-   - **Этап 1 (Общие навыки)**: `fetch origin main` → `merge origin/main` (обновление общих навыков и `AGENTS.md`).
+   - **Восстановление профиля**: отсутствующий `.cache/project.json` гидрируется из `.agents/project.config.json` (ветка, `projectSkills`, `commonSkills`, `rules`).
+   - **Этап 1 (Общие навыки)**: `fetch origin main` → `merge origin/main` (обновление общих навыков и файла правил `repoPath`, если `rules.sync` разрешает `pull`/`mirror`).
    - **Этап 2 (Проектные навыки)**: `fetch origin <ветка_проекта>` → `merge origin/<ветка_проекта>` (обновление проектных навыков).
 
 2. **Публикация Изменений (Push)**:
    - Вызов: `/agents push [сообщение коммита]` (или `/initialization push`), "сохрани", "запуш", "опубликуй", "отправь".
    - **Предварительный аудит**: проверка `sync.cjs unclassified`. При наличии неклассифицированных навыков → обязательный запрос пользователю и вызов `sync.cjs classify <навык> <common|project>`.
    - Действие: `node .agents/skills/agents/scripts/sync.cjs push "сообщение"`
-   - **Этап 1 (Общие навыки)**: коммит и изолированный пуш общих навыков и стандартов в `origin main` (без утечки специфичных проектных навыков в главную ветку).
+   - **Этап 1 (Общие навыки)**: коммит и изолированный пуш общих навыков и стандартов в `origin main` (без утечки специфичных проектных навыков в главную ветку; файл правил — по `rules.sync`).
    - **Этап 2 (Проектные навыки)**: коммит и пуш проектных навыков в `origin <ветка_проекта>`.
+   - **Обход Quality Gate**: `arch-check.cjs` валидирует host-проект; при pre-existing нарушениях, не связанных с навыками → `--no-verify` или `SYNC_NO_VERIFY=1`.
 
 3. **Интерактивный Режим (по умолчанию)**:
    - При вызове `/agents` без аргументов агент задает вопрос пользователю через `ask_question`:
@@ -80,6 +128,13 @@ description: >
      - Опция 2: `[Pull: Скачать обновленные навыки и стандарты]` -> проверить ветку проекта и выполнить `sync.cjs pull`.
      - Опция 3: `[Push: Опубликовать текущие изменения навыков]` -> проверить ветку проекта и выполнить `sync.cjs push`.
      - Опция 4: `[Project: Переключить/сбросить ветку проекта]` -> `sync.cjs project-reset`.
+
+4. **Ограниченные среды (Windows sandbox / CI)**:
+   - Запрет pipe-перехвата `stdio` у дочерних процессов → `execSync/spawnSync` падает с `EPERM`.
+   - `sync.cjs` перехватывает вывод через временные файлы (`scripts/lib/exec-runner.cjs`), pipe не используется.
+   - Git-over-HTTPS через schannel → `SEC_E_NO_CREDENTIALS` → автоматический ретрай с `-c http.sslBackend=openssl` (bundled CA).
+   - Неинтерактивность: `GIT_TERMINAL_PROMPT=0`, `GCM_INTERACTIVE=never`, `GIT_EDITOR=true`.
+   - Диагностика: `sync.cjs status` → ветка, профиль проекта, неклассифицированные навыки, состояние дерева.
 
 ---
 
@@ -126,8 +181,9 @@ description: >
 ### Этап 1: Предварительный анализ и Анонс структуры
 
 1. Сканировать файлы проекта (`package.json`, `tsconfig.json`, структуру `src/`).
-2. Вывести пользователю план интерактивной инициализации строго по шаблону `references/interview_structure.md` (Раздел 1).
-3. Запросить подтверждение перехода к диалогу.
+2. Определить расположение файла правил: `node .agents/skills/agents/scripts/sync.cjs rules`. Если файл не найден или найдено несколько в монорепо → `ask_question` (корневой/скоупленные) → `rules-set <path>`.
+3. Вывести пользователю план интерактивной инициализации строго по шаблону `references/interview_structure.md` (Раздел 1).
+4. Запросить подтверждение перехода к диалогу.
 
 ---
 

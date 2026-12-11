@@ -17,7 +17,7 @@ description: >
 > [!IMPORTANT]
 > **Ограничение сканирования**:
 > - Запрет сканирования всей базы (`list_dir`, `grep_search`) до уточнения задачи.
-> - Разрешено: правила (`.agents/AGENTS.md`, `docs/`), явные файлы.
+> - Разрешено: правила (`AGENTS.md` — путь `rules.path` в `.agents/project.config.json`, `docs/`), явные файлы.
 > - Непонятности → вопросы в чат / `ask_question`.
 
 > [!IMPORTANT]
@@ -43,7 +43,7 @@ description: >
 1. **Сбор требований и стресс-тест**: оценка запроса & контекста → выявление неявных допущений & рисков (edge-cases, failure modes) → итеративный опрос по развилкам (1 развилка за раз) → согласование проверок. При мелких фиксах → Fast Track (пропуск 3 вариантов). **[Остановка: согласие на переход к вариантам / Fast Track]**
 2. **3 Варианта**: формирование подходов (Быстрый, Рекомендуемый, Масштабируемый) с фиксацией компромиссов (trade-offs) в сжатом виде по правилам `.agents/skills/short/SKILL.md` → [options_structure.md](references/options_structure.md). **[Остановка: опрос/согласие на выбор варианта]**
 3. **Составление ТЗ**: цель → приемка → архитектурный план (слои из docs/architecture.md) → проверка. **[Остановка: согласие на создание TASK-файлов]**
-4. **TASK-файлы**: декомпозиция в `./TASK-[kebab-name].md` (100–150 строк, Zero Dead Code, блок `[DELETE]`, `TROUBLESHOOTING.md` при багах plg) → [task_template.md](references/task_template.md). **[Остановка: согласие на финализацию/запуск]**
+4. **TASK-файлы**: декомпозиция в `.trash/agent-scratch/tasks/[kebab-name]/TASK-[kebab-name].md` (100–150 строк, Zero Dead Code, блок `[DELETE]`, `TROUBLESHOOTING.md` при багах plg) → [task_template.md](references/task_template.md). **[Остановка: согласие на финализацию/запуск]**
 5. **Финализация**: выбор сценария handoff (TASK-файлы, Pure Q&A, Прямой `/resolve` / Fast Track) → [handoff_scenarios.md](references/handoff_scenarios.md).
 6. **Петля Эволюции Навыка (Feedback Loop)**:
    - Анализ концептуальных сдвигов: проверить, затронуло ли проектирование базовые принципы explorer или других навыков.
