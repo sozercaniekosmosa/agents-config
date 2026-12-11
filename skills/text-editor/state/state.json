@@ -2,8 +2,8 @@
   "version": 1,
   "name": "text-editor",
   "marker": "AUTO:TEXT_EDITOR",
-  "syncedAt": "2026-12-09T16:31:49.059Z",
-  "note": "самосинхронизация — база: + 0/- 0/~ 0; факты: схема; разделы: BASE, DATA, STORE, DB, API, CHECKS, STATE; инварианты: 0 нарушено",
+  "syncedAt": "2026-12-11T06:48:51.988Z",
+  "note": "Убрана кнопка «на всю ширину» из тулбара выравнивания",
   "commit": "",
   "branch": "",
   "modules": [
@@ -18,16 +18,16 @@
       "loc": 346
     },
     "src/components/editor/document/blocks/BlockCell.tsx": {
-      "hash": "4ffbc1dfba89",
-      "loc": 287
+      "hash": "d61474870e2f",
+      "loc": 281
     },
     "src/components/editor/document/blocks/BlockHeightResizeHandle.tsx": {
       "hash": "0195191aaecc",
       "loc": 37
     },
     "src/components/editor/document/blocks/BlockList.tsx": {
-      "hash": "8453de42020e",
-      "loc": 381
+      "hash": "4455ea712889",
+      "loc": 384
     },
     "src/components/editor/document/blocks/BlockPlaceholder.tsx": {
       "hash": "3279c599aeeb",
@@ -42,8 +42,8 @@
       "loc": 31
     },
     "src/components/editor/document/blocks/BlockToolbar.tsx": {
-      "hash": "2b11014f4b93",
-      "loc": 118
+      "hash": "38f5ef6de4e6",
+      "loc": 121
     },
     "src/components/editor/document/blocks/ContainerBlock.tsx": {
       "hash": "21117f9da69c",
@@ -70,20 +70,20 @@
       "loc": 48
     },
     "src/components/editor/document/blocks/ImageCaption.tsx": {
-      "hash": "fe59fbe8ab36",
-      "loc": 113
+      "hash": "8eb0d57cc11e",
+      "loc": 120
     },
     "src/components/editor/document/blocks/ImageCropOverlay.tsx": {
       "hash": "d3155c9a81ae",
       "loc": 217
     },
     "src/components/editor/document/blocks/SourceBadge.tsx": {
-      "hash": "30022a197386",
-      "loc": 96
+      "hash": "960230b78330",
+      "loc": 109
     },
     "src/components/editor/document/blocks/TextBlock.tsx": {
-      "hash": "903f4c25fd68",
-      "loc": 140
+      "hash": "ccc4d6aa0fb0",
+      "loc": 141
     },
     "src/components/editor/document/blocks/TextBlockEditor.tsx": {
       "hash": "6be6e12278bf",
@@ -218,12 +218,12 @@
       "loc": 5
     },
     "src/components/editor/document/hooks/useDocumentEditor/types.ts": {
-      "hash": "d8594838e9c5",
-      "loc": 108
+      "hash": "14d8ebf201b3",
+      "loc": 113
     },
     "src/components/editor/document/hooks/useDocumentEditor/useDocumentEditor.ts": {
-      "hash": "33d7fe796e31",
-      "loc": 353
+      "hash": "79b0315b5e7b",
+      "loc": 382
     },
     "src/components/editor/document/hooks/useDocumentHistory.ts": {
       "hash": "4698f5cc18d2",
@@ -278,20 +278,20 @@
       "loc": 76
     },
     "src/components/editor/document/sources/SourceTextRow.tsx": {
-      "hash": "9ede0fde9d12",
-      "loc": 87
+      "hash": "b329d51008a0",
+      "loc": 90
     },
     "src/components/editor/document/sources/SourcesPanel.tsx": {
-      "hash": "5120dabbdc66",
-      "loc": 191
+      "hash": "305b20a6347f",
+      "loc": 227
     },
     "src/components/editor/document/sources/SourcesTree.tsx": {
-      "hash": "10d67b659bf7",
-      "loc": 256
+      "hash": "b29d6d2b8ae2",
+      "loc": 260
     },
     "src/components/editor/document/sources/documentSources.ts": {
-      "hash": "7045bea9cc4e",
-      "loc": 344
+      "hash": "ee90d0884a64",
+      "loc": 370
     },
     "src/components/editor/document/sources/sourceDrag.ts": {
       "hash": "4756de4d5d63",
@@ -326,8 +326,8 @@
       "loc": 11
     },
     "src/shared/document/layout/blockConstraints.ts": {
-      "hash": "c557192a2ce0",
-      "loc": 217
+      "hash": "87003f277858",
+      "loc": 230
     },
     "src/shared/document/layout/documentViewport.ts": {
       "hash": "ba7207b3878e",
@@ -354,8 +354,8 @@
       "loc": 418
     },
     "src/shared/document/layout/rowAlignment.ts": {
-      "hash": "c36bb3b8b835",
-      "loc": 44
+      "hash": "d90ba17304ca",
+      "loc": 52
     },
     "src/shared/document/schema.ts": {
       "hash": "2cde7c7358df",
@@ -370,8 +370,8 @@
       "loc": 305
     },
     "src/store/useDocumentStore.ts": {
-      "hash": "d92135f7f9ec",
-      "loc": 202
+      "hash": "6fbb1fe0d961",
+      "loc": 222
     }
   }
 }

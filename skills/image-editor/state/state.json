@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "name": "image-editor",
+  "marker": "AUTO:IMAGE_EDITOR",
+  "syncedAt": "2026-12-11T06:54:05.719Z",
+  "note": "baseline: карта редактора изображений, инварианты, ловушки Fabric/растра/промпта",
+  "commit": "",
+  "branch": "",
+  "modules": [
+    "src/components/editor/image",
+    "src/ai/canvas",
+    "src/ai/backgroundRemoval"
+  ],
+  "files": {
+    "src/ai/backgroundRemoval/alpha.ts": {
+      "hash": "d5828ec5ff7e",
+      "loc": 173
+    },
+    "src/ai/backgroundRemoval/client.ts": {
+      "hash": "b985cac44c85",
+      "loc": 123
+    },
+    "src/ai/backgroundRemoval/index.ts": {
+      "hash": "331cc7bf7506",
+      "loc": 3
+    },
+    "src/ai/backgroundRemoval/service.ts": {
+      "hash": "61ebdbc0dbde",
+      "loc": 71
+    },
+    "src/ai/backgroundRemoval/types.ts": {
+      "hash": "e355612ffc09",
+      "loc": 75
+    },
+    "src/ai/backgroundRemoval/worker.ts": {
+      "hash": "8cef154f4c68",
+      "loc": 222
+    },
+    "src/ai/canvas/export.ts": {
+      "hash": "c1bf3b34b7bc",
+      "loc": 52
+    },
+    "src/ai/canvas/index.ts": {
+      "hash": "b03f48fdc727",
+      "loc": 38
+    },
+    "src/ai/canvas/layout.ts": {
+      "hash": "c6c3c7354ecf",
+      "loc": 48
+    },
+    "src/ai/canvas/render.ts": {
+      "hash": "37a65454df6b",
+      "loc": 85
+    },
+    "src/ai/canvas/types.ts": {
+      "hash": "fe1307eb5ff8",
+      "loc": 41
+    },
+    "src/components/editor/image/BgRemovalProgressModal.tsx": {
+      "hash": "fc404c6c99b9",
+      "loc": 71
+    },
+    "src/components/editor/image/BgRemovalSettingsModal.tsx": {
+      "hash": "7c1eb7f4fe79",
+      "loc": 228
+    },
+    "src/components/editor/image/CropDimensionsControl.tsx": {
+      "hash": "ae0317ed40f1",
+      "loc": 193
+    },
+    "src/components/editor/image/DimensionPresetsMenu.tsx": {
+      "hash": "92a1c6ea8c21",
+      "loc": 193
+    },
+    "src/components/editor/image/ImageEditorBottomPromptPanel.tsx": {
+      "hash": "892640c7d8d5",
+      "loc": 393
+    },
+    "src/components/editor/image/ImageEditorCanvas.tsx": {
+      "hash": "d3f869ef79d7",
+      "loc": 404
+    },
+    "src/components/editor/image/ImageEditorHeaderControls.tsx": {
+      "hash": "825b66e113e6",
+      "loc": 142
+    },
+    "src/components/editor/image/ImageEditorModal.tsx": {
+      "hash": "08c664a61bda",
+      "loc": 413
+    },
+    "src/components/editor/image/ImageEditorRightPanel.tsx": {
+      "hash": "4768ab87d78a",
+      "loc": 255
+    },
+    "src/components/editor/image/ImageEditorToolbar.tsx": {
+      "hash": "55affa014558",
+      "loc": 128
+    },
+    "src/components/editor/image/ImageSaveModal.tsx": {
+      "hash": "41b4b62715d9",
+      "loc": 105
+    },
+    "src/components/editor/image/LayerDimensionsControl.tsx": {
+      "hash": "89ae5155436b",
+      "loc": 254
+    },
+    "src/components/editor/image/LayersTab.tsx": {
+      "hash": "f0ccc4f36500",
+      "loc": 460
+    },
+    "src/components/editor/image/PromptsTab.tsx": {
+      "hash": "b99c2a7497b9",
+      "loc": 224
+    },
+    "src/components/editor/image/RegionPromptModal.tsx": {
+      "hash": "d2d29aeb3915",
+      "loc": 128
+    },
+    "src/components/editor/image/SourcesTab.tsx": {
+      "hash": "a582bce85abb",
+      "loc": 200
+    },
+    "src/components/editor/image/components/EditorHeaderBar.tsx": {
+      "hash": "019891ee15b4",
+      "loc": 175
+    },
+    "src/components/editor/image/components/EditorModalsHost.tsx": {
+      "hash": "6f9896e44d04",
+      "loc": 122
+    },
+    "src/components/editor/image/components/EditorShellLayout.tsx": {
+      "hash": "5f4730297837",
+      "loc": 50
+    },
+    "src/components/editor/image/dimensionPresets.ts": {
+      "hash": "3992d8622e37",
+      "loc": 109
+    },
+    "src/components/editor/image/editorHelpers.tsx": {
+      "hash": "345b1be86864",
+      "loc": 46
+    },
+    "src/components/editor/image/hooks/useBgRemovalFlow.ts": {
+      "hash": "3e1ed79e692e",
+      "loc": 132
+    },
+    "src/components/editor/image/hooks/useCanvasDrawing.ts": {
+      "hash": "fea6c34c8294",
+      "loc": 349
+    },
+    "src/components/editor/image/hooks/useCanvasHistory.ts": {
+      "hash": "5502b02a06ba",
+      "loc": 343
+    },
+    "src/components/editor/image/hooks/useCanvasHotkeys.ts": {
+      "hash": "73818594f560",
+      "loc": 144
+    },
+    "src/components/editor/image/hooks/useCanvasInit.ts": {
+      "hash": "585637cfeb62",
+      "loc": 254
+    },
+    "src/components/editor/image/hooks/useCanvasLayers.ts": {
+      "hash": "94ded733b31c",
+      "loc": 559
+    },
+    "src/components/editor/image/hooks/useCanvasTools.ts": {
+      "hash": "6c1342535e05",
+      "loc": 361
+    },
+    "src/components/editor/image/hooks/useCanvasViewport.ts": {
+      "hash": "6d141fc2b6ff",
+      "loc": 72
+    },
+    "src/components/editor/image/hooks/useEditorCanvasControls.ts": {
+      "hash": "d97c6b498e3a",
+      "loc": 134
+    },
+    "src/components/editor/image/hooks/useImageEditorGeneration.ts": {
+      "hash": "12d61d3efe79",
+      "loc": 176
+    },
+    "src/components/editor/image/hooks/useImageEditorPrompts.ts": {
+      "hash": "fe465e2d105d",
+      "loc": 323
+    },
+    "src/components/editor/image/hooks/useImageEditorSave.ts": {
+      "hash": "5b6815328a57",
+      "loc": 174
+    },
+    "src/components/editor/image/hooks/useReferenceImages.ts": {
+      "hash": "02052e77fc94",
+      "loc": 46
+    },
+    "src/components/editor/image/index.ts": {
+      "hash": "c9c3c895113b",
+      "loc": 18
+    },
+    "src/components/editor/image/services/aiModeService.ts": {
+      "hash": "6ee2e7902201",
+      "loc": 278
+    },
+    "src/components/editor/image/services/boxBlur.ts": {
+      "hash": "1edc3e2c3978",
+      "loc": 57
+    },
+    "src/components/editor/image/services/canvasUtils.ts": {
+      "hash": "6d0e98537aac",
+      "loc": 204
+    },
+    "src/components/editor/image/services/cropService.ts": {
+      "hash": "735a4d2ab27e",
+      "loc": 192
+    },
+    "src/components/editor/image/services/exportService.ts": {
+      "hash": "deda9e8fcf75",
+      "loc": 122
+    },
+    "src/components/editor/image/services/layerClipboardService.ts": {
+      "hash": "ae2d9c70823f",
+      "loc": 114
+    },
+    "src/components/editor/image/services/promptBuilderCore.ts": {
+      "hash": "904ced68c67a",
+      "loc": 158
+    },
+    "src/components/editor/image/services/promptStateResolver.ts": {
+      "hash": "f2654f31e26f",
+      "loc": 347
+    },
+    "src/components/editor/image/services/rasterService.ts": {
+      "hash": "ab8c2c27f534",
+      "loc": 137
+    },
+    "src/components/editor/image/services/schemas.ts": {
+      "hash": "add3e3ebe7ce",
+      "loc": 90
+    },
+    "src/components/editor/image/services/spatialLayoutService.ts": {
+      "hash": "fb4322b0df39",
+      "loc": 283
+    },
+    "src/components/editor/image/sources-tab/SourceGalleryItem.tsx": {
+      "hash": "be906979302b",
+      "loc": 79
+    },
+    "src/components/editor/image/sources-tab/SourceHoverPreview.tsx": {
+      "hash": "6a6d52217a06",
+      "loc": 81
+    },
+    "src/components/editor/image/sources-tab/source-types.ts": {
+      "hash": "e1cda7910a30",
+      "loc": 77
+    },
+    "src/components/editor/image/sources-tab/useSourceGroups.ts": {
+      "hash": "6d92837ec443",
+      "loc": 188
+    },
+    "src/components/editor/image/types.ts": {
+      "hash": "66306726cc44",
+      "loc": 197
+    }
+  }
+}
