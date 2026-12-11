@@ -57,7 +57,7 @@ function quickStart(spec) {
       '| --- | --- |',
       '| `node ' + script + '` | дрейф базы; exit 1 = база менялась |',
       '| `... --report` | инвентарь: файлы, LOC, крупнейший |',
-      '| `... --audit [--strict]` | лимит размера, TODO-маркеры, барьели `src/**` |',
+      '| `... --audit [--strict]` | лимит размера, TODO-маркеры, баррели `src/**` |',
       '| `... --update "<что изменилось>"` | baseline + AUTO-блок + CHANGELOG |',
     ];
   }
