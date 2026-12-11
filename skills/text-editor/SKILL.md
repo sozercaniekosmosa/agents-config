@@ -40,10 +40,10 @@ argument-hint: "[self|check|report|audit|update] (опционально; по �
 | `node .agents/skills/text-editor/scripts/track.cjs --update "<что изменилось>"` | baseline + AUTO-блок + строка в CHANGELOG |
 
 <!-- AUTO:TEXT_EDITOR:START -->
-- Синхронизировано: 30.11.2026 10:04 (— @ —)
-- Файлов: 90 · строк: 12 324
+- Синхронизировано: 09.12.2026 21:31 (— @ —)
+- Файлов: 90 · строк: 12 202
 - src/shared/document — 12 файл(ов) · 2 033 строк
-- src/components/editor/document — 76 файл(ов) · 10 031 строк
+- src/components/editor/document — 76 файл(ов) · 9 909 строк
 - src/store/useDocumentStore.ts — 1 файл(ов) · 202 строк
 - src/db/document.ts — 1 файл(ов) · 58 строк
 - Крупнейший файл: src/components/editor/document/blocks/ImageBlock.tsx — 488 строк · в пределах лимита
@@ -53,10 +53,10 @@ argument-hint: "[self|check|report|audit|update] (опционально; по �
 
 <!-- GEN:STATE:START -->
 - Движок самосинхронизации: `scripts/selfupdate.cjs --auto` · dev-цикл: `--watch`.
-- Фактов: 90 файлов · 354 экспортов · 34 констант · 7 союзов · 3 RPC · 17 таблиц.
+- Фактов: 90 файлов · 354 экспортов · 34 констант · 7 союзов · 3 RPC · 18 таблиц.
 - Инварианты: 15 проверено · 0 нарушено.
-- Дрейф последнего изменения: +0 / -0 / ~1 файлов.
-- Последнее изменение базы: 30.11.2026 10:04.
+- Дрейф последнего изменения: +0 / -0 / ~0 файлов.
+- Последнее изменение базы: 09.12.2026 21:31.
 <!-- GEN:STATE:END -->
 
 Раздел перерисовывается движком: руками не правят.
