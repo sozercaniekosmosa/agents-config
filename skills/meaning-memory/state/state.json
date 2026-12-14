@@ -2,8 +2,8 @@
   "version": 1,
   "name": "meaning-memory",
   "marker": "AUTO:MEANING_MEMORY",
-  "syncedAt": "2026-12-07T08:05:04.636Z",
-  "note": "объект: правило вида в промпте смыслов, гейт extraction 47, define import.meta.env в meaning:*",
+  "syncedAt": "2026-12-13T15:14:13.293Z",
+  "note": "счётчик обзора смыслов: порядок «не вытянуто/всего» без обводки и фона, пояснение в тултипе",
   "commit": "",
   "branch": "",
   "modules": [
@@ -93,8 +93,8 @@
       "loc": 184
     },
     "src/components/meaning/MeaningCardPanel.tsx": {
-      "hash": "46cb54849ce8",
-      "loc": 311
+      "hash": "b87899c5917e",
+      "loc": 297
     },
     "src/components/meaning/MeaningExtractButton.tsx": {
       "hash": "848e1dbd4878",
@@ -132,21 +132,17 @@
       "hash": "328a7aba504c",
       "loc": 34
     },
-    "src/components/meaning/MeaningWorldModal.tsx": {
-      "hash": "f493d12b8579",
-      "loc": 29
-    },
     "src/components/meaning/MeaningWorldPanel.tsx": {
-      "hash": "7fe0447e5042",
-      "loc": 303
+      "hash": "d818ac1f9a1d",
+      "loc": 494
     },
     "src/components/meaning/hooks/useMeaningPending.ts": {
       "hash": "89cfa6d1b824",
       "loc": 26
     },
     "src/components/meaning/index.ts": {
-      "hash": "bceb648d999a",
-      "loc": 14
+      "hash": "f3a079a2360f",
+      "loc": 13
     },
     "src/components/meaning/meaningSectionLayout.ts": {
       "hash": "c99da193cb59",
@@ -189,8 +185,8 @@
       "loc": 99
     },
     "src/store/meaning/meaning.slice.ts": {
-      "hash": "48a7a9dc8364",
-      "loc": 273
+      "hash": "590156541226",
+      "loc": 268
     },
     "src/store/meaning/pending.ts": {
       "hash": "2693b84620af",
@@ -205,16 +201,16 @@
       "loc": 19
     },
     "src/store/meaning/run.ts": {
-      "hash": "ea26357df7d7",
-      "loc": 261
+      "hash": "d9b67b04a3a4",
+      "loc": 262
     },
     "src/store/meaning/sources.ts": {
       "hash": "d6128c0327a1",
       "loc": 73
     },
     "src/store/meaning/types.ts": {
-      "hash": "46fa23a551f7",
-      "loc": 136
+      "hash": "9ec8ffc34436",
+      "loc": 134
     }
   }
 }

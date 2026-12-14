@@ -10,7 +10,7 @@
 | Файл | Назначение (шапка файла) |
 | --- | --- |
 | `src/components/editor/document/blocks/BlockCell.tsx` | Ячейка блока документа (TASK-doc-03): контур выбора, тулбар, ручки размера и содержимое вида. Вынесена из BlockList, чтобы список уровня был механико… |
-| `src/components/editor/document/blocks/BlockHeightResizeHandle.tsx` | Ручка высоты контейнера-«Заполнителя» (ADR-0015): нижний край выбранного контейнера, курсор row-resize. Жест обрабатывает useContainerHeightResize, к… |
+| `src/components/editor/document/blocks/BlockHeightResizeHandle.tsx` | Ручка высоты блока (ADR-0015, ADR-0037): нижний край выбранного контейнера или таблицы, курсор row-resize. Жест обрабатывает вызывающий слой (useCont… |
 | `src/components/editor/document/blocks/BlockList.tsx` | Список блоков уровня (TASK-doc-03): сетка 12 колонок у корня и мозаика «Заполнителя» внутри контейнера, приём перетаскивания и раскладка уровня. Сама… |
 | `src/components/editor/document/blocks/BlockPlaceholder.tsx` | Пустое состояние документа (TASK-doc-03): подсказка и вход в сборку каркаса из дерева проекта. Саму сборку реализует TASK-doc-08, кнопка вызывает её… |
 | `src/components/editor/document/blocks/BlockRenderer.tsx` | Роутинг блоков документа по виду (TASK-doc-03). Виды блоков приходят из своих задач (TASK-doc-04…06) с единым контрактом props: выбор и режим просмот… |
@@ -21,13 +21,28 @@
 | `src/components/editor/document/blocks/ContainerLayoutControls.tsx` | Панель раскладки содержимого контейнера: у контейнера один режим — мозаика «Заполнителя» (ADR-0015), поэтому настраиваются только высота frame, поряд… |
 | `src/components/editor/document/blocks/documentBlocksContext.tsx` | Контекст слоя блоков (TASK-doc-03): режим просмотра, действия над деревом и состояние переноса/ресайза доступны на любой глубине вложенности, поэтому… |
 | `src/components/editor/document/blocks/fillImageFrame.ts` | Кадр картинки внутри ячейки «Заполнителя» (ADR-0015, ADR-0021): сколько панели занимает картинка, по какому краю она стоит и как вписывается видимая… |
-| `src/components/editor/document/blocks/ImageBlock.tsx` | Блок изображения документа (TASK-doc-05): миниатюра ассета проекта, подпись, карандаш в левом верхнем углу, собственный размер картинки, неразрушающа… |
-| `src/components/editor/document/blocks/ImageBlockActions.tsx` | Кнопки изображения документа: графический редактор, режим подрезки краёв и сброс подрезки. Вертикальный оверлей у левого верха кадра: места в потоке… |
+| `src/components/editor/document/blocks/ImageBlock.tsx` | Блок изображения документа (TASK-doc-05): миниатюра ассета проекта, подпись, карандаш в левом верхнем углу, собственный размер картинки, неразрушающе… |
+| `src/components/editor/document/blocks/ImageBlockActions.tsx` | Кнопки изображения документа: графический редактор, режим кадрирования и сброс кадрирования. Вертикальный оверлей у левого верха кадра: места в поток… |
 | `src/components/editor/document/blocks/ImageBlockLightbox.tsx` | Lightbox блока изображения (TASK-doc-05): переиспользует общий ImageViewerModal (зум, стрелки, Esc только верхнего слоя — ADR-0005). Список — все изо… |
+| `src/components/editor/document/blocks/imageBlockPresentation.ts` | Подача кадра блока изображения: рамка картинки, положение исходника внутри неё и классы оформления. Чистая функция, потому что здесь сходится всё, чт… |
 | `src/components/editor/document/blocks/ImageCaption.tsx` | Подпись изображения документа (ADR-0014): в редакторе это служебный оверлей у низа картинки — места в раскладке она не занимает и видна у выбранного… |
-| `src/components/editor/document/blocks/ImageCropOverlay.tsx` | Наложение подрезки краёв картинки (неразрушающая подрезка). Кадр в этом режиме показывает исходник целиком, а затемнённые полосы — то, что будет срез… |
+| `src/components/editor/document/blocks/imageCropGeometry.ts` | Геометрия кадра кадрирования для блока изображения: видимая рамка, положение исходника внутри неё и прямоугольник наложения. Чистый перевод чисел дом… |
+| `src/components/editor/document/blocks/ImageCropOverlay.tsx` | Наложение кадрирования изображения (неразрушающая подрезка). Рамка наложения — уже результат: кадр показывает видимую часть исходника, а срезанное вы… |
+| `src/components/editor/document/blocks/MarqueeSelection.tsx` | Рамка выделения блоков (ADR-0043): протяжка по пустому холсту выбирает все попавшие объекты. Жест рисует прямоугольник напрямую в DOM и не поднимает… |
+| `src/components/editor/document/blocks/SelectionFrame.tsx` | Один прямоугольник вокруг набора выбранных блоков (ADR-0043): группа читается сразу, а не по контурам каждой ячейки. Оверлей пишет left/top/width/hei… |
 | `src/components/editor/document/blocks/SourceBadge.tsx` | Бейдж провенанса источника (TASK-doc-04): откуда пришёл текст блока, изменился ли источник и доступны ли «перейти к источнику» / «обновить из источни… |
 | `src/components/editor/document/blocks/sourceState.ts` | Состояние провенанса источника (TASK-doc-04): «источник изменён» и «источник удалён» вычисляются по текущему тексту узла дерева (ADR-0004, ADR-0008).… |
+| `src/components/editor/document/blocks/table/index.ts` | Публичный контракт подмодуля таблицы документа (ADR-0037): вид блока, ячейка, плашки и жесты. Собран баррелем, поэтому внешние импорты не зависят от… |
+| `src/components/editor/document/blocks/table/TableBlock.tsx` | Таблица документа (ADR-0037): сетка ячеек, ручки границ, плашка общих параметров и плашка выделения. Вид блока, а не режим контейнера: у контейнера о… |
+| `src/components/editor/document/blocks/table/TableCell.tsx` | Ячейка таблицы документа (ADR-0037): регион объединения с содержимым «текст или изображение». Продолжения объединения не рендерятся: якорь накрывает… |
+| `src/components/editor/document/blocks/table/TableCellPlate.tsx` | Плашка выделения ячеек (ADR-0037): объединение и разъединение региона, вставка и удаление строк и столбцов, очистка содержимого. Кнопка объединения о… |
+| `src/components/editor/document/blocks/table/TableControls.tsx` | Плашка общих параметров таблицы (ADR-0037): отступ между ячейками, внутренний отступ, радиус скругления ячейки и добавление строк и столбцов. Один па… |
+| `src/components/editor/document/blocks/table/tableGridStyle.ts` | Геометрия сетки таблицы в CSS (ADR-0037): ширины столбцов в долях, высоты строк — в пикселях от замера ширины таблицы. Домен считает проценты, UI пер… |
+| `src/components/editor/document/blocks/table/useElementAspect.ts` | Пропорция ячейки таблицы для содержимого-картинки (ADR-0037): подрезанное изображение вписывается в прямоугольник ячейки, поэтому его пропорция должн… |
+| `src/components/editor/document/blocks/table/useTableCellResize.ts` | Жест ручек таблицы (ADR-0037): одна активная ручка на границе столбца или строки, живое превью до pointerup и один шаг истории на отпускание. Пиксели… |
+| `src/components/editor/document/blocks/table/useTableCellSelection.ts` | Выделение ячеек таблицы (ADR-0037): клик выбирает одну, Ctrl/⌘+ЛКМ добавляет, Shift+ЛКМ тянет диапазон. Хранится прямоугольником слотов в сторе рядом… |
+| `src/components/editor/document/blocks/table/useTableMetrics.ts` | Замер таблицы для геометрии сетки (ADR-0037): ширина frame в пикселях и фактические границы строк. Строка задана высотой в процентах ширины таблицы,… |
+| `src/components/editor/document/blocks/table/useTableRowTextFit.ts` | Высота строки таблицы по её тексту (ADR-0042): строка задана долей ширины таблицы, а текст не имеет физической пропорции — домен планирует высоту, но… |
 | `src/components/editor/document/blocks/TextBlock.tsx` | Текстовый блок документа (TASK-doc-04): в покое — отрендеренный Markdown, вход в разметку — двойной клик по тексту (или Enter на выбранном блоке). Вы… |
 | `src/components/editor/document/blocks/TextBlockEditor.tsx` | Режим разметки текстового блока (TASK-doc-04): textarea с авто-ростом, моноширинным шрифтом и собственной ручкой высоты. Сохранение с дебаунсом 400 м… |
 | `src/components/editor/document/build/buildDocumentFromTree.ts` | Сборка каркаса документа из дерева проекта (TASK-doc-08, ADR-0008): чистый модуль без React, стора и DOM, поэтому его поведение проверяется без брауз… |
@@ -35,31 +50,35 @@
 | `src/components/editor/document/DocumentEditorModal.tsx` | Хост полноэкранного редактора документа: полноэкранный Modal, хедер, зона блоков, правая панель источников, футер и мостик к стору (открытие, автосей… |
 | `src/components/editor/document/export/cropImageSource.ts` | Запекание подрезки для экспорта: в редакторе подрезка неразрушающая, но в скачанном файле видимая область должна быть настоящей картинкой. Здесь она… |
 | `src/components/editor/document/export/documentOutline.ts` | Плоская раскадровка документа для экспорта (TASK-doc-08, ADR-0007): контейнеры разворачиваются на месте в заголовки уровней, блоки — в текст и изобра… |
-| `src/components/editor/document/export/exportFileName.ts` | Имя файла экспорта (TASK-doc-08, ADR-0007): `<slug названия>-<YYYY-MM-DD>.zip\|html` и скачивание готового Blob без сервера. Слуг строится из любого а… |
-| `src/components/editor/document/export/exportFormat.ts` | Формат экспорта документа (ADR-0007). Тип живёт в модуле экспорта, чтобы и хедер, и оркестратор скачивания ссылались на один контракт без циклическог… |
+| `src/components/editor/document/export/exportFileName.ts` | Имя файла экспорта (TASK-doc-08, ADR-0007, ADR-0038): `<slug названия>-<YYYY-MM-DD>.html` и скачивание готового Blob без сервера. Слуг строится из лю… |
+| `src/components/editor/document/export/exportFormat.ts` | Формат экспорта документа (ADR-0007, ADR-0038). Тип живёт в модуле экспорта, чтобы и хедер, и оркестратор скачивания ссылались на один контракт без ц… |
 | `src/components/editor/document/export/exportHtml.ts` | Экспорт документа в один самодостаточный HTML-файл (TASK-doc-08, ADR-0007): изображения встраиваются data URL, стили — инлайн `<style>`, поэтому файл… |
-| `src/components/editor/document/export/exportMarkdown.ts` | Экспорт документа в Markdown (TASK-doc-08, ADR-0007): ZIP с `document.md` и папкой `images/`, ссылки в разметке относительные. Заголовки уровней повт… |
 | `src/components/editor/document/export/htmlEscape.ts` | Экранирование для самодостаточного HTML-экспорта (TASK-doc-08): страница собирается строкой, поэтому любой пользовательский текст проходит здесь, а н… |
 | `src/components/editor/document/export/markdownToHtml.ts` | Markdown → HTML для экспорта (TASK-doc-08, ADR-0007): используется безопасный блочный парсер shared (без dangerouslySetInnerHTML), а здесь деревья ра… |
 | `src/components/editor/document/export/useDocumentExport.ts` | Оркестратор экспорта документа (TASK-doc-08, ADR-0007): собирает карту ассетов проекта, вызывает выбранный формат, скачивает готовый Blob и переводит… |
 | `src/components/editor/document/footer/DocumentFooter.tsx` | Футер текстового редактора: метрики документа, масштаб окна и статус сохранения (ADR-0006). |
 | `src/components/editor/document/footer/DocumentZoomControl.tsx` | Масштаб окна документа в футере (ADR-0022): «−», проценты и «+». Масштаб — состояние просмотра, а не дерево: он не пишется в настройки документа и не… |
-| `src/components/editor/document/header/AddBlockMenu.tsx` | Меню «+ Блок»: текстовый блок, изображение, контейнер (ADR-0006) и явное действие «Собрать из дерева» — каркас акт → сцена → событие (TASK-doc-08, AD… |
-| `src/components/editor/document/header/DocumentHeader.tsx` | Хедер текстового редактора: название, история, режим просмотра, меню блоков, вставка из источника, экспорт, настройки документа и закрытие редактора… |
+| `src/components/editor/document/header/AddBlockButtons.tsx` | Добавление блоков из шапки: текст, изображение и таблица отдельными кнопками (ADR-0006) и «Собрать из дерева» — каркас акт → сцена → событие (TASK-do… |
+| `src/components/editor/document/header/DocumentHeader.tsx` | Хедер текстового редактора: название, история, режим просмотра, кнопки блоков, вставка из источника, экспорт, настройки документа и закрытие редактор… |
 | `src/components/editor/document/header/DocumentSettingsModal.tsx` | Модальное окно настроек документа (ADR-0006): ширина полосы, сетка колонок и автосохранение. Это отдельный слой поверх редактора, а не всплывающий по… |
-| `src/components/editor/document/header/ExportMenu.tsx` | Меню «Экспорт» (TASK-doc-08, ADR-0007): два формата — Markdown архивом с картинками и самодостаточный HTML. Компонент только выбирает формат: Blob, и… |
+| `src/components/editor/document/header/ExportMenu.tsx` | Экспорт документа (ADR-0007, ADR-0038): единственный формат — самодостаточный HTML с встроенными data URL. Markdown снят: таблица с объединёнными яче… |
 | `src/components/editor/document/header/usePopoverDismiss.ts` | Единое поведение всплывающих панелей хедера: закрытие по клику вне, Esc, а также по скроллу, колесу и началу перетаскивания (правило проекта). |
+| `src/components/editor/document/hooks/documentDeleteConfirm.ts` | Подтверждение удаления содержания документа. Действия слоя остаются синхронными, а диалог живёт в UI-обёртке: undo возвращает шаг, но сам факт потери… |
 | `src/components/editor/document/hooks/documentDomGuards.ts` | Охранники ввода редактора документа: где сейчас фокус и не перекрыт ли редактор посторонним диалогом. Вынесены из useDocumentHotkeys, потому что те ж… |
 | `src/components/editor/document/hooks/documentDropGeometry.ts` | Геометрия переноса в документе: замер уровней сетки, группировка полос и индекс вставки под курсором. Модуль работает только с DOM (ни React, ни стор… |
 | `src/components/editor/document/hooks/documentScale.ts` | Экранный масштаб элемента документа (ADR-0022): transform масштаба увеличивает getBoundingClientRect, но не clientWidth/offsetWidth/offsetHeight. Жес… |
+| `src/components/editor/document/hooks/documentSelectionGeometry.ts` | Геометрия выделения блоков (ADR-0043): всё, что считается по DOM для рамки протяжки и объединённого контура набора. Модуль знает только DOM и идентиф… |
 | `src/components/editor/document/hooks/documentTreeOps.ts` | Чистые операции над деревом документа (TASK-doc-03…07): поиск родителя и позиции вставки, лимиты вложенности, клонирование поддерева, выравнивание ши… |
 | `src/components/editor/document/hooks/documentViewportEvent.ts` | Событие «геометрия окна документа изменилась» (ADR-0022). Окно больше не прокручивается нативно: масштаб и панорама двигают содержимое transform-пере… |
+| `src/components/editor/document/hooks/fillTextMinHeight.ts` | Нижний предел высоты frame «Заполнителя» по тексту ячеек (ADR-0041): текст не имеет собственной пропорции и не прокручивается внутри панели, поэтому… |
 | `src/components/editor/document/hooks/useBlockDrag.ts` | Перенос блоков документа (TASK-doc-03): pointer events, порог начала движения, замер геометрии уровней не чаще 60 мс, подсветка запрещённого дропа и… |
 | `src/components/editor/document/hooks/useBlockResize.ts` | Изменение ширины блока (TASK-doc-03): ручка справа, шаг — одна колонка сетки, живое превью до pointerup (один шаг истории), кламп контейнера по содер… |
 | `src/components/editor/document/hooks/useContainerHeightResize.ts` | Высота контейнера-«Заполнителя» (ADR-0015): нижняя ручка, живое превью до pointerup и один шаг истории. Высота хранится в процентах от собственной ши… |
 | `src/components/editor/document/hooks/useDocumentAutosave.ts` | Автосохранение документа в SQLite: дебаунс после правки, статус — в футере (ADR-0003). Таймер снимается при закрытии редактора и размонтировании. |
 | `src/components/editor/document/hooks/useDocumentEditor/blockPatches.ts` | Правки одного блока документа: чистые функции «дерево + патч → новое дерево», чтобы хук действий оставался механикой истории, а правила слияния полей… |
 | `src/components/editor/document/hooks/useDocumentEditor/index.ts` | Публичный контракт слоя действий документа: типы правок и хук единственной точки мутации дерева. Каталог сохранён барьелем, поэтому внешние импорты п… |
+| `src/components/editor/document/hooks/useDocumentEditor/tableActions.ts` | Действия таблицы документа (ADR-0037): строки, столбцы, объединение, зазор, размеры и содержимое ячеек. Вынесены из useDocumentEditor, чтобы файл дей… |
+| `src/components/editor/document/hooks/useDocumentEditor/tablePatches.ts` | Правки таблицы документа (ADR-0037): строки, столбцы, объединение регионов, зазор и содержимое ячеек. Чистые функции «дерево + правка → новое дерево»… |
 | `src/components/editor/document/hooks/useDocumentEditor/types.ts` | Контракт действий редактора документа (TASK-doc-03…07): типы правок блоков и сигнатуры единственной точки изменения дерева. Вынесены из хука, чтобы ф… |
 | `src/components/editor/document/hooks/useDocumentEditor/useDocumentEditor.ts` | Действия редактора документа (TASK-doc-03…07): добавление, удаление, дублирование, перенос, ширина и выравнивание блоков, правки содержимого блоков,… |
 | `src/components/editor/document/hooks/useDocumentHistory.ts` | Локальная история документа (ADR-0003): снимки дерева в сторе, глубина 50. В глобальный operation_log не пишется: undo документа не трогает дерево кн… |
@@ -69,10 +88,13 @@
 | `src/components/editor/document/hooks/useDocumentPan.ts` | Панорама окна документа (ADR-0022): зажатый пробел или средняя кнопка мыши превращают перетаскивание в движение содержимого — как «рука» в Photoshop.… |
 | `src/components/editor/document/hooks/useDocumentViewport.ts` | Масштаб и панорама окна документа (ADR-0022): свободный холст без собственной прокрутки. Содержимое позиционируется смещением и масштабируется transf… |
 | `src/components/editor/document/hooks/useFillPanelResize.ts` | Ручной размер панели мозаики контейнера (ADR-0017): ручки ширины и высоты ячейки, живое превью до pointerup и один шаг истории. Жест переводит авто-р… |
+| `src/components/editor/document/hooks/useFillTextMinHeight.ts` | Автоподгон высоты frame «Заполнителя» под текст (ADR-0041): мозаика планирует ячейки по форме картинок и не знает, сколько места займут строки, поэто… |
 | `src/components/editor/document/hooks/useFloatingPlateAnchor.ts` | Плавающая плашка контейнера (ADR-0017): плашка «Мозаика» и подпись пустого заголовка не должны уезжать за экран, когда контейнер выше окна. Позиция с… |
-| `src/components/editor/document/hooks/useImageAspect.ts` | Пропорции картинок для мозаики «Заполнителя» (ADR-0015): полосы делят ширину по пропорциям детей, поэтому без naturalWidth / naturalHeight мозаику не… |
-| `src/components/editor/document/hooks/useImageCropEdit.ts` | Подрезка краёв картинки в блоке: жест за ручку одного края, живое превью до pointerup и один шаг истории. Смещение указателя переводится в проценты и… |
+| `src/components/editor/document/hooks/useImageAspect.ts` | Размеры картинок для документа: мозаике «Заполнителя» нужна пропорция (ADR-0015), а кадру кадрирования — ещё и пиксели видимой области, поэтому кеш х… |
+| `src/components/editor/document/hooks/useImageCropEdit.ts` | Кадрирование картинки в блоке: сдвиг картинки под окном, шаг колеса, живое превью до отпускания и один шаг истории. Ручки краёв не участвуют: видимую… |
+| `src/components/editor/document/hooks/useImageCropMode.ts` | Режим кадрирования изображения: состояние кадра и действия режима. Живёт отдельным хуком, потому что блок изображения уже большой: модель кадрировани… |
 | `src/components/editor/document/hooks/useImageWidthResize.ts` | Изменение ширины картинки внутри блока (TASK-doc-05): ручка в правом нижнем углу картинки, живое превью до pointerup и один шаг истории. Размер карти… |
+| `src/components/editor/document/hooks/useNumberFieldWheel.ts` | Колесо над числовым полем меняет значение шагом поля: один жест для всех числовых параметров документа (кегль, зазоры таблицы, высота контейнера). Ре… |
 | `src/components/editor/document/index.ts` | Публичный контракт модуля «текстовый редактор документа». Фундамент домена (типы, Zod-схемы, геометрия, упаковка полос) живёт в слое shared: его испо… |
 | `src/components/editor/document/sources/documentSources.ts` | Сборка дерева источников для правой панели (TASK-doc-07) и признаков вставки. Модуль чистый: ни React, ни стор, ни слой db — структуры узла и ассета… |
 | `src/components/editor/document/sources/sourceDrag.ts` | Контракт перетаскивания источника из правой панели в документ (TASK-doc-07). payload кладётся в dataTransfer под собственным MIME: так зона блоков от… |
@@ -91,10 +113,14 @@
 | `src/shared/document/layout/documentViewport.ts` | Окно документа: свободный холст, масштаб и точка, вокруг которой он меняется (ADR-0022). Чистая геометрия: DOM, React и стор модулю недоступны, поэто… |
 | `src/shared/document/layout/fillMosaicPlan.ts` | Планирование полос мозаики «Заполнителя» (ADR-0015): разбиение детей на полосы и стоимость варианта. Модуль чистый и внутренний для layout: он знает… |
 | `src/shared/document/layout/fillPanelPlacement.ts` | Размещение панели в ручной раскладке «Заполнителя» (ADR-0018): объект, попавший в контейнер с ручными размерами, встаёт в полосу рядом с соседями, а… |
-| `src/shared/document/layout/imageCrop.ts` | Геометрия неразрушающей подрезки изображения: значения краёв живут в блоке, а рамка и масштаб исходника внутри неё считаются здесь, чтобы UI не повто… |
+| `src/shared/document/layout/imageCrop.ts` | Геометрия неразрушающего кадрирования изображения: модель — «картинка под окном». Края подрезки не хранятся, а выводятся из масштаба и сдвига: видима… |
+| `src/shared/document/layout/imageCropZoom.ts` | Масштаб кадрирования: приведение значения и шаг колеса с опорой на точку кадра под курсором. Модуль чистый: видимая доля исходника, запас сдвига и до… |
+| `src/shared/document/layout/imageRowFit.ts` | Подгонка изображений под полосу сетки (ADR-0035): при добавлении картинки в корневую полосу, где уже есть изображения, ширины всех изображений полосы… |
 | `src/shared/document/layout/packDocumentRows.ts` | Упаковка блоков в полосы сетки (ADR-0002). Чистый модуль без DOM. Семантика: блоки идут в порядке массива order; полоса набирается подряд идущими бло… |
 | `src/shared/document/layout/packFillMosaic.ts` | Мозаика «Заполнителя» (ADR-0015): дети контейнера укладываются полосами, как панели комикса, и заполняют его прямоугольник целиком. Модуль чистый, бе… |
 | `src/shared/document/layout/rowAlignment.ts` | Выравнивание полосы сетки документа (ADR-0002, ADR-0021). Блок всегда занимает свои колонки: `justify-self` не используется, иначе ячейка сужалась до… |
+| `src/shared/document/layout/tableModel.ts` | Модель таблицы документа (ADR-0037): слот-сетка ячеек, объединение регионов, строки и столбцы. Чистые функции без React и стора: ими пользуются схема… |
+| `src/shared/document/layout/tableStructure.ts` | Структура таблицы документа (ADR-0037): строки, столбцы, их размеры, зазор и содержимое ячеек. Отделено от модели слот-сетки: модель отвечает за норм… |
 | `src/shared/document/schema.ts` | Zod-схемы документа: ACL-граница JSON из SQLite и любых внешних payload. Невалидное поле заменяется безопасным дефолтом, невалидный блок отбрасываетс… |
 | `src/shared/document/sourceHash.ts` | Хэш снимка источника (ADR-0004): нужен только для ответа «источник изменился», поэтому детерминированный, синхронный и без Web Crypto. |
 | `src/shared/document/types.ts` | Доменные типы документа (полноэкранный текстовый редактор). Живут в листовом слое shared: их используют и стор, и слой db (JSON-граница), поэтому тип… |
@@ -112,10 +138,9 @@
 | Тип | Значения |
 | --- | --- |
 | `BlockAlign` | 'left' \\| 'center' \\| 'right' \\| 'stretch' |
-| `BlockKind` | 'text' \\| 'image' \\| 'container' |
+| `BlockKind` | 'text' \\| 'image' \\| 'container' \\| 'table' |
 | `BlockLevel` | 0 \\| ContainerDepth |
 | `ContainerDepth` | 1 \\| 2 \\| 3 \\| 4 \\| 5 |
-| `DocumentExportFormat` | 'md' \\| 'html' |
 | `DocumentSaveStatus` | 'saved' \\| 'saving' \\| 'error' |
 | `DocumentWidth` | 'narrow' \\| 'medium' \\| 'wide' |
 
@@ -127,22 +152,22 @@
 | `BLOCK_TRACKS_PER_COL` | 2 |
 | `CONTAINER_HEIGHT_MIN` | 5 |
 | `DEFAULT_CONTAINER_HEIGHT` | 60 |
+| `DEFAULT_DOCUMENT_FONT_PX` | 14 |
 | `DEFAULT_FILL_PANEL_HEIGHT` | 50 |
 | `DEFAULT_FILL_PANEL_WIDTH` | 100 |
+| `DEFAULT_IMAGE_CROP_PAN` | 0.5 |
 | `DEFAULT_IMAGE_WIDTH` | 100 |
 | `DEFAULT_SOURCES_PANEL_WIDTH` | 320 |
+| `DEFAULT_TABLE_COLS` | 2 |
+| `DEFAULT_TABLE_COLUMN_WIDTH` | 50 |
+| `DEFAULT_TABLE_GAP` | 0.6 |
+| `DEFAULT_TABLE_PADDING` | 0.5 |
+| `DEFAULT_TABLE_RADIUS` | 0.25 |
+| `DEFAULT_TABLE_ROW_HEIGHT` | 25 |
+| `DEFAULT_TABLE_ROWS` | 2 |
 | `DOCUMENT_AUTOSAVE_DELAY_MS` | 2500 |
-| `DOCUMENT_HISTORY_LIMIT` | 50 |
-| `DOCUMENT_PAN_MIN_VISIBLE` | 48 |
-| `DOCUMENT_VIEWPORT_EVENT` | 'document-viewport-change' |
-| `DOCUMENT_ZOOM_DEFAULT` | 1 |
-| `DOCUMENT_ZOOM_MAX` | 4 |
-| `DOCUMENT_ZOOM_MIN` | 0.25 |
-| `DOCUMENT_ZOOM_STEP` | 1.25 |
-| `DOCUMENT_ZOOM_WHEEL_SENSITIVITY` | 0.0015 |
-| `FILL_CONTAINER_RATIO` | 1.6 |
-| `FILL_CROP_TOLERANCE` | 0.15 |
-| `FILL_FALLBACK_RATIO` | 1.5 |
+| `DOCUMENT_FONT_MAX_PX` | 24 |
+| `DOCUMENT_FONT_MIN_PX` | 10 |
 <!-- GEN:DATA:END -->
 
 - Провенанс: `BlockSourceRef` хранит `nodeId`, `fieldKey`, `capturedAt` и `capturedHash`; удалённый узел — «источник удалён», изменённый хэш — «источник изменён».
@@ -152,8 +177,8 @@
 ## 3. Стор (`@/store`)
 
 <!-- GEN:STORE:START -->
-- Состояние: `isOpen`, `projectId`, `tree`, `selectionId`, `history`, `historyIndex`, `saveStatus`, `lastSavedAt`, `savedTree`, `sourcesPanelWidth`, `sourceFocus`.
-- Действия: `open`, `close`, `load`, `save`, `setTree`, `undo`, `redo`, `selectBlock`, `focusSource`, `setSourcesPanelWidth`.
+- Состояние: `isOpen`, `projectId`, `tree`, `selectionId`, `selectedIds`, `cropEditingId`, `tableSelection`, `history`, `historyIndex`, `saveStatus`, `lastSavedAt`, `savedTree`, `sourcesPanelWidth`, `sourceFocus`.
+- Действия: `open`, `close`, `load`, `save`, `setTree`, `undo`, `redo`, `selectBlock`, `selectBlocks`, `toggleBlockSelection`, `setCropEditing`, `setTableSelection`, `focusSource`, `setSourcesPanelWidth`.
 - Селекторы: `selectCanRedo`, `selectCanUndo`, `selectHasUnsavedChanges`.
 <!-- GEN:STORE:END -->
 
@@ -194,11 +219,15 @@
 - `layout/documentViewport.ts`: `DOCUMENT_PAN_MIN_VISIBLE`, `DOCUMENT_ZOOM_DEFAULT`, `DOCUMENT_ZOOM_MAX`, `DOCUMENT_ZOOM_MIN`, `DOCUMENT_ZOOM_STEP`, `DOCUMENT_ZOOM_WHEEL_SENSITIVITY`, `DocumentPanOffset`, `DocumentZoomAtPointArgs`, `DocumentZoomResult`, `clampDocumentPan` …
 - `layout/fillMosaicPlan.ts`: `FRAME_WIDTH`, `LayoutPlan`, `RatioItem`, `RowPlan`, `bestPlan`, `orderVariants`
 - `layout/fillPanelPlacement.ts`: `FillPanelPlacement`, `placeFillPanel`
-- `layout/imageCrop.ts`: `ImageCropEdge`, `ImageCropFitBox`, `ImageCropFrame`, `clampImageCrop`, `fitImageCropBox`, `imageCropFrame`, `isImageCropped`, `setImageCropEdge`, `shiftImageCropEdge`
+- `layout/imageCrop.ts`: `CropVisibleBase`, `FULL_IMAGE_CROP_BASE`, `FULL_IMAGE_CROP_BOX`, `ImageCropBox`, `ImageCropFitBox`, `ImageCropFrame`, `ImageCropShade`, `ImageCropShades`, `ImageCropSize`, `ImageCropSourceBox` …
+- `layout/imageCropZoom.ts`: `ImageCropZoomAnchor`, `setImageCropZoom`, `zoomImageCrop`
+- `layout/imageRowFit.ts`: `ImageRowSpans`, `fitImageRowSpans`
 - `layout/packDocumentRows.ts`: `packDocumentRows`
 - `layout/packFillMosaic.ts`: `FillMosaicCell`, `FillMosaicFit`, `FillMosaicItem`, `FillMosaicLayout`, `FillMosaicOptions`, `FillPanelRow`, `packFillMosaic`, `packFillPanelRows`, `swapFillPanelSize`
 - `layout/rowAlignment.ts`: `BLOCK_TRACKS_PER_COL`, `rowAlignOffset`
-- `schema.ts`: `assertDocumentTree`, `blockSchema`, `blockSourceRefSchema`, `clampSourcesPanelWidth`, `containerBlockSchema`, `createEmptyDocumentSettings`, `createEmptyDocumentTree`, `documentSettingsSchema`, `documentTreeSchema`, `imageBlockSchema` …
+- `layout/tableModel.ts`: `TableAnchor`, `TableCellAddress`, `TableRect`, `buildTableRows`, `clampTableCellGap`, `clampTableCellPadding`, `clampTableCellRadius`, `clampTableColumnWidth`, `clampTableRowHeight`, `createTableModel` …
+- `layout/tableStructure.ts`: `deleteTableColumn`, `deleteTableRow`, `findTableCellOf`, `firstEmptyTableCell`, `insertTableColumn`, `insertTableRow`, `resizeTableColumn`, `resizeTableRow`, `scaleTableRows`, `setTableCellBlock` …
+- `schema.ts`: `assertDocumentTree`, `blockSchema`, `blockSourceRefSchema`, `clampDocumentFontSize`, `clampSourcesPanelWidth`, `containerBlockSchema`, `createEmptyDocumentSettings`, `createEmptyDocumentTree`, `documentSettingsSchema`, `documentTreeSchema` …
 - `sourceHash.ts`: `hashSourceText`
 - `types.ts`: `BLOCK_COLS`, `BLOCK_KIND_LABELS`, `Block`, `BlockAlign`, `BlockFillSize`, `BlockKind`, `BlockLevel`, `BlockSourceRef`, `CONTAINER_FILL_FLOW_LABELS`, `CONTAINER_FILL_FLOW_TITLES` …
 
@@ -207,12 +236,12 @@
 | Каталог | Файлов | Экспорты |
 | --- | --- | --- |
 | `.` | 2 | `DocumentEditorModal`, `ImageBlockView`, `TextBlockView` |
-| `blocks` | 21 | `BlockCell`, `BlockCellProps`, `BlockHeightResizeHandle`, `BlockHeightResizeHandleProps`, `BlockList`, `BlockListProps` … |
+| `blocks` | 36 | `BlockCell`, `BlockCellProps`, `BlockHeightResizeHandle`, `BlockHeightResizeHandleProps`, `BlockList`, `BlockListProps` … |
 | `build` | 2 | `BuildFromTreeResult`, `BuildFromTreeActions`, `UseBuildFromTreeArgs` |
-| `export` | 9 | `DocumentOutlineItem`, `DocumentExportFormat`, `DocumentExportActions` |
+| `export` | 8 | `DocumentOutlineItem`, `DocumentExportFormat`, `DocumentExportActions` |
 | `footer` | 2 | `DocumentFooter`, `DocumentFooterProps`, `DocumentZoomControl`, `DocumentZoomControlProps` |
-| `header` | 5 | `AddBlockMenu`, `AddBlockMenuProps`, `DocumentHeader`, `DocumentHeaderProps`, `DocumentSettingsModal`, `DocumentSettingsModalProps` … |
-| `hooks` | 24 | `BLOCK_CELL_SELECTOR`, `BlockDropTarget`, `DOCUMENT_LEVEL_SELECTOR`, `DOCUMENT_ROOT_LEVEL_SELECTOR`, `LevelChild`, `LevelGeometry` … |
+| `header` | 5 | `AddBlockButtons`, `AddBlockButtonsProps`, `DocumentHeader`, `DocumentHeaderProps`, `DocumentSettingsModal`, `DocumentSettingsModalProps` … |
+| `hooks` | 32 | `BLOCK_CELL_SELECTOR`, `BlockDropTarget`, `DOCUMENT_LEVEL_SELECTOR`, `DOCUMENT_ROOT_LEVEL_SELECTOR`, `LevelChild`, `LevelGeometry` … |
 | `sources` | 11 | `DocumentSourceAsset`, `DocumentSourceNode`, `DocumentSourcesSnapshot`, `InsertedSourcesSnapshot`, `SourceTextLocation`, `SOURCE_DRAG_MIME` … |
 <!-- GEN:API:END -->
 
@@ -238,6 +267,7 @@
 
 11. Окно документа — свободный холст: нативной прокрутки нет, содержимое двигается смещением + transform вокруг левого верхнего угла, поэтому панорама работает и когда документ помещается в окно, а `zoomAtPoint` держит точку под курсором без клампа прокрутки. Смещение и масштаб — CSS-переменные содержимого, не React-состояние; Alt+Shift+F — 100 % и выравнивание, Ctrl+0 — 100 % вокруг центра, панораму ограничивает `DOCUMENT_PAN_MIN_VISIBLE` (ADR-0022).
 12. Fixed-хром вне transform: плашка контейнера монтируется порталом в `overlayRoot` редактора (иначе transform предка делает её своей системой координат) и пересчитывается по событию `document-viewport-change`, потому что окно больше не прокручивается нативно; жесты, смешивающие экранные пиксели с layout-размерами, идут через прямоугольники или `visualScale` (ADR-0022).
+13. Кадрирование неразрушающее и без ручек краёв: в блоке три числа (`crop`: `zoom` + `panX`/`panY`), края не хранятся, а выводятся доменом (`imageCropSourceBox`, `imageCropShades`). Кадр считает `imageCropFrame`, вписывание в чужую пропорцию — `fitImageCropBox`, экспорт запекает видимую область. Видимую часть задают колесо (`zoomImageCrop`, серия шагов — один шаг истории через `zoomBy`/`flushZoom`) и перетаскивание картинки под неподвижным окном (`panImageCrop`); масштаб не ниже 100 %, поэтому полос фона не бывает по построению, а опора шага — точка кадра под курсором. Пропорция кадра равна пропорции ассета и от масштаба не зависит, Ctrl/⌘+колесо остаётся масштабом документа, а состояние режима живёт в сторе (`cropEditingId`) и гасит ручки размера блока (ADR-0036, ADR-0039). Режим правки сразу применяет результат и в корне, и в ячейке «Заполнителя», а жест читает прямоугольник наложения и домножает его на доли исходника (`sourceScale`). Итоговый размер в пикселях — `imageCropSize`, полосы срезанного — `imageCropShades` (с переносом в систему координат наложения), измерение исходника одно (`useImageSizeMap`).
 
 ### 6.1 Статус проверок
 
@@ -295,6 +325,15 @@
 - Окно документа — свободный холст без нативной прокрутки: содержимое двигается смещением и масштабируется transform вокруг левого верхнего угла. `zoomAtPoint` не клампит смещение (иначе точка под курсором уезжает), `clampDocumentPan` ограничивает только жест панорамы допуском 48 px. Alt+Shift+F — 100 % и выравнивание, Ctrl+0 — 100 % вокруг центра (ADR-0022).
 - Смещение и масштаб живут в CSS-переменных содержимого, а не в React-состоянии: иначе панорама перерисовывала бы дерево блоков каждый кадр. Fixed-плашки не получают scroll — их пересчитывает событие `document-viewport-change`; при переносе жестового слоя на состояние плашки обязаны получить новый триггер (ADR-0022).
 - Колесо над вложенной прокруткой (текст в ячейке) сначала принадлежит ей: документ едет только когда внутренней прокрутке некуда двигаться, иначе длинный текст в ячейке перестаёт прокручиваться колесом (ADR-0022).
+- Сильное кадрирование показано в подписи как есть, вместе с пикселями видимой области; до измерения исходника подпись живёт только масштабом и после загрузки заменяется на `W × H px` — ожидаемое поведение, а не скачок размера блока (форма кадра от кадрирования не зависит).
+- Подпись кадрирования берёт значения из превью, а не из модели блока: с `block.crop` цифра итогового размера отстаёт от картинки на весь жест и прыгает на отпускании. Пиксели считает `imageCropSize`, а не компонент — иначе подпись и кадр разойдутся при смене формулы.
+- Колесо масштаба в режиме кадрирования — нативное и non-passive на кадре кадрирования (`[data-image-crop-box]`), а не на внутренней рамке видимой области: в ячейке «Заполнителя» рамка вписана в панель, и колесо над полосами вписывания иначе не масштабирует. Срабатывает оно только над картинкой (рамка видимой области, допуск 1 px): над полосой доля выходит за 0…1, зажимается в край и картинка прыгает к краю вместо роста под курсором: `wheel` React пассивен, иначе событие достаётся окну документа и вместо приближения картинки едет панорама.
+- Серия шагов колеса — одно превью и один шаг истории: `flushZoom` дописывает накопленный масштаб при выходе из режима, сбросе, смене выбора и размонтировании; накопленный масштаб переходит и в жест края (`beginGesture`), иначе отпускание ручки откатило бы его к модели.
+- Пропорция кадра и упаковка мозаики от масштаба не зависят: `aspectRatio` равен пропорции ассета, а не масштабированному исходнику — иначе каждое колесо дёргало бы высоту блока и ячейки.
+- Пустоты в режиме кадрирования запрещены по построению: нижняя граница масштаба — `IMAGE_CROP_ZOOM_MIN` = 100 % (исходник целиком), а запись мимо схемы подтягивает `clampImageCrop`. Порога «заполнения» (`minImageCropZoom`) как правила больше нет: окно кадрирования уже исходника не бывает.
+- Сравнение кадрирования — только `sameImageCrop` (`zoom` + `panX`/`panY`): сравнение одного поля отбрасывает превью сдвига и масштаба, поэтому жест молча не работает, а отпускание не коммитит.
+- Колесо масштабирует вокруг точки под курсором: шаг меняет `zoom` и `panX`/`panY` — иначе приближение «уезжает» от курсора. Сдвиг картинки живёт в `panX`/`panY` (доля запаса `cropPanSlack` = 1 − 1 / zoom), а не в краях, поэтому приближённую картинку тоже можно двигать. Ручки ширины и высоты блока в режиме кадрирования не рисуются (`cropEditingId`). Режим кадрирования не перекладывает ячейку «Заполнителя» Режим гасит только его владелец (`isCropEditing`), а содержимое ячейки таблицы считается выбранным через `ownerSelected`: иначе соседний блок или выбор таблицы гасят чужое кадрирование. Кадр видимой области включается по `isImageCropped`, вписывается целиком (`contain`) и обрезается по панели — иначе вход в режим меняет пропорции картинки (12/2026). Хром режима (подпись размера, «Сбросить», «Готово») стоит на рамке кадра, а не в видимой области: в мелкой ячейке кнопки внутри области забирают жест сдвига, и нажатие попадает в «Готово» (12/2026). Кадр видимой области обрезан по панели (`clipBoxToPanel`): иначе `cover`-кадр шире панели и сдвиг упирается в его край раньше края снимка.: `fit`, рамка и видимая область те же, что вне режима, иначе картинка меняет размер от одного включения режима (12/2026).
+- Кадр в режиме кадрирования — уже результат: в корне срезанное выходит за кадр, в ячейке видимая область вписана в панель `contain`, а наложение считается по её прямоугольнику (`ImageCropBox`). Жест обязан домножать прямоугольник на доли исходника (`sourceScale`): без этого проценты считаются от рамки результата и картинка едет быстрее курсора. Подпись и кнопки живут внутри видимой области: в блоке исходника при сильном кадрировании они вне кадра.
 
 ### 7.1 Автонаблюдения
 
@@ -304,7 +343,7 @@
 
 ## 8. Рецепты расширения
 
-1. Новый вид блока: `BlockKind` → тип в `types.ts` → ветка discriminated union в `schema.ts` с безопасными дефолтами → `BLOCK_KIND_LABELS` → `BlockRenderer` → `AddBlockMenu` → упаковка полос (`span`) → провенанс, если блок приходит из источника → `selfupdate.cjs`.
+1. Новый вид блока: `BlockKind` → тип в `types.ts` → ветка discriminated union в `schema.ts` с безопасными дефолтами → `BLOCK_KIND_LABELS` → `BlockRenderer` → `AddBlockButtons` → упаковка полос (`span`) → провенанс, если блок приходит из источника → `selfupdate.cjs`.
 2. Новое поле настроек: `DocumentSettings` → `schema.ts` с дефолтом → нормализация → `DocumentSettingsModal` (открывается из `DocumentHeader`) → чтение через стор.
 3. Новый пункт экспорта: `DocumentExportFormat` → `documentOutline` → модуль `export/export*.ts` → `ExportMenu` → `useDocumentExport` (ошибки только через `dialogService`).
 4. Новый источник провенанса: `BlockSourceRef` + `sourceHash` → `sourceState` → `SourceBadge` → вставка через `insertTextBlock`/`insertImageBlock`.

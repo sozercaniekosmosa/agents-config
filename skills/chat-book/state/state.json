@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "name": "chat-book",
+  "marker": "AUTO:CHAT_BOOK",
+  "syncedAt": "2026-12-12T16:20:40.611Z",
+  "note": "Ctrl+L: цитата выделения адресует карточку ссылкой @[id] (data-card-id, иначе открытая карточка)",
+  "commit": "",
+  "branch": "",
+  "modules": [
+    "src/shared/bookChat",
+    "src/ai/bookChat",
+    "src/store/bookChat",
+    "src/db/bookChat.ts",
+    "src/components/tree/book-chat"
+  ],
+  "files": {
+    "src/ai/bookChat/agent.ts": {
+      "hash": "e5acc106980c",
+      "loc": 76
+    },
+    "src/ai/bookChat/context.ts": {
+      "hash": "b4b7e629bb79",
+      "loc": 462
+    },
+    "src/ai/bookChat/index.ts": {
+      "hash": "ce3fc306282b",
+      "loc": 9
+    },
+    "src/ai/bookChat/prompts.ts": {
+      "hash": "8a47c199bffe",
+      "loc": 41
+    },
+    "src/ai/bookChat/types.ts": {
+      "hash": "e54fd1195ed0",
+      "loc": 24
+    },
+    "src/components/tree/book-chat/BookChatContextBar.tsx": {
+      "hash": "0b27b6aee704",
+      "loc": 76
+    },
+    "src/components/tree/book-chat/BookChatHost.tsx": {
+      "hash": "f7375718bc6f",
+      "loc": 95
+    },
+    "src/components/tree/book-chat/BookChatMessageRow.tsx": {
+      "hash": "b796079ffccc",
+      "loc": 139
+    },
+    "src/components/tree/book-chat/BookChatPanel.tsx": {
+      "hash": "3058bf781ef4",
+      "loc": 214
+    },
+    "src/components/tree/book-chat/BookChatReferenceButton.tsx": {
+      "hash": "e6ad5c7e1560",
+      "loc": 28
+    },
+    "src/components/tree/book-chat/BookChatReferenceChip.tsx": {
+      "hash": "a106e36fcf21",
+      "loc": 38
+    },
+    "src/components/tree/book-chat/index.ts": {
+      "hash": "31e0e8af747d",
+      "loc": 7
+    },
+    "src/components/tree/book-chat/useBookChatWidth.ts": {
+      "hash": "3de0cd171737",
+      "loc": 100
+    },
+    "src/db/bookChat.ts": {
+      "hash": "d15953cc765c",
+      "loc": 37
+    },
+    "src/shared/bookChat/contract.ts": {
+      "hash": "b25ecfe7ba88",
+      "loc": 29
+    },
+    "src/shared/bookChat/index.ts": {
+      "hash": "36de4229ee9c",
+      "loc": 6
+    },
+    "src/shared/bookChat/messages.ts": {
+      "hash": "c380aa390a74",
+      "loc": 37
+    },
+    "src/shared/bookChat/references.ts": {
+      "hash": "c8d3479d890c",
+      "loc": 59
+    },
+    "src/shared/bookChat/schema.ts": {
+      "hash": "3b1c50888dac",
+      "loc": 39
+    },
+    "src/shared/bookChat/types.ts": {
+      "hash": "3400896816a7",
+      "loc": 45
+    },
+    "src/store/bookChat/index.ts": {
+      "hash": "623c697a96e0",
+      "loc": 3
+    },
+    "src/store/bookChat/references.ts": {
+      "hash": "f35454c0f83d",
+      "loc": 18
+    },
+    "src/store/bookChat/runtime.ts": {
+      "hash": "9515329375e6",
+      "loc": 139
+    },
+    "src/store/bookChat/state.ts": {
+      "hash": "8e6e4f7d0154",
+      "loc": 356
+    },
+    "src/store/bookChat/types.ts": {
+      "hash": "19cba7870139",
+      "loc": 60
+    }
+  }
+}
