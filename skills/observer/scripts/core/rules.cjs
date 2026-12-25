@@ -12,9 +12,45 @@ function scanHooksOrder(filePath, content) {
   const lines = content.split(/\r?\n/);
   let insideComponent = false;
   let componentName = '';
+  let inSignature = false;
+  let signatureParens = 0;
   let blockStack = [];
   let hasEarlyReturn = false;
   let earlyReturnLine = 0;
+
+  const hasNestedFn = () => blockStack.some((b) => b.kind === 'fn');
+
+  /** Токены строки посимвольно: `}` закрывает блок раньше, чем `{` на той же строке его откроет. */
+  const scanBraces = (text) => {
+    for (let j = 0; j < text.length; j += 1) {
+      const ch = text[j];
+      if (ch === '{') {
+        const before = text.slice(0, j);
+        let kind = 'other';
+        if (/(?:=>|\bfunction\b)[^;{}]*$/.test(before)) kind = 'fn';
+        else if (/\b(?:if|else|for|while|switch|catch)\b[^;{}]*$/.test(before)) kind = 'if';
+        blockStack.push({ kind });
+      } else if (ch === '}') {
+        if (blockStack.length > 1) blockStack.pop();
+      }
+    }
+  };
+
+  /**
+   * Разбор сигнатуры до `{` тела: скобки параметров и фигурные типы возврата
+   * (`): { a: T } {`) блоками тела не считаются — тело открывает `{` в конце строки.
+   */
+  const scanSignature = (text) => {
+    for (let j = 0; j < text.length; j += 1) {
+      const ch = text[j];
+      if (ch === '(') signatureParens += 1;
+      else if (ch === ')') signatureParens = Math.max(0, signatureParens - 1);
+      else if (ch === '{' && signatureParens === 0 && text.slice(j + 1).trim() === '') {
+        inSignature = false;
+        return;
+      }
+    }
+  };
 
   for (let i = 0; i < lines.length; i++) {
     const rawLine = lines[i];
@@ -34,62 +70,57 @@ function scanHooksOrder(filePath, content) {
         blockStack = [{ kind: 'comp' }];
         hasEarlyReturn = false;
         earlyReturnLine = 0;
-        continue;
+        inSignature = true;
+        signatureParens = 0;
+        scanSignature(line.slice(compMatch.index + compMatch[0].length));
+      }
+      continue;
+    }
+
+    if (inSignature) {
+      scanSignature(line);
+      continue;
+    }
+
+    const nestedAtStart = hasNestedFn();
+    const depthAtStart = blockStack.length;
+
+    // Ранний выход: одиночный `if (...) return` на верхнем уровне тела или `return`
+    // внутри многострочного `if`, пока нет вложенной функции (колбэка).
+    if (!nestedAtStart && depthAtStart <= 2 && /\bif\s*\(.*?\)\s*return\b/.test(line)) {
+      hasEarlyReturn = true;
+      earlyReturnLine = lineNum;
+    }
+    if (
+      !hasEarlyReturn &&
+      !nestedAtStart &&
+      depthAtStart >= 2 &&
+      blockStack[blockStack.length - 1].kind === 'if' &&
+      /\breturn\b/.test(line)
+    ) {
+      hasEarlyReturn = true;
+      earlyReturnLine = lineNum;
+    }
+
+    if (hasEarlyReturn && depthAtStart <= 2 && !nestedAtStart) {
+      const hookCallMatch = line.match(/(?<!function\s+|const\s+)\b(use[A-Z][a-zA-Z0-9]*)\s*\(/);
+      if (hookCallMatch) {
+        violations.push({
+          rule: 'Rules of Hooks Guarantee',
+          file: path.relative(workspaceRoot, filePath),
+          line: lineNum,
+          message: `Hook "${hookCallMatch[1]}" called at line ${lineNum} after early return at line ${earlyReturnLine} in component/hook "${componentName}". Move hooks above early returns.`,
+        });
       }
     }
 
-    if (insideComponent) {
-      const openMatches = line.match(/\{/g) || [];
-      const closeMatches = line.match(/\}/g) || [];
-
-      const isInnerFn = /(?:=>|\bfunction\b)\s*\{?/.test(line);
-      const isIfBlock = /\b(?:if\s*\(|else\b)\s*\{?/.test(line);
-
-      const hasNestedFnInStack = blockStack.some((b) => b.kind === 'fn');
-      if (!hasNestedFnInStack && blockStack.length <= 2 && /\bif\s*\(.*?\)\s*return\b/.test(line)) {
-        hasEarlyReturn = true;
-        earlyReturnLine = lineNum;
-      }
-
-      for (const _ of openMatches) {
-        let kind = 'other';
-        if (isInnerFn) {
-          kind = 'fn';
-        } else if (isIfBlock) {
-          kind = 'if';
-        }
-        blockStack.push({ kind });
-      }
-
-      if (!hasEarlyReturn && !hasNestedFnInStack && blockStack.length >= 2 && blockStack[blockStack.length - 1].kind === 'if') {
-        if (/\breturn\b/.test(line)) {
-          hasEarlyReturn = true;
-          earlyReturnLine = lineNum;
-        }
-      }
-
-      if (hasEarlyReturn && blockStack.length <= 2 && !hasNestedFnInStack) {
-        const hookCallMatch = line.match(/(?<!function\s+|const\s+)\b(use[A-Z][a-zA-Z0-9]*)\s*\(/);
-        if (hookCallMatch) {
-          violations.push({
-            rule: 'Rules of Hooks Guarantee',
-            file: path.relative(workspaceRoot, filePath),
-            line: lineNum,
-            message: `Hook "${hookCallMatch[1]}" called at line ${lineNum} after early return at line ${earlyReturnLine} in component/hook "${componentName}". Move hooks above early returns.`,
-          });
-        }
-      }
-
-      for (const _ of closeMatches) {
-        if (blockStack.length > 0) {
-          blockStack.pop();
-        }
-      }
-
-      if (blockStack.length === 0) {
-        insideComponent = false;
-        hasEarlyReturn = false;
-      }
+    const beforeLen = blockStack.length;
+    scanBraces(line);
+    // Закрывающая `}` тела компонента/хука: последняя при стеке из одного кадра.
+    if (beforeLen === 1 && blockStack.length === 1 && /^\s*}/.test(line)) {
+      insideComponent = false;
+      hasEarlyReturn = false;
+      blockStack = [];
     }
   }
   return violations;
