@@ -2,8 +2,8 @@
   "version": 1,
   "name": "validation-card",
   "marker": "AUTO:VALIDATION_CARD",
-  "syncedAt": "2026-12-10T17:37:50.243Z",
-  "note": "имена субъектов канала вынесены в subjectNames.ts; sources.ts под лимитом 500",
+  "syncedAt": "2026-12-24T19:12:15.851Z",
+  "note": "persist requests+error in card_check_results, accumulate rerun tokens/requests",
   "commit": "",
   "branch": "",
   "modules": [
@@ -14,45 +14,61 @@
     "src/components/tree/card-check"
   ],
   "files": {
+    "src/ai/cardCheck/acceptance.ts": {
+      "hash": "7200977fb746",
+      "loc": 294
+    },
+    "src/ai/cardCheck/clarify.ts": {
+      "hash": "e036ecd285a2",
+      "loc": 50
+    },
     "src/ai/cardCheck/codeCheck.ts": {
-      "hash": "43bcf041a2eb",
-      "loc": 163
+      "hash": "de3e82716054",
+      "loc": 171
     },
     "src/ai/cardCheck/detail.ts": {
-      "hash": "ea207f426abb",
-      "loc": 150
+      "hash": "b87548e92101",
+      "loc": 258
     },
     "src/ai/cardCheck/fix.ts": {
-      "hash": "8ad245fe3c21",
-      "loc": 530
+      "hash": "009071fdc307",
+      "loc": 327
+    },
+    "src/ai/cardCheck/fixPrompt.ts": {
+      "hash": "114bfc86e9e6",
+      "loc": 216
     },
     "src/ai/cardCheck/index.ts": {
-      "hash": "93134b4fe30e",
-      "loc": 62
+      "hash": "fc6cd6304281",
+      "loc": 63
     },
     "src/ai/cardCheck/items.ts": {
-      "hash": "14a0cd202992",
-      "loc": 374
+      "hash": "cafd313202db",
+      "loc": 488
     },
     "src/ai/cardCheck/patch.ts": {
-      "hash": "cfce3fce9023",
-      "loc": 352
+      "hash": "43bbe5b999f4",
+      "loc": 427
+    },
+    "src/ai/cardCheck/plan.ts": {
+      "hash": "f137a720be4f",
+      "loc": 74
     },
     "src/ai/cardCheck/requirements.ts": {
-      "hash": "eeeeaff558dd",
-      "loc": 163
+      "hash": "cb6903ff241d",
+      "loc": 182
     },
     "src/ai/cardCheck/run.ts": {
-      "hash": "a403b4af2c67",
-      "loc": 379
+      "hash": "a15970b0a6f1",
+      "loc": 500
     },
     "src/ai/cardCheck/score.ts": {
-      "hash": "a2d4b1d4f44c",
-      "loc": 199
+      "hash": "c01fe1305661",
+      "loc": 496
     },
     "src/ai/cardCheck/sources.ts": {
-      "hash": "03bb93e2553c",
-      "loc": 496
+      "hash": "ff512d842323",
+      "loc": 498
     },
     "src/ai/cardCheck/state.ts": {
       "hash": "4a84ab803514",
@@ -63,28 +79,32 @@
       "loc": 46
     },
     "src/ai/cardCheck/types.ts": {
-      "hash": "4d0c9cd416ee",
-      "loc": 253
+      "hash": "71f49bc3d8f0",
+      "loc": 340
     },
     "src/ai/decisions.ts": {
-      "hash": "a6a9f48e706c",
-      "loc": 175
+      "hash": "844f6cf82db1",
+      "loc": 176
     },
     "src/components/tree/card-check/CardCheckButton.tsx": {
-      "hash": "168952b08e0e",
-      "loc": 54
+      "hash": "c18670397111",
+      "loc": 109
     },
     "src/components/tree/card-check/CardCheckHost.tsx": {
-      "hash": "40f028713d36",
-      "loc": 124
+      "hash": "06bca8c75d32",
+      "loc": 132
     },
     "src/components/tree/card-check/CardCheckModal.tsx": {
-      "hash": "49487e3028d8",
-      "loc": 480
+      "hash": "97f8924e1047",
+      "loc": 478
     },
     "src/components/tree/card-check/CardFixModal.tsx": {
-      "hash": "66c1d9263254",
+      "hash": "0a0b98c59e20",
       "loc": 209
+    },
+    "src/components/tree/card-check/DetailBlock.tsx": {
+      "hash": "28ed15351049",
+      "loc": 104
     },
     "src/components/tree/card-check/fix/FixBlockedRow.tsx": {
       "hash": "fcfda59aebf3",
@@ -95,16 +115,16 @@
       "loc": 28
     },
     "src/components/tree/card-check/fix/FixFindingRow.tsx": {
-      "hash": "d54194a35447",
-      "loc": 36
+      "hash": "9d77ac913388",
+      "loc": 39
     },
     "src/components/tree/card-check/fix/index.ts": {
       "hash": "304c866e4048",
       "loc": 6
     },
     "src/components/tree/card-check/fix/useCardFixRun.ts": {
-      "hash": "db2d5191c76b",
-      "loc": 363
+      "hash": "44605e957534",
+      "loc": 422
     },
     "src/components/tree/card-check/index.ts": {
       "hash": "ba9593c49c0c",
@@ -115,12 +135,12 @@
       "loc": 36
     },
     "src/db/cardCheck.ts": {
-      "hash": "f3e90ecaac69",
-      "loc": 160
+      "hash": "2242ea74fff9",
+      "loc": 308
     },
     "src/store/cardCheck.ts": {
-      "hash": "7e80521ab108",
-      "loc": 320
+      "hash": "1601e3b02679",
+      "loc": 456
     }
   }
 }

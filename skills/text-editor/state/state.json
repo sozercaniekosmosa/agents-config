@@ -2,8 +2,8 @@
   "version": 1,
   "name": "text-editor",
   "marker": "AUTO:TEXT_EDITOR",
-  "syncedAt": "2026-12-13T17:05:45.753Z",
-  "note": "колесо числовых полей: сброс превью при возврате к исходному значению",
+  "syncedAt": "2026-12-18T18:41:19.468Z",
+  "note": "Двойной клик перехода к источнику/месту использования выделяет карточку или изображение в дереве проекта и галерее; у ассета отдельное выделение (selectedAssetId, selectAsset)",
   "commit": "",
   "branch": "",
   "modules": [
@@ -14,36 +14,36 @@
   ],
   "files": {
     "src/components/editor/document/DocumentEditorModal.tsx": {
-      "hash": "443ebb5db508",
-      "loc": 392
+      "hash": "c91106e07770",
+      "loc": 496
     },
     "src/components/editor/document/blocks/BlockCell.tsx": {
-      "hash": "efcd80d3cc1c",
-      "loc": 317
+      "hash": "105529d43af4",
+      "loc": 428
     },
     "src/components/editor/document/blocks/BlockHeightResizeHandle.tsx": {
       "hash": "a8905d0d0997",
       "loc": 44
     },
     "src/components/editor/document/blocks/BlockList.tsx": {
-      "hash": "082036382d0f",
-      "loc": 384
+      "hash": "912d3a90f63d",
+      "loc": 495
     },
     "src/components/editor/document/blocks/BlockPlaceholder.tsx": {
       "hash": "7ec04fcc79b5",
       "loc": 31
     },
     "src/components/editor/document/blocks/BlockRenderer.tsx": {
-      "hash": "120dd48f8273",
-      "loc": 108
+      "hash": "6f4b551b8cd2",
+      "loc": 116
     },
     "src/components/editor/document/blocks/BlockResizeHandle.tsx": {
-      "hash": "4d209465c90d",
+      "hash": "25bff98c0bab",
       "loc": 31
     },
     "src/components/editor/document/blocks/BlockToolbar.tsx": {
-      "hash": "5a706d0ef12c",
-      "loc": 144
+      "hash": "a638fff0114d",
+      "loc": 222
     },
     "src/components/editor/document/blocks/ContainerBlock.tsx": {
       "hash": "6602eea82c43",
@@ -58,8 +58,8 @@
       "loc": 260
     },
     "src/components/editor/document/blocks/ImageBlock.tsx": {
-      "hash": "0bee39e46aab",
-      "loc": 461
+      "hash": "1d1809dd9f54",
+      "loc": 400
     },
     "src/components/editor/document/blocks/ImageBlockActions.tsx": {
       "hash": "e806953cea29",
@@ -74,8 +74,12 @@
       "loc": 120
     },
     "src/components/editor/document/blocks/ImageCropOverlay.tsx": {
-      "hash": "0d4f0fa163eb",
-      "loc": 288
+      "hash": "e09f1c3427d3",
+      "loc": 290
+    },
+    "src/components/editor/document/blocks/ImageResizeHandles.tsx": {
+      "hash": "5a65b4852852",
+      "loc": 54
     },
     "src/components/editor/document/blocks/MarqueeSelection.tsx": {
       "hash": "f5d5c4e59fce",
@@ -86,28 +90,36 @@
       "loc": 56
     },
     "src/components/editor/document/blocks/SourceBadge.tsx": {
-      "hash": "960230b78330",
-      "loc": 109
+      "hash": "fe3acf64d3ee",
+      "loc": 116
     },
     "src/components/editor/document/blocks/TextBlock.tsx": {
-      "hash": "ff298ebe8df7",
-      "loc": 149
+      "hash": "0b63b2d41fad",
+      "loc": 173
+    },
+    "src/components/editor/document/blocks/TextBlockContinuation.tsx": {
+      "hash": "e73d6eeba0ca",
+      "loc": 96
     },
     "src/components/editor/document/blocks/TextBlockEditor.tsx": {
-      "hash": "865b1b753ef5",
-      "loc": 228
+      "hash": "4ad9dca362d7",
+      "loc": 348
+    },
+    "src/components/editor/document/blocks/TextRowContinuationRow.tsx": {
+      "hash": "ae9f6a0420c9",
+      "loc": 75
     },
     "src/components/editor/document/blocks/documentBlocksContext.tsx": {
-      "hash": "49248978138a",
-      "loc": 69
+      "hash": "cd5dae1c69d4",
+      "loc": 111
     },
     "src/components/editor/document/blocks/fillImageFrame.ts": {
-      "hash": "451dbe0a14f7",
-      "loc": 160
+      "hash": "7c827487a3f5",
+      "loc": 155
     },
     "src/components/editor/document/blocks/imageBlockPresentation.ts": {
-      "hash": "d2675c955030",
-      "loc": 206
+      "hash": "c60cd13de69d",
+      "loc": 243
     },
     "src/components/editor/document/blocks/imageCropGeometry.ts": {
       "hash": "f35b9479e163",
@@ -118,64 +130,84 @@
       "loc": 40
     },
     "src/components/editor/document/blocks/table/TableBlock.tsx": {
-      "hash": "07ae181a9dab",
-      "loc": 472
+      "hash": "8d43cb33f1f9",
+      "loc": 454
     },
     "src/components/editor/document/blocks/table/TableCell.tsx": {
-      "hash": "66a8a1dc1099",
-      "loc": 125
+      "hash": "403dc1b982f6",
+      "loc": 144
     },
     "src/components/editor/document/blocks/table/TableCellPlate.tsx": {
-      "hash": "92d96a1812a5",
-      "loc": 89
+      "hash": "8dcdc579432a",
+      "loc": 71
+    },
+    "src/components/editor/document/blocks/table/TableCellTextPlate.tsx": {
+      "hash": "5e500b979b3f",
+      "loc": 203
     },
     "src/components/editor/document/blocks/table/TableControls.tsx": {
-      "hash": "867273fc5d37",
-      "loc": 195
+      "hash": "c44b02218923",
+      "loc": 48
+    },
+    "src/components/editor/document/blocks/table/TableStructureIcon.tsx": {
+      "hash": "7af46b8f8f14",
+      "loc": 36
     },
     "src/components/editor/document/blocks/table/index.ts": {
-      "hash": "8aadd892b5be",
-      "loc": 11
+      "hash": "b5beed40c164",
+      "loc": 14
     },
     "src/components/editor/document/blocks/table/tableGridStyle.ts": {
-      "hash": "dce0f83766fd",
-      "loc": 107
+      "hash": "0de80dd1ec5b",
+      "loc": 99
+    },
+    "src/components/editor/document/blocks/table/tableResizeClamp.ts": {
+      "hash": "90f79e87971e",
+      "loc": 72
+    },
+    "src/components/editor/document/blocks/table/useCellTextEditing.ts": {
+      "hash": "9d28a958c8dc",
+      "loc": 20
     },
     "src/components/editor/document/blocks/table/useElementAspect.ts": {
-      "hash": "55427328a737",
-      "loc": 38
+      "hash": "0a088b41743a",
+      "loc": 37
     },
     "src/components/editor/document/blocks/table/useTableCellResize.ts": {
-      "hash": "f84ba3e20767",
-      "loc": 138
+      "hash": "a5734287aa65",
+      "loc": 195
     },
     "src/components/editor/document/blocks/table/useTableCellSelection.ts": {
-      "hash": "43f627940c23",
-      "loc": 49
+      "hash": "00095e275cf3",
+      "loc": 186
     },
     "src/components/editor/document/blocks/table/useTableMetrics.ts": {
-      "hash": "d99cb877cb02",
-      "loc": 83
+      "hash": "0e6b3058a566",
+      "loc": 93
     },
-    "src/components/editor/document/blocks/table/useTableRowTextFit.ts": {
-      "hash": "e48243e9bacc",
-      "loc": 104
+    "src/components/editor/document/blocks/textEditingRegistry.ts": {
+      "hash": "d679c633b1f8",
+      "loc": 39
+    },
+    "src/components/editor/document/blocks/textFormatting.ts": {
+      "hash": "10145e500ce2",
+      "loc": 177
     },
     "src/components/editor/document/build/buildDocumentFromTree.ts": {
-      "hash": "a8415223af8f",
-      "loc": 189
+      "hash": "c390c4256a23",
+      "loc": 237
     },
     "src/components/editor/document/build/useBuildFromTree.ts": {
-      "hash": "979501992c68",
-      "loc": 67
+      "hash": "eb10d600fefe",
+      "loc": 74
     },
     "src/components/editor/document/export/cropImageSource.ts": {
       "hash": "47022f1582eb",
       "loc": 96
     },
-    "src/components/editor/document/export/documentOutline.ts": {
-      "hash": "31d90204fcca",
-      "loc": 76
+    "src/components/editor/document/export/documentLayout.ts": {
+      "hash": "e1fdb4b21f88",
+      "loc": 120
     },
     "src/components/editor/document/export/exportFileName.ts": {
       "hash": "4e97784b91a5",
@@ -186,60 +218,96 @@
       "loc": 4
     },
     "src/components/editor/document/export/exportHtml.ts": {
-      "hash": "f9da48c56d0c",
-      "loc": 235
+      "hash": "adb8272c32fc",
+      "loc": 498
     },
     "src/components/editor/document/export/htmlEscape.ts": {
       "hash": "aa5cc81c3bd4",
       "loc": 16
     },
+    "src/components/editor/document/export/imageAspects.ts": {
+      "hash": "e3edfe5b37cd",
+      "loc": 54
+    },
     "src/components/editor/document/export/markdownToHtml.ts": {
-      "hash": "a8a232e2cd46",
-      "loc": 81
+      "hash": "33eda21e0348",
+      "loc": 132
     },
     "src/components/editor/document/export/useDocumentExport.ts": {
-      "hash": "776af6936175",
-      "loc": 64
+      "hash": "d309909e77c1",
+      "loc": 68
     },
     "src/components/editor/document/footer/DocumentFooter.tsx": {
-      "hash": "30ce8be64e58",
-      "loc": 116
+      "hash": "c2ad4937883e",
+      "loc": 127
     },
     "src/components/editor/document/footer/DocumentZoomControl.tsx": {
       "hash": "4501cb8ca5c1",
       "loc": 61
     },
     "src/components/editor/document/header/AddBlockButtons.tsx": {
-      "hash": "0b35edf75b06",
-      "loc": 56
+      "hash": "2e545bf26df3",
+      "loc": 69
+    },
+    "src/components/editor/document/header/BlockGapControls.tsx": {
+      "hash": "50881e50b247",
+      "loc": 126
+    },
+    "src/components/editor/document/header/BorderColorControls.tsx": {
+      "hash": "c3cfdb5161f6",
+      "loc": 67
+    },
+    "src/components/editor/document/header/BorderColorField.tsx": {
+      "hash": "c032afbf6cb5",
+      "loc": 69
+    },
+    "src/components/editor/document/header/DocumentAppearanceSection.tsx": {
+      "hash": "357944eef322",
+      "loc": 135
     },
     "src/components/editor/document/header/DocumentHeader.tsx": {
-      "hash": "4851e862fcc7",
-      "loc": 208
+      "hash": "77cdcace367c",
+      "loc": 172
     },
-    "src/components/editor/document/header/DocumentSettingsModal.tsx": {
-      "hash": "affeaa8dbccf",
-      "loc": 92
+    "src/components/editor/document/header/DocumentSplitControls.tsx": {
+      "hash": "c7a1260f5c6c",
+      "loc": 168
     },
     "src/components/editor/document/header/ExportMenu.tsx": {
-      "hash": "070d1008f803",
+      "hash": "dd9575d40e6a",
       "loc": 29
+    },
+    "src/components/editor/document/header/HeadingNumberField.tsx": {
+      "hash": "027bea37c7f0",
+      "loc": 111
+    },
+    "src/components/editor/document/header/HeadingStylesControls.tsx": {
+      "hash": "f0d3116fb498",
+      "loc": 416
+    },
+    "src/components/editor/document/header/PageSettingsSection.tsx": {
+      "hash": "e2b8a2b6edf4",
+      "loc": 325
     },
     "src/components/editor/document/header/usePopoverDismiss.ts": {
       "hash": "e85caa386368",
       "loc": 53
     },
     "src/components/editor/document/hooks/documentDeleteConfirm.ts": {
-      "hash": "8f87ae0fa3fa",
-      "loc": 60
+      "hash": "dd967bd1da03",
+      "loc": 76
     },
     "src/components/editor/document/hooks/documentDomGuards.ts": {
       "hash": "f0813a39ecd0",
       "loc": 25
     },
     "src/components/editor/document/hooks/documentDropGeometry.ts": {
-      "hash": "036603968409",
-      "loc": 152
+      "hash": "6ce7e795b76a",
+      "loc": 318
+    },
+    "src/components/editor/document/hooks/documentDropPayload.ts": {
+      "hash": "4609bf56f3ea",
+      "loc": 55
     },
     "src/components/editor/document/hooks/documentScale.ts": {
       "hash": "930755ae079a",
@@ -250,8 +318,8 @@
       "loc": 138
     },
     "src/components/editor/document/hooks/documentTreeOps.ts": {
-      "hash": "ba82b59ce42b",
-      "loc": 430
+      "hash": "e091dc961351",
+      "loc": 456
     },
     "src/components/editor/document/hooks/documentViewportEvent.ts": {
       "hash": "4c584b24e6c8",
@@ -261,53 +329,69 @@
       "hash": "722e7c119764",
       "loc": 108
     },
+    "src/components/editor/document/hooks/resizeSnap.ts": {
+      "hash": "a15561325eb1",
+      "loc": 119
+    },
+    "src/components/editor/document/hooks/revealBlockWhenLaidOut.ts": {
+      "hash": "eda6dd0c88d3",
+      "loc": 39
+    },
     "src/components/editor/document/hooks/useBlockDrag.ts": {
-      "hash": "f3b8b011af65",
-      "loc": 227
+      "hash": "5a28de687d95",
+      "loc": 219
     },
     "src/components/editor/document/hooks/useBlockResize.ts": {
-      "hash": "978d6ab2e0fd",
-      "loc": 171
+      "hash": "4b0ceed1015c",
+      "loc": 480
     },
     "src/components/editor/document/hooks/useContainerHeightResize.ts": {
-      "hash": "e1cbe804d8b8",
-      "loc": 118
+      "hash": "7a68faec446c",
+      "loc": 159
     },
     "src/components/editor/document/hooks/useDocumentAutosave.ts": {
       "hash": "c2f3ac1739fe",
       "loc": 27
     },
+    "src/components/editor/document/hooks/useDocumentDrop.ts": {
+      "hash": "d9f5e5956cab",
+      "loc": 218
+    },
     "src/components/editor/document/hooks/useDocumentEditor/blockPatches.ts": {
-      "hash": "b722c2824ab5",
-      "loc": 252
+      "hash": "998daebc2f62",
+      "loc": 456
     },
     "src/components/editor/document/hooks/useDocumentEditor/index.ts": {
       "hash": "86ac151ed623",
       "loc": 5
     },
     "src/components/editor/document/hooks/useDocumentEditor/tableActions.ts": {
-      "hash": "a3fb5a9cf83e",
-      "loc": 329
+      "hash": "88f4e5fc4998",
+      "loc": 321
+    },
+    "src/components/editor/document/hooks/useDocumentEditor/tableFromSelection.ts": {
+      "hash": "6a605fd479c8",
+      "loc": 294
     },
     "src/components/editor/document/hooks/useDocumentEditor/tablePatches.ts": {
-      "hash": "2324b26fcce6",
-      "loc": 204
+      "hash": "2d43ffe7533b",
+      "loc": 232
     },
     "src/components/editor/document/hooks/useDocumentEditor/types.ts": {
-      "hash": "d4eb387c4272",
-      "loc": 184
+      "hash": "3bc10110af7c",
+      "loc": 233
     },
     "src/components/editor/document/hooks/useDocumentEditor/useDocumentEditor.ts": {
-      "hash": "416ed8b5ed7c",
-      "loc": 447
+      "hash": "8cba26d04351",
+      "loc": 496
     },
     "src/components/editor/document/hooks/useDocumentHistory.ts": {
       "hash": "4698f5cc18d2",
       "loc": 30
     },
     "src/components/editor/document/hooks/useDocumentHotkeys.ts": {
-      "hash": "e1be90bf3278",
-      "loc": 91
+      "hash": "a532602b5fd8",
+      "loc": 125
     },
     "src/components/editor/document/hooks/useDocumentImageEditor.ts": {
       "hash": "2ebb2b46ea5c",
@@ -317,17 +401,25 @@
       "hash": "f28134c67442",
       "loc": 100
     },
+    "src/components/editor/document/hooks/useDocumentPageNavigation.ts": {
+      "hash": "d65fc0637ac6",
+      "loc": 30
+    },
     "src/components/editor/document/hooks/useDocumentPan.ts": {
       "hash": "0eea3d4c7724",
       "loc": 157
     },
+    "src/components/editor/document/hooks/useDocumentSettingsChange.ts": {
+      "hash": "a5e7829ae2ed",
+      "loc": 81
+    },
     "src/components/editor/document/hooks/useDocumentViewport.ts": {
-      "hash": "ddf9679d8920",
-      "loc": 343
+      "hash": "46e7c09f1471",
+      "loc": 413
     },
     "src/components/editor/document/hooks/useFillPanelResize.ts": {
-      "hash": "6ecdce70bf51",
-      "loc": 248
+      "hash": "6a56c0cfed0e",
+      "loc": 280
     },
     "src/components/editor/document/hooks/useFillTextMinHeight.ts": {
       "hash": "bbff525c4a72",
@@ -349,57 +441,101 @@
       "hash": "8b3a9ebd4c53",
       "loc": 144
     },
-    "src/components/editor/document/hooks/useImageWidthResize.ts": {
-      "hash": "15c1735fb44c",
-      "loc": 115
+    "src/components/editor/document/hooks/useImageHeightResize.ts": {
+      "hash": "84e8728ba89a",
+      "loc": 283
+    },
+    "src/components/editor/document/hooks/useNewDocument.ts": {
+      "hash": "71b5fbaf4a71",
+      "loc": 75
     },
     "src/components/editor/document/hooks/useNumberFieldWheel.ts": {
       "hash": "6cca594759b8",
       "loc": 105
     },
     "src/components/editor/document/index.ts": {
-      "hash": "d3da3aa1171c",
-      "loc": 74
+      "hash": "9ae423397208",
+      "loc": 83
+    },
+    "src/components/editor/document/page/PageSheets.tsx": {
+      "hash": "0b0e42aacb4d",
+      "loc": 94
+    },
+    "src/components/editor/document/page/index.ts": {
+      "hash": "0bb2b412ec95",
+      "loc": 6
+    },
+    "src/components/editor/document/page/pageCanvas.ts": {
+      "hash": "bbac6707c425",
+      "loc": 42
+    },
+    "src/components/editor/document/page/textRowSplits.ts": {
+      "hash": "eb1a1a840cfb",
+      "loc": 204
+    },
+    "src/components/editor/document/page/useDocumentPageFlow.ts": {
+      "hash": "9e365ac60a26",
+      "loc": 58
+    },
+    "src/components/editor/document/page/usePageFlow.ts": {
+      "hash": "a45180161ac4",
+      "loc": 234
+    },
+    "src/components/editor/document/sources/DocumentSettingsTab.tsx": {
+      "hash": "4b8e69f45667",
+      "loc": 325
     },
     "src/components/editor/document/sources/SourceImageRow.tsx": {
-      "hash": "24600eded33e",
-      "loc": 76
+      "hash": "fdaa247cbcf9",
+      "loc": 102
+    },
+    "src/components/editor/document/sources/SourceOutlineRow.tsx": {
+      "hash": "f142233ce8db",
+      "loc": 116
     },
     "src/components/editor/document/sources/SourceTextRow.tsx": {
-      "hash": "b329d51008a0",
-      "loc": 90
+      "hash": "3fbf4278496a",
+      "loc": 114
     },
     "src/components/editor/document/sources/SourcesPanel.tsx": {
-      "hash": "305b20a6347f",
-      "loc": 227
+      "hash": "2e209b786ca7",
+      "loc": 320
     },
     "src/components/editor/document/sources/SourcesTree.tsx": {
-      "hash": "b29d6d2b8ae2",
-      "loc": 260
+      "hash": "d09eff4301a6",
+      "loc": 289
     },
     "src/components/editor/document/sources/documentSources.ts": {
-      "hash": "a724f385d452",
-      "loc": 407
+      "hash": "cab889b9a5cb",
+      "loc": 495
     },
     "src/components/editor/document/sources/sourceDrag.ts": {
       "hash": "4756de4d5d63",
       "loc": 64
     },
+    "src/components/editor/document/sources/sourceOutlinePlan.ts": {
+      "hash": "df0a41ff5f45",
+      "loc": 99
+    },
     "src/components/editor/document/sources/sourceTypes.ts": {
-      "hash": "341a2e78ee89",
-      "loc": 78
+      "hash": "ecedeabb201a",
+      "loc": 80
+    },
+    "src/components/editor/document/sources/sourceUsage.ts": {
+      "hash": "92d8bb209007",
+      "loc": 45
+    },
+    "src/components/editor/document/sources/useDocumentOutline.ts": {
+      "hash": "8e9091ba90de",
+      "loc": 184
     },
     "src/components/editor/document/sources/useDocumentSources.ts": {
       "hash": "1473d496dbe3",
       "loc": 36
     },
-    "src/components/editor/document/sources/useSourceDrop.ts": {
-      "hash": "de23495841cd",
-      "loc": 162
-    },
     "src/components/editor/document/sources/useSourceInsert.ts": {
-      "hash": "7c237dd66246",
-      "loc": 116
+      "hash": "1ce0976bb080",
+      "loc": 140
     },
     "src/components/editor/document/sources/useSourcePanelResize.ts": {
       "hash": "bff0be0fcded",
@@ -409,13 +545,33 @@
       "hash": "df17a0733081",
       "loc": 58
     },
+    "src/shared/document/headingMargins.ts": {
+      "hash": "df27a6acf727",
+      "loc": 62
+    },
+    "src/shared/document/headingPlan.ts": {
+      "hash": "974c3614242d",
+      "loc": 137
+    },
+    "src/shared/document/headingStyles.ts": {
+      "hash": "7bb4dca752dc",
+      "loc": 161
+    },
     "src/shared/document/index.ts": {
-      "hash": "5674ea3b4236",
-      "loc": 15
+      "hash": "0b2f65f90430",
+      "loc": 24
     },
     "src/shared/document/layout/blockConstraints.ts": {
-      "hash": "fed547d9c4f2",
-      "loc": 281
+      "hash": "965564401a1c",
+      "loc": 350
+    },
+    "src/shared/document/layout/blockGridGeometry.ts": {
+      "hash": "3e80f8aeda03",
+      "loc": 175
+    },
+    "src/shared/document/layout/documentBorder.ts": {
+      "hash": "842121d290d4",
+      "loc": 199
     },
     "src/shared/document/layout/documentViewport.ts": {
       "hash": "ba7207b3878e",
@@ -438,44 +594,64 @@
       "loc": 94
     },
     "src/shared/document/layout/imageRowFit.ts": {
-      "hash": "f011afb05329",
-      "loc": 102
+      "hash": "48595a3a0ec6",
+      "loc": 251
     },
     "src/shared/document/layout/packDocumentRows.ts": {
-      "hash": "7fc621cc8464",
+      "hash": "5a32595a1345",
       "loc": 107
     },
     "src/shared/document/layout/packFillMosaic.ts": {
       "hash": "a4c1c23dee5f",
       "loc": 418
     },
+    "src/shared/document/layout/paginateRows.ts": {
+      "hash": "cfe6a57893c1",
+      "loc": 402
+    },
     "src/shared/document/layout/rowAlignment.ts": {
       "hash": "d90ba17304ca",
       "loc": 52
     },
     "src/shared/document/layout/tableModel.ts": {
-      "hash": "1c5105f8a8b8",
-      "loc": 381
+      "hash": "a09fda8efd3d",
+      "loc": 369
     },
     "src/shared/document/layout/tableStructure.ts": {
-      "hash": "6f30f921460e",
-      "loc": 296
+      "hash": "293f835be296",
+      "loc": 314
+    },
+    "src/shared/document/layout/textSplit.ts": {
+      "hash": "42d8017d71f1",
+      "loc": 372
+    },
+    "src/shared/document/outline.ts": {
+      "hash": "3dfb78d0925b",
+      "loc": 179
+    },
+    "src/shared/document/page.ts": {
+      "hash": "fda262930bb0",
+      "loc": 426
     },
     "src/shared/document/schema.ts": {
-      "hash": "6e0c1ddc226e",
-      "loc": 395
+      "hash": "2ecb621b8b4a",
+      "loc": 500
+    },
+    "src/shared/document/schemaMigration.ts": {
+      "hash": "17b7c60d59f3",
+      "loc": 139
     },
     "src/shared/document/sourceHash.ts": {
       "hash": "97704503c1e3",
       "loc": 24
     },
     "src/shared/document/types.ts": {
-      "hash": "1b1d97718923",
-      "loc": 442
+      "hash": "d16a18a80283",
+      "loc": 500
     },
     "src/store/useDocumentStore.ts": {
-      "hash": "6570c85f18a1",
-      "loc": 331
+      "hash": "83dd311b8f10",
+      "loc": 529
     }
   }
 }

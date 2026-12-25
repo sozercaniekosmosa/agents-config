@@ -1,135 +1,194 @@
 {
   "version": 1,
-  "lastSyncAt": "2026-12-13T17:05:45.456Z",
-  "lastChangeAt": "2026-12-13T17:05:45.456Z",
+  "lastSyncAt": "2026-12-19T16:08:32.395Z",
+  "lastChangeAt": "2026-12-18T18:41:19.113Z",
   "lastDelta": {
     "added": 0,
     "removed": 0,
-    "changed": 2
+    "changed": 4
   },
-  "factsHash": "226df9b279e04e16387b53fa05ac3a28adbc2835",
+  "factsHash": "691c4fd4fa6943562cc9088ace708c1fc7c3bf14",
   "snapshot": {
     "files": {
-      "src/components/editor/document/blocks/BlockCell.tsx": "efcd80d3cc1c",
+      "src/components/editor/document/blocks/BlockCell.tsx": "105529d43af4",
       "src/components/editor/document/blocks/BlockHeightResizeHandle.tsx": "a8905d0d0997",
-      "src/components/editor/document/blocks/BlockList.tsx": "082036382d0f",
+      "src/components/editor/document/blocks/BlockList.tsx": "912d3a90f63d",
       "src/components/editor/document/blocks/BlockPlaceholder.tsx": "7ec04fcc79b5",
-      "src/components/editor/document/blocks/BlockRenderer.tsx": "120dd48f8273",
-      "src/components/editor/document/blocks/BlockResizeHandle.tsx": "4d209465c90d",
-      "src/components/editor/document/blocks/BlockToolbar.tsx": "5a706d0ef12c",
+      "src/components/editor/document/blocks/BlockRenderer.tsx": "6f4b551b8cd2",
+      "src/components/editor/document/blocks/BlockResizeHandle.tsx": "25bff98c0bab",
+      "src/components/editor/document/blocks/BlockToolbar.tsx": "a638fff0114d",
       "src/components/editor/document/blocks/ContainerBlock.tsx": "6602eea82c43",
       "src/components/editor/document/blocks/ContainerDropZone.tsx": "b920feb81417",
       "src/components/editor/document/blocks/ContainerLayoutControls.tsx": "7e6d434be9d1",
-      "src/components/editor/document/blocks/documentBlocksContext.tsx": "49248978138a",
-      "src/components/editor/document/blocks/fillImageFrame.ts": "451dbe0a14f7",
-      "src/components/editor/document/blocks/ImageBlock.tsx": "0bee39e46aab",
+      "src/components/editor/document/blocks/documentBlocksContext.tsx": "cd5dae1c69d4",
+      "src/components/editor/document/blocks/fillImageFrame.ts": "7c827487a3f5",
+      "src/components/editor/document/blocks/ImageBlock.tsx": "1d1809dd9f54",
       "src/components/editor/document/blocks/ImageBlockActions.tsx": "e806953cea29",
       "src/components/editor/document/blocks/ImageBlockLightbox.tsx": "fa41164c35db",
-      "src/components/editor/document/blocks/imageBlockPresentation.ts": "d2675c955030",
+      "src/components/editor/document/blocks/imageBlockPresentation.ts": "c60cd13de69d",
       "src/components/editor/document/blocks/ImageCaption.tsx": "8eb0d57cc11e",
       "src/components/editor/document/blocks/imageCropGeometry.ts": "f35b9479e163",
-      "src/components/editor/document/blocks/ImageCropOverlay.tsx": "0d4f0fa163eb",
+      "src/components/editor/document/blocks/ImageCropOverlay.tsx": "e09f1c3427d3",
+      "src/components/editor/document/blocks/ImageResizeHandles.tsx": "5a65b4852852",
       "src/components/editor/document/blocks/MarqueeSelection.tsx": "f5d5c4e59fce",
       "src/components/editor/document/blocks/SelectionFrame.tsx": "e3424b0b7605",
-      "src/components/editor/document/blocks/SourceBadge.tsx": "960230b78330",
+      "src/components/editor/document/blocks/SourceBadge.tsx": "fe3acf64d3ee",
       "src/components/editor/document/blocks/sourceState.ts": "c8015c4dc9f8",
-      "src/components/editor/document/blocks/table/index.ts": "8aadd892b5be",
-      "src/components/editor/document/blocks/table/TableBlock.tsx": "07ae181a9dab",
-      "src/components/editor/document/blocks/table/TableCell.tsx": "66a8a1dc1099",
-      "src/components/editor/document/blocks/table/TableCellPlate.tsx": "92d96a1812a5",
-      "src/components/editor/document/blocks/table/TableControls.tsx": "867273fc5d37",
-      "src/components/editor/document/blocks/table/tableGridStyle.ts": "dce0f83766fd",
-      "src/components/editor/document/blocks/table/useElementAspect.ts": "55427328a737",
-      "src/components/editor/document/blocks/table/useTableCellResize.ts": "f84ba3e20767",
-      "src/components/editor/document/blocks/table/useTableCellSelection.ts": "43f627940c23",
-      "src/components/editor/document/blocks/table/useTableMetrics.ts": "d99cb877cb02",
-      "src/components/editor/document/blocks/table/useTableRowTextFit.ts": "e48243e9bacc",
-      "src/components/editor/document/blocks/TextBlock.tsx": "ff298ebe8df7",
-      "src/components/editor/document/blocks/TextBlockEditor.tsx": "865b1b753ef5",
-      "src/components/editor/document/build/buildDocumentFromTree.ts": "a8415223af8f",
-      "src/components/editor/document/build/useBuildFromTree.ts": "979501992c68",
-      "src/components/editor/document/DocumentEditorModal.tsx": "443ebb5db508",
+      "src/components/editor/document/blocks/table/index.ts": "b5beed40c164",
+      "src/components/editor/document/blocks/table/TableBlock.tsx": "8d43cb33f1f9",
+      "src/components/editor/document/blocks/table/TableCell.tsx": "403dc1b982f6",
+      "src/components/editor/document/blocks/table/TableCellPlate.tsx": "8dcdc579432a",
+      "src/components/editor/document/blocks/table/TableCellTextPlate.tsx": "5e500b979b3f",
+      "src/components/editor/document/blocks/table/TableControls.tsx": "c44b02218923",
+      "src/components/editor/document/blocks/table/tableGridStyle.ts": "0de80dd1ec5b",
+      "src/components/editor/document/blocks/table/tableResizeClamp.ts": "90f79e87971e",
+      "src/components/editor/document/blocks/table/TableStructureIcon.tsx": "7af46b8f8f14",
+      "src/components/editor/document/blocks/table/useCellTextEditing.ts": "9d28a958c8dc",
+      "src/components/editor/document/blocks/table/useElementAspect.ts": "0a088b41743a",
+      "src/components/editor/document/blocks/table/useTableCellResize.ts": "a5734287aa65",
+      "src/components/editor/document/blocks/table/useTableCellSelection.ts": "00095e275cf3",
+      "src/components/editor/document/blocks/table/useTableMetrics.ts": "0e6b3058a566",
+      "src/components/editor/document/blocks/TextBlock.tsx": "0b63b2d41fad",
+      "src/components/editor/document/blocks/TextBlockContinuation.tsx": "e73d6eeba0ca",
+      "src/components/editor/document/blocks/TextBlockEditor.tsx": "4ad9dca362d7",
+      "src/components/editor/document/blocks/textEditingRegistry.ts": "d679c633b1f8",
+      "src/components/editor/document/blocks/textFormatting.ts": "10145e500ce2",
+      "src/components/editor/document/blocks/TextRowContinuationRow.tsx": "ae9f6a0420c9",
+      "src/components/editor/document/build/buildDocumentFromTree.ts": "c390c4256a23",
+      "src/components/editor/document/build/useBuildFromTree.ts": "eb10d600fefe",
+      "src/components/editor/document/DocumentEditorModal.tsx": "c91106e07770",
       "src/components/editor/document/export/cropImageSource.ts": "47022f1582eb",
-      "src/components/editor/document/export/documentOutline.ts": "31d90204fcca",
+      "src/components/editor/document/export/documentLayout.ts": "e1fdb4b21f88",
       "src/components/editor/document/export/exportFileName.ts": "4e97784b91a5",
       "src/components/editor/document/export/exportFormat.ts": "4792fdc213cb",
-      "src/components/editor/document/export/exportHtml.ts": "f9da48c56d0c",
+      "src/components/editor/document/export/exportHtml.ts": "adb8272c32fc",
       "src/components/editor/document/export/htmlEscape.ts": "aa5cc81c3bd4",
-      "src/components/editor/document/export/markdownToHtml.ts": "a8a232e2cd46",
-      "src/components/editor/document/export/useDocumentExport.ts": "776af6936175",
-      "src/components/editor/document/footer/DocumentFooter.tsx": "30ce8be64e58",
+      "src/components/editor/document/export/imageAspects.ts": "e3edfe5b37cd",
+      "src/components/editor/document/export/markdownToHtml.ts": "33eda21e0348",
+      "src/components/editor/document/export/useDocumentExport.ts": "d309909e77c1",
+      "src/components/editor/document/footer/DocumentFooter.tsx": "c2ad4937883e",
       "src/components/editor/document/footer/DocumentZoomControl.tsx": "4501cb8ca5c1",
-      "src/components/editor/document/header/AddBlockButtons.tsx": "0b35edf75b06",
-      "src/components/editor/document/header/DocumentHeader.tsx": "4851e862fcc7",
-      "src/components/editor/document/header/DocumentSettingsModal.tsx": "affeaa8dbccf",
-      "src/components/editor/document/header/ExportMenu.tsx": "070d1008f803",
+      "src/components/editor/document/header/AddBlockButtons.tsx": "2e545bf26df3",
+      "src/components/editor/document/header/BlockGapControls.tsx": "50881e50b247",
+      "src/components/editor/document/header/BorderColorControls.tsx": "c3cfdb5161f6",
+      "src/components/editor/document/header/BorderColorField.tsx": "c032afbf6cb5",
+      "src/components/editor/document/header/DocumentAppearanceSection.tsx": "357944eef322",
+      "src/components/editor/document/header/DocumentHeader.tsx": "77cdcace367c",
+      "src/components/editor/document/header/DocumentSplitControls.tsx": "c7a1260f5c6c",
+      "src/components/editor/document/header/ExportMenu.tsx": "dd9575d40e6a",
+      "src/components/editor/document/header/HeadingNumberField.tsx": "027bea37c7f0",
+      "src/components/editor/document/header/HeadingStylesControls.tsx": "f0d3116fb498",
+      "src/components/editor/document/header/PageSettingsSection.tsx": "e2b8a2b6edf4",
       "src/components/editor/document/header/usePopoverDismiss.ts": "e85caa386368",
-      "src/components/editor/document/hooks/documentDeleteConfirm.ts": "8f87ae0fa3fa",
+      "src/components/editor/document/hooks/documentDeleteConfirm.ts": "dd967bd1da03",
       "src/components/editor/document/hooks/documentDomGuards.ts": "f0813a39ecd0",
-      "src/components/editor/document/hooks/documentDropGeometry.ts": "036603968409",
+      "src/components/editor/document/hooks/documentDropGeometry.ts": "6ce7e795b76a",
+      "src/components/editor/document/hooks/documentDropPayload.ts": "4609bf56f3ea",
       "src/components/editor/document/hooks/documentScale.ts": "930755ae079a",
       "src/components/editor/document/hooks/documentSelectionGeometry.ts": "103569ebc81f",
-      "src/components/editor/document/hooks/documentTreeOps.ts": "ba82b59ce42b",
+      "src/components/editor/document/hooks/documentTreeOps.ts": "e091dc961351",
       "src/components/editor/document/hooks/documentViewportEvent.ts": "4c584b24e6c8",
       "src/components/editor/document/hooks/fillTextMinHeight.ts": "722e7c119764",
-      "src/components/editor/document/hooks/useBlockDrag.ts": "f3b8b011af65",
-      "src/components/editor/document/hooks/useBlockResize.ts": "978d6ab2e0fd",
-      "src/components/editor/document/hooks/useContainerHeightResize.ts": "e1cbe804d8b8",
+      "src/components/editor/document/hooks/resizeSnap.ts": "a15561325eb1",
+      "src/components/editor/document/hooks/revealBlockWhenLaidOut.ts": "eda6dd0c88d3",
+      "src/components/editor/document/hooks/useBlockDrag.ts": "5a28de687d95",
+      "src/components/editor/document/hooks/useBlockResize.ts": "4b0ceed1015c",
+      "src/components/editor/document/hooks/useContainerHeightResize.ts": "7a68faec446c",
       "src/components/editor/document/hooks/useDocumentAutosave.ts": "c2f3ac1739fe",
-      "src/components/editor/document/hooks/useDocumentEditor/blockPatches.ts": "b722c2824ab5",
+      "src/components/editor/document/hooks/useDocumentDrop.ts": "d9f5e5956cab",
+      "src/components/editor/document/hooks/useDocumentEditor/blockPatches.ts": "998daebc2f62",
       "src/components/editor/document/hooks/useDocumentEditor/index.ts": "86ac151ed623",
-      "src/components/editor/document/hooks/useDocumentEditor/tableActions.ts": "a3fb5a9cf83e",
-      "src/components/editor/document/hooks/useDocumentEditor/tablePatches.ts": "2324b26fcce6",
-      "src/components/editor/document/hooks/useDocumentEditor/types.ts": "d4eb387c4272",
-      "src/components/editor/document/hooks/useDocumentEditor/useDocumentEditor.ts": "416ed8b5ed7c",
+      "src/components/editor/document/hooks/useDocumentEditor/tableActions.ts": "88f4e5fc4998",
+      "src/components/editor/document/hooks/useDocumentEditor/tableFromSelection.ts": "6a605fd479c8",
+      "src/components/editor/document/hooks/useDocumentEditor/tablePatches.ts": "2d43ffe7533b",
+      "src/components/editor/document/hooks/useDocumentEditor/types.ts": "3bc10110af7c",
+      "src/components/editor/document/hooks/useDocumentEditor/useDocumentEditor.ts": "8cba26d04351",
       "src/components/editor/document/hooks/useDocumentHistory.ts": "4698f5cc18d2",
-      "src/components/editor/document/hooks/useDocumentHotkeys.ts": "e1be90bf3278",
+      "src/components/editor/document/hooks/useDocumentHotkeys.ts": "a532602b5fd8",
       "src/components/editor/document/hooks/useDocumentImageEditor.ts": "2ebb2b46ea5c",
       "src/components/editor/document/hooks/useDocumentMetrics.ts": "f28134c67442",
+      "src/components/editor/document/hooks/useDocumentPageNavigation.ts": "d65fc0637ac6",
       "src/components/editor/document/hooks/useDocumentPan.ts": "0eea3d4c7724",
-      "src/components/editor/document/hooks/useDocumentViewport.ts": "ddf9679d8920",
-      "src/components/editor/document/hooks/useFillPanelResize.ts": "6ecdce70bf51",
+      "src/components/editor/document/hooks/useDocumentSettingsChange.ts": "a5e7829ae2ed",
+      "src/components/editor/document/hooks/useDocumentViewport.ts": "46e7c09f1471",
+      "src/components/editor/document/hooks/useFillPanelResize.ts": "6a56c0cfed0e",
       "src/components/editor/document/hooks/useFillTextMinHeight.ts": "bbff525c4a72",
       "src/components/editor/document/hooks/useFloatingPlateAnchor.ts": "61d5105bdc29",
       "src/components/editor/document/hooks/useImageAspect.ts": "56a33d1b7322",
       "src/components/editor/document/hooks/useImageCropEdit.ts": "7ab1cddb67ab",
       "src/components/editor/document/hooks/useImageCropMode.ts": "8b3a9ebd4c53",
-      "src/components/editor/document/hooks/useImageWidthResize.ts": "15c1735fb44c",
+      "src/components/editor/document/hooks/useImageHeightResize.ts": "84e8728ba89a",
+      "src/components/editor/document/hooks/useNewDocument.ts": "71b5fbaf4a71",
       "src/components/editor/document/hooks/useNumberFieldWheel.ts": "6cca594759b8",
-      "src/components/editor/document/index.ts": "d3da3aa1171c",
-      "src/components/editor/document/sources/documentSources.ts": "a724f385d452",
+      "src/components/editor/document/index.ts": "9ae423397208",
+      "src/components/editor/document/page/index.ts": "0bb2b412ec95",
+      "src/components/editor/document/page/pageCanvas.ts": "bbac6707c425",
+      "src/components/editor/document/page/PageSheets.tsx": "0b0e42aacb4d",
+      "src/components/editor/document/page/textRowSplits.ts": "eb1a1a840cfb",
+      "src/components/editor/document/page/useDocumentPageFlow.ts": "9e365ac60a26",
+      "src/components/editor/document/page/usePageFlow.ts": "a45180161ac4",
+      "src/components/editor/document/sources/DocumentSettingsTab.tsx": "4b8e69f45667",
+      "src/components/editor/document/sources/documentSources.ts": "cab889b9a5cb",
       "src/components/editor/document/sources/sourceDrag.ts": "4756de4d5d63",
-      "src/components/editor/document/sources/SourceImageRow.tsx": "24600eded33e",
-      "src/components/editor/document/sources/SourcesPanel.tsx": "305b20a6347f",
-      "src/components/editor/document/sources/SourcesTree.tsx": "b29d6d2b8ae2",
-      "src/components/editor/document/sources/SourceTextRow.tsx": "b329d51008a0",
-      "src/components/editor/document/sources/sourceTypes.ts": "341a2e78ee89",
+      "src/components/editor/document/sources/SourceImageRow.tsx": "fdaa247cbcf9",
+      "src/components/editor/document/sources/sourceOutlinePlan.ts": "df0a41ff5f45",
+      "src/components/editor/document/sources/SourceOutlineRow.tsx": "f142233ce8db",
+      "src/components/editor/document/sources/SourcesPanel.tsx": "2e209b786ca7",
+      "src/components/editor/document/sources/SourcesTree.tsx": "d09eff4301a6",
+      "src/components/editor/document/sources/SourceTextRow.tsx": "3fbf4278496a",
+      "src/components/editor/document/sources/sourceTypes.ts": "ecedeabb201a",
+      "src/components/editor/document/sources/sourceUsage.ts": "92d8bb209007",
+      "src/components/editor/document/sources/useDocumentOutline.ts": "8e9091ba90de",
       "src/components/editor/document/sources/useDocumentSources.ts": "1473d496dbe3",
-      "src/components/editor/document/sources/useSourceDrop.ts": "de23495841cd",
-      "src/components/editor/document/sources/useSourceInsert.ts": "7c237dd66246",
+      "src/components/editor/document/sources/useSourceInsert.ts": "1ce0976bb080",
       "src/components/editor/document/sources/useSourcePanelResize.ts": "bff0be0fcded",
       "src/db/document.ts": "df17a0733081",
-      "src/shared/document/index.ts": "5674ea3b4236",
-      "src/shared/document/layout/blockConstraints.ts": "fed547d9c4f2",
+      "src/shared/document/headingMargins.ts": "df27a6acf727",
+      "src/shared/document/headingPlan.ts": "974c3614242d",
+      "src/shared/document/headingStyles.ts": "7bb4dca752dc",
+      "src/shared/document/index.ts": "0b2f65f90430",
+      "src/shared/document/layout/blockConstraints.ts": "965564401a1c",
+      "src/shared/document/layout/blockGridGeometry.ts": "3e80f8aeda03",
+      "src/shared/document/layout/documentBorder.ts": "842121d290d4",
       "src/shared/document/layout/documentViewport.ts": "ba7207b3878e",
       "src/shared/document/layout/fillMosaicPlan.ts": "e9847ce2537e",
       "src/shared/document/layout/fillPanelPlacement.ts": "fa8f6eae6a9e",
       "src/shared/document/layout/imageCrop.ts": "4f6a0405cf72",
       "src/shared/document/layout/imageCropZoom.ts": "5f7c7f7011d8",
-      "src/shared/document/layout/imageRowFit.ts": "f011afb05329",
-      "src/shared/document/layout/packDocumentRows.ts": "7fc621cc8464",
+      "src/shared/document/layout/imageRowFit.ts": "48595a3a0ec6",
+      "src/shared/document/layout/packDocumentRows.ts": "5a32595a1345",
       "src/shared/document/layout/packFillMosaic.ts": "a4c1c23dee5f",
+      "src/shared/document/layout/paginateRows.ts": "cfe6a57893c1",
       "src/shared/document/layout/rowAlignment.ts": "d90ba17304ca",
-      "src/shared/document/layout/tableModel.ts": "1c5105f8a8b8",
-      "src/shared/document/layout/tableStructure.ts": "6f30f921460e",
-      "src/shared/document/schema.ts": "6e0c1ddc226e",
+      "src/shared/document/layout/tableModel.ts": "a09fda8efd3d",
+      "src/shared/document/layout/tableStructure.ts": "293f835be296",
+      "src/shared/document/layout/textSplit.ts": "42d8017d71f1",
+      "src/shared/document/outline.ts": "3dfb78d0925b",
+      "src/shared/document/page.ts": "fda262930bb0",
+      "src/shared/document/schema.ts": "2ecb621b8b4a",
+      "src/shared/document/schemaMigration.ts": "17b7c60d59f3",
       "src/shared/document/sourceHash.ts": "97704503c1e3",
-      "src/shared/document/types.ts": "1b1d97718923",
-      "src/store/useDocumentStore.ts": "6570c85f18a1"
+      "src/shared/document/types.ts": "d16a18a80283",
+      "src/store/useDocumentStore.ts": "83dd311b8f10"
     },
     "constants": {
+      "TEXT_BLOCK_EDIT_EVENT": "'document-request-text-edit'",
       "DOCUMENT_VIEWPORT_EVENT": "'document-viewport-change'",
+      "PAGE_BOTTOM_MAGNET_PX": "12",
       "DOCUMENT_AUTOSAVE_DELAY_MS": "2500",
+      "PAGE_CANVAS_PAD": "24",
+      "PAGE_SHEET_GAP": "24",
+      "HEADING_MARGIN_MIN_REM": "0",
+      "HEADING_MARGIN_MAX_REM": "5",
+      "DEFAULT_HEADING_MARGIN_TOP_REM": "0.5",
+      "DEFAULT_HEADING_MARGIN_BOTTOM_REM": "0.25",
+      "HEADING_FONT_MIN_EM": "0.5",
+      "HEADING_FONT_MAX_EM": "4",
+      "HEADING_INDENT_MIN_REM": "0",
+      "HEADING_INDENT_MAX_REM": "10",
+      "HEADING_AFFIX_MAX_LENGTH": "64",
+      "DOCUMENT_REM_PX": "16",
+      "TRANSPARENT_DOCUMENT_BORDER": "'transparent'",
       "DOCUMENT_ZOOM_MIN": "0.25",
       "DOCUMENT_ZOOM_MAX": "4",
       "DOCUMENT_ZOOM_DEFAULT": "1",
@@ -137,11 +196,32 @@
       "DOCUMENT_ZOOM_WHEEL_SENSITIVITY": "0.0015",
       "DOCUMENT_PAN_MIN_VISIBLE": "48",
       "FRAME_WIDTH": "100",
+      "PAGE_FIT_EPSILON_PX": "0.5",
       "BLOCK_TRACKS_PER_COL": "2",
+      "DEFAULT_DOCUMENT_STRUCTURE": "'chapters'",
+      "OUTLINE_TITLE_MAX": "200",
+      "OUTLINE_SECTIONS_MAX": "400",
+      "OUTLINE_DEPTH_MAX": "8",
+      "PAGE_PRECISION": "10",
+      "PAGE_SIZE_MIN_MM": "50",
+      "PAGE_SIZE_MAX_MM": "2000",
+      "PAGE_FRAME_MIN_MM": "20",
+      "PAGE_MARGIN_MIN_MM": "0",
+      "PAGE_BLEED_MAX_MM": "20",
+      "DEFAULT_PAGE_MARGIN_MM": "20",
+      "DEFAULT_PAGE_BLEED_MM": "0",
+      "BLOCK_GAP_MIN_REM": "0",
+      "BLOCK_GAP_MAX_REM": "5",
+      "DEFAULT_BLOCK_GAP_X_REM": "0.75",
+      "DEFAULT_BLOCK_GAP_Y_REM": "0.75",
       "DEFAULT_IMAGE_CROP_PAN": "0.5",
       "BLOCK_COLS": "12",
+      "RESIZE_DIVISIONS_MIN": "1",
+      "RESIZE_DIVISIONS_MAX_X": "48",
+      "RESIZE_DIVISIONS_MAX_Y": "48",
+      "DEFAULT_RESIZE_DIVISIONS_X": "BLOCK_COLS",
+      "DEFAULT_RESIZE_DIVISIONS_Y": "BLOCK_COLS",
       "MAX_CONTAINER_DEPTH": "5",
-      "MIN_CONTAINER_SPAN": "3",
       "DOCUMENT_FONT_MIN_PX": "10",
       "DOCUMENT_FONT_MAX_PX": "24",
       "DEFAULT_DOCUMENT_FONT_PX": "14",
@@ -151,6 +231,7 @@
       "IMAGE_WIDTH_MIN": "10",
       "IMAGE_WIDTH_MAX": "100",
       "DEFAULT_IMAGE_WIDTH": "100",
+      "IMAGE_HEIGHT_MIN": "5",
       "IMAGE_CROP_ZOOM_MIN": "100",
       "IMAGE_CROP_ZOOM_MAX": "400",
       "IMAGE_CROP_ZOOM_STEP": "1.1",
@@ -169,7 +250,6 @@
       "FILL_CONTAINER_RATIO": "1.6",
       "TABLE_MAX_COLS": "BLOCK_COLS",
       "TABLE_MAX_ROWS": "50",
-      "TABLE_MIN_SPAN": "MIN_CONTAINER_SPAN",
       "TABLE_MIN_COLUMN": "5",
       "TABLE_MIN_ROW": "5",
       "TABLE_GAP_MIN": "0",
@@ -178,19 +258,17 @@
       "TABLE_PADDING_MIN": "0",
       "TABLE_PADDING_MAX": "2",
       "DEFAULT_TABLE_PADDING": "0.5",
-      "TABLE_RADIUS_MIN": "0",
-      "TABLE_RADIUS_MAX": "2",
-      "DEFAULT_TABLE_RADIUS": "0.25",
       "DEFAULT_TABLE_COLS": "2",
       "DEFAULT_TABLE_ROWS": "2",
       "DEFAULT_TABLE_COLUMN_WIDTH": "50",
       "DEFAULT_TABLE_ROW_HEIGHT": "25",
+      "TABLE_FRAME_BORDER_ALPHA": "0.5",
+      "TABLE_CELL_BORDER_ALPHA": "0.7",
       "DOCUMENT_HISTORY_LIMIT": "50"
     },
     "unions": {
       "BlockKind": "'text'|'image'|'container'|'table'",
       "BlockAlign": "'left'|'center'|'right'|'stretch'",
-      "DocumentWidth": "'narrow'|'medium'|'wide'",
       "ContainerDepth": "1|2|3|4|5",
       "BlockLevel": "0|ContainerDepth",
       "DocumentSaveStatus": "'saved'|'saving'|'error'"
@@ -221,98 +299,39 @@
       "meaning_cards": "node_id,subject_node_id,subject_kind",
       "card_check_results": "node_id,model,verdict,score,summary,items_json,sources_json,items,tokens,checked_at"
     },
-    "factsHash": "226df9b279e04e16387b53fa05ac3a28adbc2835"
+    "factsHash": "691c4fd4fa6943562cc9088ace708c1fc7c3bf14"
   },
   "history": [
     {
-      "at": "2026-12-13T16:08:28.762Z",
+      "at": "2026-12-16T18:34:12.544Z",
       "failed": [],
       "regions": [
         "BASE",
-        "API",
         "STATE"
       ],
       "files": {
-        "added": 2,
-        "removed": 2,
-        "changed": 2
-      },
-      "lastChangeAt": "2026-12-13T16:08:28.762Z"
-    },
-    {
-      "at": "2026-12-13T16:08:59.416Z",
-      "failed": [],
-      "regions": [],
-      "files": {
         "added": 0,
         "removed": 0,
-        "changed": 0
+        "changed": 9
       },
-      "lastChangeAt": "2026-12-13T16:08:28.762Z"
+      "lastChangeAt": "2026-12-16T18:34:12.544Z"
     },
     {
-      "at": "2026-12-13T16:13:54.743Z",
-      "failed": [],
-      "regions": [],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 0
-      },
-      "lastChangeAt": "2026-12-13T16:08:28.762Z"
-    },
-    {
-      "at": "2026-12-13T16:17:17.705Z",
+      "at": "2026-12-16T18:38:09.497Z",
       "failed": [],
       "regions": [
         "BASE",
-        "API",
         "STATE"
       ],
       "files": {
-        "added": 1,
+        "added": 0,
         "removed": 0,
         "changed": 4
       },
-      "lastChangeAt": "2026-12-13T16:17:17.705Z"
+      "lastChangeAt": "2026-12-16T18:38:09.497Z"
     },
     {
-      "at": "2026-12-13T16:18:28.900Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 2
-      },
-      "lastChangeAt": "2026-12-13T16:18:28.900Z"
-    },
-    {
-      "at": "2026-12-13T16:27:18.700Z",
-      "failed": [],
-      "regions": [],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 0
-      },
-      "lastChangeAt": "2026-12-13T16:18:28.900Z"
-    },
-    {
-      "at": "2026-12-13T16:28:10.122Z",
-      "failed": [],
-      "regions": [],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 0
-      },
-      "lastChangeAt": "2026-12-13T16:18:28.900Z"
-    },
-    {
-      "at": "2026-12-13T16:28:53.725Z",
+      "at": "2026-12-17T13:14:30.928Z",
       "failed": [],
       "regions": [
         "BASE",
@@ -321,14 +340,28 @@
         "STATE"
       ],
       "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 4
+        "added": 4,
+        "removed": 2,
+        "changed": 53
       },
-      "lastChangeAt": "2026-12-13T16:28:53.725Z"
+      "lastChangeAt": "2026-12-17T13:14:30.928Z"
     },
     {
-      "at": "2026-12-13T16:29:24.987Z",
+      "at": "2026-12-17T13:28:01.717Z",
+      "failed": [],
+      "regions": [
+        "API",
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 9
+      },
+      "lastChangeAt": "2026-12-17T13:28:01.717Z"
+    },
+    {
+      "at": "2026-12-17T13:43:06.005Z",
       "failed": [],
       "regions": [
         "STATE"
@@ -336,12 +369,12 @@
       "files": {
         "added": 0,
         "removed": 0,
-        "changed": 4
+        "changed": 2
       },
-      "lastChangeAt": "2026-12-13T16:29:24.987Z"
+      "lastChangeAt": "2026-12-17T13:43:06.005Z"
     },
     {
-      "at": "2026-12-13T16:30:59.498Z",
+      "at": "2026-12-17T15:12:39.462Z",
       "failed": [],
       "regions": [
         "BASE",
@@ -349,114 +382,134 @@
         "STATE"
       ],
       "files": {
-        "added": 1,
+        "added": 0,
         "removed": 1,
-        "changed": 9
+        "changed": 21
       },
-      "lastChangeAt": "2026-12-13T16:30:59.498Z"
+      "lastChangeAt": "2026-12-17T15:12:39.462Z"
     },
     {
-      "at": "2026-12-13T16:31:29.707Z",
+      "at": "2026-12-17T15:28:11.791Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 3
+      },
+      "lastChangeAt": "2026-12-17T15:28:11.791Z"
+    },
+    {
+      "at": "2026-12-17T15:43:05.802Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 4
+      },
+      "lastChangeAt": "2026-12-17T15:43:05.802Z"
+    },
+    {
+      "at": "2026-12-17T15:51:03.621Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 6
+      },
+      "lastChangeAt": "2026-12-17T15:51:03.621Z"
+    },
+    {
+      "at": "2026-12-17T15:58:38.541Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "lastChangeAt": "2026-12-17T15:58:38.541Z"
+    },
+    {
+      "at": "2026-12-17T16:08:38.321Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "lastChangeAt": "2026-12-17T16:08:38.321Z"
+    },
+    {
+      "at": "2026-12-17T16:34:39.384Z",
+      "failed": [],
+      "regions": [
+        "API",
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 8
+      },
+      "lastChangeAt": "2026-12-17T16:34:39.384Z"
+    },
+    {
+      "at": "2026-12-17T17:28:21.571Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 1
+      },
+      "lastChangeAt": "2026-12-17T17:28:21.571Z"
+    },
+    {
+      "at": "2026-12-17T17:28:47.283Z",
+      "failed": [],
+      "regions": [],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "lastChangeAt": "2026-12-17T17:28:21.571Z"
+    },
+    {
+      "at": "2026-12-18T13:50:59.561Z",
       "failed": [],
       "regions": [
         "BASE",
         "DATA",
         "STORE",
-        "DB",
-        "API",
-        "CHECKS",
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 0
-      },
-      "lastChangeAt": "2026-12-13T16:30:59.498Z"
-    },
-    {
-      "at": "2026-12-13T16:32:10.709Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 1
-      },
-      "lastChangeAt": "2026-12-13T16:32:10.709Z"
-    },
-    {
-      "at": "2026-12-13T16:50:59.465Z",
-      "failed": [],
-      "regions": [
-        "DATA",
         "API",
         "STATE"
       ],
       "files": {
-        "added": 0,
+        "added": 15,
         "removed": 0,
-        "changed": 15
+        "changed": 40
       },
-      "lastChangeAt": "2026-12-13T16:50:59.465Z"
+      "lastChangeAt": "2026-12-18T13:50:59.561Z"
     },
     {
-      "at": "2026-12-13T16:51:52.568Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 1
-      },
-      "lastChangeAt": "2026-12-13T16:51:52.568Z"
-    },
-    {
-      "at": "2026-12-13T16:52:34.915Z",
-      "failed": [],
-      "regions": [],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 0
-      },
-      "lastChangeAt": "2026-12-13T16:51:52.568Z"
-    },
-    {
-      "at": "2026-12-13T16:54:40.461Z",
-      "failed": [],
-      "regions": [
-        "BASE",
-        "DATA",
-        "API",
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 11
-      },
-      "lastChangeAt": "2026-12-13T16:54:40.461Z"
-    },
-    {
-      "at": "2026-12-13T16:55:16.175Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 1
-      },
-      "lastChangeAt": "2026-12-13T16:55:16.175Z"
-    },
-    {
-      "at": "2026-12-13T17:04:23.483Z",
+      "at": "2026-12-18T13:51:45.667Z",
       "failed": [],
       "regions": [
         "BASE",
@@ -466,35 +519,61 @@
       "files": {
         "added": 1,
         "removed": 0,
-        "changed": 3
+        "changed": 2
       },
-      "lastChangeAt": "2026-12-13T17:04:23.483Z"
+      "lastChangeAt": "2026-12-18T13:51:45.667Z"
     },
     {
-      "at": "2026-12-13T17:05:08.102Z",
+      "at": "2026-12-18T13:52:22.772Z",
       "failed": [],
       "regions": [
+        "BASE",
+        "API",
         "STATE"
       ],
       "files": {
-        "added": 0,
-        "removed": 0,
-        "changed": 1
-      },
-      "lastChangeAt": "2026-12-13T17:05:08.102Z"
-    },
-    {
-      "at": "2026-12-13T17:05:45.456Z",
-      "failed": [],
-      "regions": [
-        "STATE"
-      ],
-      "files": {
-        "added": 0,
+        "added": 1,
         "removed": 0,
         "changed": 2
       },
-      "lastChangeAt": "2026-12-13T17:05:45.456Z"
+      "lastChangeAt": "2026-12-18T13:52:22.772Z"
+    },
+    {
+      "at": "2026-12-18T18:31:39.619Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 9
+      },
+      "lastChangeAt": "2026-12-18T18:31:39.619Z"
+    },
+    {
+      "at": "2026-12-18T18:41:19.113Z",
+      "failed": [],
+      "regions": [
+        "STATE"
+      ],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 4
+      },
+      "lastChangeAt": "2026-12-18T18:41:19.113Z"
+    },
+    {
+      "at": "2026-12-19T16:08:32.395Z",
+      "failed": [],
+      "regions": [],
+      "files": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "lastChangeAt": "2026-12-18T18:41:19.113Z"
     }
   ]
 }

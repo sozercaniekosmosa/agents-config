@@ -2,8 +2,8 @@
   "version": 1,
   "name": "meaning-memory",
   "marker": "AUTO:MEANING_MEMORY",
-  "syncedAt": "2026-12-13T15:14:13.293Z",
-  "note": "счётчик обзора смыслов: порядок «не вытянуто/всего» без обводки и фона, пояснение в тултипе",
+  "syncedAt": "2026-12-24T13:29:08.745Z",
+  "note": "спиннер иконки карточки смыслов в дереве на время вытягивания (extractingById стора: одиночная пересборка + очередь; двойной клик по спиннеру останавливает прогон)",
   "commit": "",
   "branch": "",
   "modules": [
@@ -37,7 +37,7 @@
       "loc": 156
     },
     "src/ai/meaning/cascade.ts": {
-      "hash": "ff22c1fed5a8",
+      "hash": "f0bb79c1cb8c",
       "loc": 498
     },
     "src/ai/meaning/compare.ts": {
@@ -45,20 +45,20 @@
       "loc": 82
     },
     "src/ai/meaning/extract.ts": {
-      "hash": "b380642d3daf",
-      "loc": 452
+      "hash": "cb759bc1c272",
+      "loc": 455
     },
     "src/ai/meaning/feature.ts": {
       "hash": "1ae004bd5056",
       "loc": 15
     },
     "src/ai/meaning/index.ts": {
-      "hash": "b001536d4d8b",
+      "hash": "cdcf2a73317d",
       "loc": 57
     },
     "src/ai/meaning/merge.ts": {
-      "hash": "a56922547e91",
-      "loc": 395
+      "hash": "b82e2b13b63b",
+      "loc": 423
     },
     "src/ai/meaning/mergeAnswer.ts": {
       "hash": "2adaa166b109",
@@ -69,8 +69,8 @@
       "loc": 26
     },
     "src/ai/meaning/prompt.ts": {
-      "hash": "a8f312d0f9da",
-      "loc": 154
+      "hash": "b7ad118d8036",
+      "loc": 172
     },
     "src/ai/meaning/promptContext.ts": {
       "hash": "efc710a79716",
@@ -81,99 +81,111 @@
       "loc": 139
     },
     "src/ai/meaning/slots.ts": {
-      "hash": "096da1f5e4a9",
-      "loc": 299
+      "hash": "2e978cb3a69c",
+      "loc": 315
     },
     "src/ai/meaning/stream.ts": {
       "hash": "58d5b558094b",
       "loc": 387
     },
+    "src/ai/meaning/subjects.ts": {
+      "hash": "599c5ff6310a",
+      "loc": 70
+    },
     "src/ai/meaning/types.ts": {
-      "hash": "a8e11e2921cb",
+      "hash": "a066bba1b57c",
       "loc": 184
     },
     "src/components/meaning/MeaningCardPanel.tsx": {
-      "hash": "b87899c5917e",
-      "loc": 297
+      "hash": "7a555d7bc6db",
+      "loc": 330
     },
     "src/components/meaning/MeaningExtractButton.tsx": {
-      "hash": "848e1dbd4878",
-      "loc": 58
+      "hash": "7e61a73a639d",
+      "loc": 84
     },
     "src/components/meaning/MeaningLineRow.tsx": {
-      "hash": "0608c125f3c7",
-      "loc": 102
+      "hash": "ee08bbb6ce22",
+      "loc": 104
     },
     "src/components/meaning/MeaningPreviewRow.tsx": {
-      "hash": "2e942342763a",
-      "loc": 27
+      "hash": "b13013974d45",
+      "loc": 26
     },
     "src/components/meaning/MeaningPromptPanel.tsx": {
-      "hash": "9cf992ed507d",
-      "loc": 103
+      "hash": "316444ca2924",
+      "loc": 104
     },
     "src/components/meaning/MeaningQueuePanel.tsx": {
-      "hash": "cf983ec70c50",
-      "loc": 136
+      "hash": "852c33950035",
+      "loc": 131
     },
     "src/components/meaning/MeaningSectionCard.tsx": {
-      "hash": "939b4888005e",
-      "loc": 179
+      "hash": "9f34c0302909",
+      "loc": 195
     },
     "src/components/meaning/MeaningSectionMenu.tsx": {
-      "hash": "2e70547fae68",
+      "hash": "1039b0b982ee",
       "loc": 60
     },
     "src/components/meaning/MeaningSettingsTab.tsx": {
-      "hash": "dca048866c88",
+      "hash": "612191266c4c",
       "loc": 63
     },
     "src/components/meaning/MeaningStatusDot.tsx": {
-      "hash": "328a7aba504c",
-      "loc": 34
+      "hash": "4b8823bda304",
+      "loc": 35
+    },
+    "src/components/meaning/MeaningSummaryCard.tsx": {
+      "hash": "9e8f72046984",
+      "loc": 190
     },
     "src/components/meaning/MeaningWorldPanel.tsx": {
-      "hash": "d818ac1f9a1d",
-      "loc": 494
+      "hash": "071ea9220572",
+      "loc": 367
     },
     "src/components/meaning/hooks/useMeaningPending.ts": {
       "hash": "89cfa6d1b824",
       "loc": 26
     },
     "src/components/meaning/index.ts": {
-      "hash": "f3a079a2360f",
-      "loc": 13
+      "hash": "e10e939939a3",
+      "loc": 14
     },
     "src/components/meaning/meaningSectionLayout.ts": {
-      "hash": "c99da193cb59",
-      "loc": 116
+      "hash": "c82499c0c6f5",
+      "loc": 265
+    },
+    "src/components/meaning/meaningWorldGroups.ts": {
+      "hash": "aee82841a4c7",
+      "loc": 90
     },
     "src/components/meaning/reextract.ts": {
       "hash": "248b9807f68a",
       "loc": 31
     },
     "src/components/meaning/useMeaningSectionResize.ts": {
-      "hash": "40aa0dd9606f",
-      "loc": 347
+      "hash": "7d452c34b035",
+      "loc": 342
     },
     "src/db/meaning.ts": {
-      "hash": "e67880333505",
-      "loc": 409
+      "hash": "f4952f5c96e7",
+      "loc": 419
     },
     "src/db/meaningSource.ts": {
-      "hash": "5680b4be92e1",
-      "loc": 294
+      "hash": "434e424b6f91",
+      "loc": 327
     },
     "src/db/meaningStatus.ts": {
-      "hash": "2902ff74b459",
-      "loc": 108
+      "hash": "dec2baebe750",
+      "loc": 198
     },
     "src/db/meaningTree.ts": {
-      "hash": "9cdf05fdd016",
-      "loc": 372
+      "hash": "99b4828a17f9",
+      "loc": 443
     },
     "src/store/meaning/cardView.ts": {
-      "hash": "8f1e7d1b65fa",
+      "hash": "aa7e03e70b5a",
       "loc": 102
     },
     "src/store/meaning/index.ts": {
@@ -185,32 +197,32 @@
       "loc": 99
     },
     "src/store/meaning/meaning.slice.ts": {
-      "hash": "590156541226",
-      "loc": 268
+      "hash": "5ecf7ce41e55",
+      "loc": 317
     },
     "src/store/meaning/pending.ts": {
       "hash": "2693b84620af",
       "loc": 35
     },
     "src/store/meaning/progress.ts": {
-      "hash": "e9c2a0b7072f",
-      "loc": 37
+      "hash": "ce5d2f6f1500",
+      "loc": 68
     },
     "src/store/meaning/rebuild.ts": {
       "hash": "65cc9b375b1b",
       "loc": 19
     },
     "src/store/meaning/run.ts": {
-      "hash": "d9b67b04a3a4",
-      "loc": 262
+      "hash": "29fce3de4c38",
+      "loc": 485
     },
     "src/store/meaning/sources.ts": {
       "hash": "d6128c0327a1",
       "loc": 73
     },
     "src/store/meaning/types.ts": {
-      "hash": "9ec8ffc34436",
-      "loc": 134
+      "hash": "79d4fb7b7157",
+      "loc": 147
     }
   }
 }

@@ -125,6 +125,33 @@ function useCustomQuery(id) {
 }
 `;
 
+
+const snippetTypedReturnCallback = `
+function useLayoutProbe(cell: { row: number } | null, on: boolean): { left: number | null; ref: unknown } {
+  const ref = useRef(null);
+  const read = useCallback((): { w: number } | null => {
+    if (!cell) return null;
+    return { w: 1 };
+  }, [cell]);
+  useLayoutEffect(() => {
+    read();
+  }, [on]);
+  return { left: 0, ref };
+}
+`;
+
+const snippetCallbackThenEarlyReturn = `
+function useLayoutProbe(cell: { row: number } | null, on: boolean): { left: number | null; ref: unknown } {
+  const read = useCallback((): { w: number } | null => {
+    if (!cell) return null;
+    return { w: 1 };
+  }, [cell]);
+  if (!on) return null;
+  const [state] = useState(0);
+  return { left: state, ref: read };
+}
+`;
+
 const snippetDto = `
 import { UserDto } from '@/models/dto';
 import { StoryDTO } from '@/models/story';
@@ -140,6 +167,13 @@ try {
 
   const v3 = observer.scanHooksOrder('src/components/useCustom.tsx', snippetCustomHook);
   assert(v3.length === 1, 'scanHooksOrder detects violations in custom hooks (useCustomQuery)');
+
+
+  const v4 = observer.scanHooksOrder('src/components/LayoutProbe.tsx', snippetTypedReturnCallback);
+  assert(v4.length === 0, 'scanHooksOrder skips early returns inside callbacks and typed return objects in the signature');
+
+  const v5 = observer.scanHooksOrder('src/components/LayoutProbe2.tsx', snippetCallbackThenEarlyReturn);
+  assert(v5.length === 1, 'scanHooksOrder still catches a hook after a top-level early return');
 
   const dtoViolations = observer.scanRawDtoInUi('src/components/View.tsx', snippetDto);
   assert(dtoViolations.length === 2, 'scanRawDtoInUi detects both *Dto and *DTO');
